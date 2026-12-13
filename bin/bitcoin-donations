@@ -1,0 +1,84 @@
+#!/usr/bin/env php
+<?php
+declare( strict_types = 1 );
+
+// Usage: bitcoin-donations <setup|derive N|refresh|status> [--config=/path/config.php]
+
+require __DIR__ . '/../autoload.php';
+
+use BitcoinDonations\Config;
+use BitcoinDonations\ConfigException;
+use BitcoinDonations\Donations;
+use BitcoinDonations\Setup;
+use BitcoinDonations\SystemClock;
+
+use function BitcoinDonations\default_http_client;
+
+$args = array_slice( $argv, 1 );
+$configPath = getenv( 'BITCOIN_DONATIONS_CONFIG' ) ?: getcwd() . '/config.php';
+foreach ( $args as $i => $arg ) {
+    if ( strncmp( $arg, '--config=', 9 ) === 0 ) {
+        $configPath = substr( $arg, 9 );
+        unset( $args[ $i ] );
+    }
+}
+$args = array_values( $args );
+$command = $args[0] ?? 'help';
+
+if ( ! in_array( $command, [ 'setup', 'derive', 'refresh', 'status' ], true ) ) {
+    fwrite( STDERR, "Usage: bitcoin-donations <setup|derive N|refresh|status> [--config=/path/config.php]\n" );
+    exit( 2 );
+}
+
+try {
+    $config = Config::fromFile( $configPath );
+    $http = default_http_client();
+    $clock = new SystemClock();
+
+    if ( $command === 'derive' ) {
+        $count = (int) ( $args[1] ?? 0 );
+        if ( $count < 1 || $count > 10000 ) {
+            throw new ConfigException( 'derive needs a count between 1 and 10000' );
+        }
+        $source = $config->source();
+        for ( $i = 0; $i < $count && $source->addressAt( $i ) !== null; $i++ ) {
+            echo $source->addressAt( $i ), "\n";
+        }
+        exit( 0 );
+    }
+
+    if ( $command === 'refresh' ) {
+        $state = ( new Donations( $config, $http, $clock ) )->state();
+        echo $state === null ? "storage is not writable\n" : "checked\n";
+        exit( $state === null ? 1 : 0 );
+    }
+
+    $report = Setup::inspect( $config, $http, $clock );
+} catch ( ConfigException $e ) {
+    fwrite( STDERR, 'Configuration problem: ' . $e->getMessage() . "\n" );
+    exit( 1 );
+}
+
+if ( $report['config_error'] !== null ) {
+    fwrite( STDERR, 'Configuration problem: ' . $report['config_error'] . "\n" );
+    exit( 1 );
+}
+foreach ( $report['warnings'] as $warning ) {
+    echo "WARNING: $warning\n";
+}
+echo 'Input: ', $report['description'], ' (', $report['network'], ")\n";
+if ( ! $report['confirmed'] ) {
+    echo "NOT CONFIRMED: visitors see nothing yet.\nFirst addresses; compare them with your wallet:\n";
+    foreach ( $report['addresses'] as $address ) {
+        echo "  $address\n";
+    }
+    echo "\nThen put this in your configuration:\n", $report['snippet'], "\n";
+    $test = $report['esplora_test'];
+    echo 'Payment check service: ', $test['ok'] ? 'reachable' : 'NOT reachable (' . $test['kind'] . ')', "\n";
+    exit( 0 );
+}
+$health = $report['health'];
+echo 'Confirmed. Payment check: ', $health['working'] ? 'working' : ( $health['kind'] === null ? 'waiting for first check' : 'NOT working (' . $health['kind'] . ')' ), "\n";
+if ( $health['exhausted'] ) {
+    echo "The address list is used up; the last address stays on display.\n";
+}

@@ -1,0 +1,6 @@
+<?php
+// Copy to config-path.php and fill in absolute paths OUTSIDE the web root.
+return [
+    'library' => '/home/you/bitcoin-donations',            // folder that contains autoload.php
+    'config'  => '/home/you/bitcoin-donations/config.php', // your configuration
+];

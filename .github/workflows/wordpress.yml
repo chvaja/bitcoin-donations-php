@@ -1,0 +1,155 @@
+name: wordpress-plugin
+
+# Plugin Check runs on every change to the plugin or the core it bundles.
+# A signed tag "wordpress-v<version>" publishes to the wordpress.org plugin repository (SVN).
+# A push that changes only readme.txt or .wordpress-org/ updates the listing without a release.
+# "Run workflow" builds a ZIP artifact (this is what the first submission uploads).
+
+on:
+  pull_request:
+    paths: [ 'wordpress/**', 'src/**', 'public/**', 'tools/build-wordpress-plugin.php', '.github/workflows/wordpress.yml' ]
+  push:
+    branches: [ main ]
+    paths: [ 'wordpress/**', 'src/**', 'public/**', 'tools/build-wordpress-plugin.php' ]
+    tags: [ 'wordpress-v*' ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Plugin version for the ZIP (must have a section in wordpress/CHANGELOG)'
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  SLUG: self-hosted-bitcoin-donations
+
+jobs:
+  plugin-check:
+    if: github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gmp
+          coverage: none
+      - name: Build the plugin
+        id: build
+        run: |
+          version="${{ github.event.inputs.version }}"
+          if [ -z "$version" ]; then version="$(sed -n '1s/^= \(.*\) =$/\1/p' wordpress/CHANGELOG)"; fi
+          core="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo 'development snapshot')"
+          php tools/build-wordpress-plugin.php "$version" "$core" build
+      - uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: build/${{ env.SLUG }}
+          categories: plugin_repo
+      - name: Pack the ZIP
+        if: github.event_name == 'workflow_dispatch'
+        run: cd build && zip -r "${{ env.SLUG }}.zip" "${{ env.SLUG }}"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: ${{ env.SLUG }}
+          path: build/${{ env.SLUG }}.zip
+
+  release:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'wordpress-v')
+    runs-on: ubuntu-latest
+    # The environment holds SVN_USERNAME / SVN_PASSWORD behind a protection rule (required reviewer).
+    environment: wordpress-org
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Verify the tag signature against the maintainer key stored in the repository
+        run: |
+          export GNUPGHOME="$(mktemp -d)"
+          gpg --import .github/release-signing-key.asc
+          # the keyring holds only the keys of this file, so a tag signed by anyone else fails
+          git -c gpg.program=gpg verify-tag "${{ github.ref_name }}"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gmp
+          coverage: none
+      - name: Run the tests
+        run: php tests/run.php
+        env:
+          REQUIRE_GMP: '1'
+      - name: Build the plugin
+        run: |
+          version="${GITHUB_REF_NAME#wordpress-v}"
+          core="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo 'development snapshot')"
+          php tools/build-wordpress-plugin.php "$version" "$core" build
+      - uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: build/${{ env.SLUG }}
+          categories: plugin_repo
+      - name: Check that the SVN credentials exist
+        id: creds
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+        run: |
+          if [ -z "$SVN_USERNAME" ]; then echo "present=false" >> "$GITHUB_OUTPUT"; echo "No SVN credentials: the deploy step is skipped."; else echo "present=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Deploy to wordpress.org
+        if: steps.creds.outputs.present == 'true'
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ env.SLUG }}
+          BUILD_DIR: build/${{ env.SLUG }}
+          ASSETS_DIR: wordpress/.wordpress-org
+          VERSION: ${{ github.ref_name }}
+
+  listing-update:
+    # readme.txt and assets can change on wordpress.org without a new release
+    if: github.event_name == 'push' && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    environment: wordpress-org
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Did only the listing change?
+        id: scope
+        run: |
+          changed="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" | grep -v -E '^(wordpress/readme\.txt|wordpress/\.wordpress-org/)' || true)"
+          if [ -z "$changed" ]; then echo "only=true" >> "$GITHUB_OUTPUT"; else echo "only=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: shivammathur/setup-php@v2
+        if: steps.scope.outputs.only == 'true'
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Build with the version already released
+        if: steps.scope.outputs.only == 'true'
+        run: |
+          version="$(git tag --list 'wordpress-v*' --sort=-v:refname | head -n 1)"
+          version="${version#wordpress-v}"
+          core="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo 'development snapshot')"
+          if [ -n "$version" ]; then php tools/build-wordpress-plugin.php "$version" "$core" build; fi
+      - name: Check that the SVN credentials exist
+        id: creds
+        if: steps.scope.outputs.only == 'true'
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+        run: |
+          if [ -z "$SVN_USERNAME" ]; then echo "present=false" >> "$GITHUB_OUTPUT"; else echo "present=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Update readme and assets on wordpress.org
+        if: steps.scope.outputs.only == 'true' && steps.creds.outputs.present == 'true'
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ env.SLUG }}
+          BUILD_DIR: build/${{ env.SLUG }}
+          ASSETS_DIR: wordpress/.wordpress-org
+          IGNORE_OTHER_FILES: true

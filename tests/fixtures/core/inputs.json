@@ -1,0 +1,130 @@
+[
+ {
+  "descriptor": "pkh(xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/*)",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "pkh([deadbeef/48h/0h/0h]xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/<0;1>/*)",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "wpkh(xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/*)",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "wpkh([deadbeef/48h/0h/0h]xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/<0;1>/*)",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "sh(wpkh(xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/*))",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "sh(wpkh([deadbeef/48h/0h/0h]xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/<0;1>/*))",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "tr(xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/*)",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "tr([deadbeef/48h/0h/0h]xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/<0;1>/*)",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "wsh(sortedmulti(2,[deadbeef/48'/0'/0']xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/<0;1>/*,[deadbef0/48'/0'/0']xpub661MyMwAqRbcGr5SF6uXLzBkm7mUKPnfL9sM2LLydeUX18PP7xieA1Sx79k75zztM8hn1cWyiDfqDQ6kPZyzzoRaUMgSscSy9pEz69iHiLs/<0;1>/*,[deadbef1/48'/0'/0']xpub661MyMwAqRbcG3qhVgYYG48seiRyQnQ9FEdbYsEXos11V1tpXeH8rceXNXEXNhq47FSeEVsqQMYiarYKhyUyFxCF8SKxMo1FdQxUsg2PXHm/<0;1>/*))",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "wsh(sortedmulti(2,xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/0/*,xpub661MyMwAqRbcGr5SF6uXLzBkm7mUKPnfL9sM2LLydeUX18PP7xieA1Sx79k75zztM8hn1cWyiDfqDQ6kPZyzzoRaUMgSscSy9pEz69iHiLs/0/*,xpub661MyMwAqRbcG3qhVgYYG48seiRyQnQ9FEdbYsEXos11V1tpXeH8rceXNXEXNhq47FSeEVsqQMYiarYKhyUyFxCF8SKxMo1FdQxUsg2PXHm/0/*))",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "wsh(multi(2,[deadbeef/48'/0'/0']xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/<0;1>/*,[deadbef0/48'/0'/0']xpub661MyMwAqRbcGr5SF6uXLzBkm7mUKPnfL9sM2LLydeUX18PP7xieA1Sx79k75zztM8hn1cWyiDfqDQ6kPZyzzoRaUMgSscSy9pEz69iHiLs/<0;1>/*,[deadbef1/48'/0'/0']xpub661MyMwAqRbcG3qhVgYYG48seiRyQnQ9FEdbYsEXos11V1tpXeH8rceXNXEXNhq47FSeEVsqQMYiarYKhyUyFxCF8SKxMo1FdQxUsg2PXHm/<0;1>/*))",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "wsh(multi(2,xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/0/*,xpub661MyMwAqRbcGr5SF6uXLzBkm7mUKPnfL9sM2LLydeUX18PP7xieA1Sx79k75zztM8hn1cWyiDfqDQ6kPZyzzoRaUMgSscSy9pEz69iHiLs/0/*,xpub661MyMwAqRbcG3qhVgYYG48seiRyQnQ9FEdbYsEXos11V1tpXeH8rceXNXEXNhq47FSeEVsqQMYiarYKhyUyFxCF8SKxMo1FdQxUsg2PXHm/0/*))",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "sh(wsh(sortedmulti(2,[deadbeef/48'/0'/0']xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/<0;1>/*,[deadbef0/48'/0'/0']xpub661MyMwAqRbcGr5SF6uXLzBkm7mUKPnfL9sM2LLydeUX18PP7xieA1Sx79k75zztM8hn1cWyiDfqDQ6kPZyzzoRaUMgSscSy9pEz69iHiLs/<0;1>/*,[deadbef1/48'/0'/0']xpub661MyMwAqRbcG3qhVgYYG48seiRyQnQ9FEdbYsEXos11V1tpXeH8rceXNXEXNhq47FSeEVsqQMYiarYKhyUyFxCF8SKxMo1FdQxUsg2PXHm/<0;1>/*)))",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "sh(wsh(sortedmulti(2,xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/0/*,xpub661MyMwAqRbcGr5SF6uXLzBkm7mUKPnfL9sM2LLydeUX18PP7xieA1Sx79k75zztM8hn1cWyiDfqDQ6kPZyzzoRaUMgSscSy9pEz69iHiLs/0/*,xpub661MyMwAqRbcG3qhVgYYG48seiRyQnQ9FEdbYsEXos11V1tpXeH8rceXNXEXNhq47FSeEVsqQMYiarYKhyUyFxCF8SKxMo1FdQxUsg2PXHm/0/*)))",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "sh(wsh(multi(2,[deadbeef/48'/0'/0']xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/<0;1>/*,[deadbef0/48'/0'/0']xpub661MyMwAqRbcGr5SF6uXLzBkm7mUKPnfL9sM2LLydeUX18PP7xieA1Sx79k75zztM8hn1cWyiDfqDQ6kPZyzzoRaUMgSscSy9pEz69iHiLs/<0;1>/*,[deadbef1/48'/0'/0']xpub661MyMwAqRbcG3qhVgYYG48seiRyQnQ9FEdbYsEXos11V1tpXeH8rceXNXEXNhq47FSeEVsqQMYiarYKhyUyFxCF8SKxMo1FdQxUsg2PXHm/<0;1>/*)))",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "sh(wsh(multi(2,xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/0/*,xpub661MyMwAqRbcGr5SF6uXLzBkm7mUKPnfL9sM2LLydeUX18PP7xieA1Sx79k75zztM8hn1cWyiDfqDQ6kPZyzzoRaUMgSscSy9pEz69iHiLs/0/*,xpub661MyMwAqRbcG3qhVgYYG48seiRyQnQ9FEdbYsEXos11V1tpXeH8rceXNXEXNhq47FSeEVsqQMYiarYKhyUyFxCF8SKxMo1FdQxUsg2PXHm/0/*)))",
+  "network": "mainnet"
+ },
+ {
+  "descriptor": "pkh(tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/*)",
+  "network": "signet"
+ },
+ {
+  "descriptor": "pkh([deadbeef/48h/0h/0h]tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/<0;1>/*)",
+  "network": "signet"
+ },
+ {
+  "descriptor": "wpkh(tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/*)",
+  "network": "signet"
+ },
+ {
+  "descriptor": "wpkh([deadbeef/48h/0h/0h]tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/<0;1>/*)",
+  "network": "signet"
+ },
+ {
+  "descriptor": "sh(wpkh(tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/*))",
+  "network": "signet"
+ },
+ {
+  "descriptor": "sh(wpkh([deadbeef/48h/0h/0h]tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/<0;1>/*))",
+  "network": "signet"
+ },
+ {
+  "descriptor": "tr(tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/*)",
+  "network": "signet"
+ },
+ {
+  "descriptor": "tr([deadbeef/48h/0h/0h]tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/<0;1>/*)",
+  "network": "signet"
+ },
+ {
+  "descriptor": "wsh(sortedmulti(2,[deadbeef/48'/0'/0']tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/<0;1>/*,[deadbef0/48'/0'/0']tpubD6NzVbkrYhZ4YeGHhHtcYuX86Es8JnHisnTeNtQ7yZEQkR46CBZjJT7nMBptcVx893EgdC2rFKVsuabMnRqEtEssXxRkZ97CjmqPrE2Ncft/<0;1>/*,[deadbef1/48'/0'/0']tpubD6NzVbkrYhZ4Xr2YwsXdTyUEyqXdQAuCnsDtuRHg9mkuEJZXbs8E14KMcZKJuCnHu9yYr5PhwTNmH32w6qLD9PeYC35G3KfVDNYtdbmo91n/<0;1>/*))",
+  "network": "signet"
+ },
+ {
+  "descriptor": "wsh(sortedmulti(2,tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/0/*,tpubD6NzVbkrYhZ4YeGHhHtcYuX86Es8JnHisnTeNtQ7yZEQkR46CBZjJT7nMBptcVx893EgdC2rFKVsuabMnRqEtEssXxRkZ97CjmqPrE2Ncft/0/*,tpubD6NzVbkrYhZ4Xr2YwsXdTyUEyqXdQAuCnsDtuRHg9mkuEJZXbs8E14KMcZKJuCnHu9yYr5PhwTNmH32w6qLD9PeYC35G3KfVDNYtdbmo91n/0/*))",
+  "network": "signet"
+ },
+ {
+  "descriptor": "wsh(multi(2,[deadbeef/48'/0'/0']tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/<0;1>/*,[deadbef0/48'/0'/0']tpubD6NzVbkrYhZ4YeGHhHtcYuX86Es8JnHisnTeNtQ7yZEQkR46CBZjJT7nMBptcVx893EgdC2rFKVsuabMnRqEtEssXxRkZ97CjmqPrE2Ncft/<0;1>/*,[deadbef1/48'/0'/0']tpubD6NzVbkrYhZ4Xr2YwsXdTyUEyqXdQAuCnsDtuRHg9mkuEJZXbs8E14KMcZKJuCnHu9yYr5PhwTNmH32w6qLD9PeYC35G3KfVDNYtdbmo91n/<0;1>/*))",
+  "network": "signet"
+ },
+ {
+  "descriptor": "wsh(multi(2,tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/0/*,tpubD6NzVbkrYhZ4YeGHhHtcYuX86Es8JnHisnTeNtQ7yZEQkR46CBZjJT7nMBptcVx893EgdC2rFKVsuabMnRqEtEssXxRkZ97CjmqPrE2Ncft/0/*,tpubD6NzVbkrYhZ4Xr2YwsXdTyUEyqXdQAuCnsDtuRHg9mkuEJZXbs8E14KMcZKJuCnHu9yYr5PhwTNmH32w6qLD9PeYC35G3KfVDNYtdbmo91n/0/*))",
+  "network": "signet"
+ },
+ {
+  "descriptor": "sh(wsh(sortedmulti(2,[deadbeef/48'/0'/0']tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/<0;1>/*,[deadbef0/48'/0'/0']tpubD6NzVbkrYhZ4YeGHhHtcYuX86Es8JnHisnTeNtQ7yZEQkR46CBZjJT7nMBptcVx893EgdC2rFKVsuabMnRqEtEssXxRkZ97CjmqPrE2Ncft/<0;1>/*,[deadbef1/48'/0'/0']tpubD6NzVbkrYhZ4Xr2YwsXdTyUEyqXdQAuCnsDtuRHg9mkuEJZXbs8E14KMcZKJuCnHu9yYr5PhwTNmH32w6qLD9PeYC35G3KfVDNYtdbmo91n/<0;1>/*)))",
+  "network": "signet"
+ },
+ {
+  "descriptor": "sh(wsh(sortedmulti(2,tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/0/*,tpubD6NzVbkrYhZ4YeGHhHtcYuX86Es8JnHisnTeNtQ7yZEQkR46CBZjJT7nMBptcVx893EgdC2rFKVsuabMnRqEtEssXxRkZ97CjmqPrE2Ncft/0/*,tpubD6NzVbkrYhZ4Xr2YwsXdTyUEyqXdQAuCnsDtuRHg9mkuEJZXbs8E14KMcZKJuCnHu9yYr5PhwTNmH32w6qLD9PeYC35G3KfVDNYtdbmo91n/0/*)))",
+  "network": "signet"
+ },
+ {
+  "descriptor": "sh(wsh(multi(2,[deadbeef/48'/0'/0']tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/<0;1>/*,[deadbef0/48'/0'/0']tpubD6NzVbkrYhZ4YeGHhHtcYuX86Es8JnHisnTeNtQ7yZEQkR46CBZjJT7nMBptcVx893EgdC2rFKVsuabMnRqEtEssXxRkZ97CjmqPrE2Ncft/<0;1>/*,[deadbef1/48'/0'/0']tpubD6NzVbkrYhZ4Xr2YwsXdTyUEyqXdQAuCnsDtuRHg9mkuEJZXbs8E14KMcZKJuCnHu9yYr5PhwTNmH32w6qLD9PeYC35G3KfVDNYtdbmo91n/<0;1>/*)))",
+  "network": "signet"
+ },
+ {
+  "descriptor": "sh(wsh(multi(2,tpubD6NzVbkrYhZ4Y72Pb49cHGe9GdDUt3nMSksjFesF4Jtwj3QEosegYf12sWHGNvZEmJSdbhV1P7wA3bYuwz2rNAyzjMLpL9B7G8xb6Uuwxky/0/*,tpubD6NzVbkrYhZ4YeGHhHtcYuX86Es8JnHisnTeNtQ7yZEQkR46CBZjJT7nMBptcVx893EgdC2rFKVsuabMnRqEtEssXxRkZ97CjmqPrE2Ncft/0/*,tpubD6NzVbkrYhZ4Xr2YwsXdTyUEyqXdQAuCnsDtuRHg9mkuEJZXbs8E14KMcZKJuCnHu9yYr5PhwTNmH32w6qLD9PeYC35G3KfVDNYtdbmo91n/0/*)))",
+  "network": "signet"
+ }
+]

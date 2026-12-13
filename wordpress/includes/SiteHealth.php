@@ -1,0 +1,56 @@
+<?php
+declare( strict_types = 1 );
+
+namespace BitcoinDonationsWp;
+
+defined( 'ABSPATH' ) || exit;
+
+/** A direct Site Health test fed by the core's installation report; it never contacts the payment-check service. */
+final class SiteHealth
+{
+    public const TEST_ID = 'bitcoin_donations_payment_check';
+
+    public function __construct( private readonly Runtime $runtime )
+    {
+    }
+
+    public function register(): void
+    {
+        add_filter( 'site_status_tests', [ $this, 'addTest' ] );
+    }
+
+    /**
+     * @param array<string, mixed> $tests
+     * @return array<string, mixed>
+     */
+    public function addTest( array $tests ): array
+    {
+        $tests['direct'][ self::TEST_ID ] = [
+            'label' => __( 'Bitcoin donations payment check', 'self-hosted-bitcoin-donations' ),
+            'test' => [ $this, 'run' ],
+        ];
+        return $tests;
+    }
+
+    /** @return array<string, mixed> */
+    public function run(): array
+    {
+        $health = $this->runtime->health();
+        [ $status, $label, $description ] = match ( true ) {
+            $health['status'] === 'working' && ! $health['exhausted'] => [ 'good', __( 'Bitcoin donations are being checked', 'self-hosted-bitcoin-donations' ), __( 'The payment-check service answers and the donation address advances after payments.', 'self-hosted-bitcoin-donations' ) ],
+            $health['status'] === 'working' => [ 'recommended', __( 'The bitcoin address list is used up', 'self-hosted-bitcoin-donations' ), __( 'Every address of the list has received a payment. Add more addresses in the Bitcoin Donations settings.', 'self-hosted-bitcoin-donations' ) ],
+            $health['status'] === 'failing' => [ 'recommended', __( 'Bitcoin donations cannot check payments', 'self-hosted-bitcoin-donations' ), __( 'The payment-check service has not answered correctly. The last verified address stays on display. Check the Bitcoin Donations settings.', 'self-hosted-bitcoin-donations' ) ],
+            $health['status'] === 'error' => [ 'critical', __( 'The bitcoin donation settings cannot be used', 'self-hosted-bitcoin-donations' ), __( 'Visitors see nothing. Open the Bitcoin Donations settings to see the problem.', 'self-hosted-bitcoin-donations' ) ],
+            $health['status'] === 'unconfirmed' => [ 'recommended', __( 'Bitcoin donation addresses are not confirmed yet', 'self-hosted-bitcoin-donations' ), __( 'Visitors see nothing until you confirm the first addresses in the Bitcoin Donations settings.', 'self-hosted-bitcoin-donations' ) ],
+            default => [ 'recommended', __( 'Bitcoin donations are not set up yet', 'self-hosted-bitcoin-donations' ), __( 'Nothing is shown to visitors until you finish the Bitcoin Donations settings.', 'self-hosted-bitcoin-donations' ) ],
+        };
+        return [
+            'label' => $label,
+            'status' => $status,
+            'badge' => [ 'label' => __( 'Bitcoin donations', 'self-hosted-bitcoin-donations' ), 'color' => $status === 'good' ? 'green' : ( $status === 'critical' ? 'red' : 'orange' ) ],
+            'description' => '<p>' . esc_html( $description ) . '</p>',
+            'actions' => '',
+            'test' => self::TEST_ID,
+        ];
+    }
+}

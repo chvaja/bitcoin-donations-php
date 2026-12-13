@@ -1,0 +1,25 @@
+{
+ "wallet_name": "w",
+ "descriptors": [
+  {
+   "desc": "wpkh([deadbeef/48h/0h/0h]xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/1/*)#a0u53qdq",
+   "active": true,
+   "internal": true,
+   "range": [
+    0,
+    999
+   ],
+   "next": 0
+  },
+  {
+   "desc": "wpkh([deadbeef/48h/0h/0h]xpub661MyMwAqRbcGJqY8sAX5MJmwW7ptfHHu8HRu6p6iQ93ykjXjeobQDLCdUCUrRbzyPuiz7y8r277MR4JZ8BcUjXhfkbWecWsgBNBLPn6D39/0/*)#vme4v4ac",
+   "active": true,
+   "internal": false,
+   "range": [
+    0,
+    999
+   ],
+   "next": 0
+  }
+ ]
+}

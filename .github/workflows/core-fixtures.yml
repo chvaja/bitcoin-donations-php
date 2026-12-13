@@ -1,0 +1,31 @@
+name: core-fixtures
+
+# Regenerates the expected addresses from Bitcoin Core and fails if they differ from the committed fixture.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tests/fixtures/core/inputs.json'
+      - 'tools/generate-core-fixtures.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    env:
+      CORE_VERSION: '29.0'
+      CORE_SHA256: 'a681e4f6ce524c338a105f214613605bac6c33d58c31dc5135bbc02bc458bb6c'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify Bitcoin Core
+        run: |
+          curl -fsSL -o core.tar.gz "https://bitcoincore.org/bin/bitcoin-core-${CORE_VERSION}/bitcoin-${CORE_VERSION}-x86_64-linux-gnu.tar.gz"
+          echo "${CORE_SHA256}  core.tar.gz" | sha256sum --check -
+          tar -xzf core.tar.gz
+          echo "$PWD/bitcoin-${CORE_VERSION}/bin" >> "$GITHUB_PATH"
+      - name: Regenerate fixtures from Bitcoin Core
+        run: tools/generate-core-fixtures.sh
+      - name: Fail on any difference
+        run: git diff --exit-code tests/fixtures/core/addresses.json

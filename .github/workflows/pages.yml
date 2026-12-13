@@ -1,0 +1,40 @@
+name: pages
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'demo/**', 'public/**', 'src/Widget/**', 'tools/render-demo.php' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check demo input
+        id: input
+        run: |
+          if [ -f demo/addresses.txt ]; then echo "present=1" >> "$GITHUB_OUTPUT"; else echo "No demo/addresses.txt; nothing to publish"; fi
+      - uses: shivammathur/setup-php@v2
+        if: steps.input.outputs.present == '1'
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Render demo with the real widget renderer
+        if: steps.input.outputs.present == '1'
+        run: php tools/render-demo.php site
+      - uses: actions/configure-pages@v5
+        if: steps.input.outputs.present == '1'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.input.outputs.present == '1'
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        if: steps.input.outputs.present == '1'

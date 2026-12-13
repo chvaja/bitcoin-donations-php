@@ -1,0 +1,14 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "bitcoin-donations/donation",
+    "title": "Bitcoin Donation",
+    "category": "widgets",
+    "icon": "money-alt",
+    "description": "Shows the current bitcoin donation address with a QR code.",
+    "keywords": [ "bitcoin", "donation", "donate" ],
+    "textdomain": "self-hosted-bitcoin-donations",
+    "supports": { "html": false },
+    "editorScript": "bitcoin-donations-block-editor",
+    "style": "bitcoin-donations-widget"
+}

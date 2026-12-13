@@ -1,0 +1,17 @@
+/* Stable class names (prefix bd-): override them in your own stylesheet. */
+.bd-widget {
+    max-width: 18rem;
+    padding: 1rem;
+    border: 1px solid #d0d0d0;
+    border-radius: 0.5rem;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+}
+.bd-title { margin: 0 0 0.5rem; font-weight: 600; }
+.bd-qr svg { display: block; width: 100%; height: auto; }
+.bd-address { margin: 0.5rem 0; word-break: break-all; font-size: 0.8rem; }
+.bd-link { color: inherit; }
+.bd-copy { margin-top: 0.25rem; padding: 0.35rem 0.9rem; cursor: pointer; }
+.bd-setup { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
+.bd-setup code, .bd-setup pre { word-break: break-all; white-space: pre-wrap; }
+.bd-problem { padding: 0.5rem 0.75rem; border-left: 4px solid #c0392b; background: #fdecea; }
