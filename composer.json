@@ -1,6 +1,6 @@
 {
     "name": "chvaja/bitcoin-donations-php",
-    "description": "Accept bitcoin donations on your own PHP site: shows an address from your xpub or descriptor and advances to a new one after each payment. Zero dependencies.",
+    "description": "Bitcoin donate button for your site or WordPress: on-chain (xpub/multisig) and Lightning, self-hosted, no third party, no payment server, no dependencies.",
     "type": "library",
     "license": "MIT",
     "homepage": "https://github.com/chvaja/bitcoin-donations-php",
@@ -8,7 +8,7 @@
         "issues": "https://github.com/chvaja/bitcoin-donations-php/issues",
         "source": "https://github.com/chvaja/bitcoin-donations-php"
     },
-    "keywords": [ "bitcoin", "donations", "xpub", "descriptor", "multisig", "self-hosted", "privacy", "php", "qr-code" ],
+    "keywords": [ "bitcoin", "donations", "donate-button", "lightning", "lightning-address", "lnurl", "bolt12", "xpub", "multisig", "descriptor", "self-hosted", "self-custody", "wordpress", "qr-code", "btcpay-alternative", "privacy", "php" ],
     "require": {
         "php": ">=8.1"
     },
