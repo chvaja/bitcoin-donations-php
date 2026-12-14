@@ -11,6 +11,7 @@ declare( strict_types = 1 );
  *   clashes with another copy of the library loaded by a theme or another plugin;
  * - every PHP file of core/ gets the direct-access guard WordPress requires and a phpcs annotation for the two
  *   patterns of a framework-free library that WordPress coding standards flag (see BD_BUILD_PHPCS);
+ * - demo/addresses.txt (public signet test addresses) is copied to data/signet-demo-addresses.txt for the settings page;
  * - the widget's render() (emits stylesheet and script tags) is left out: the plugin enqueues the assets itself;
  * - directly executable files (JSON endpoint, setup page, CLI), tests and tools are not copied, nor are the HTTP
  *   clients and the file state store, which the plugin replaces with WordPress services.
@@ -48,9 +49,11 @@ function bd_build_wordpress_plugin( string $repo, string $outDir, string $versio
         bd_build_copy( $source . '/' . $relative, $target . '/' . $relative, bd_build_is_php( $relative ) ? 'plugin' : null );
     }
     bd_build_copy_core( $repo, $target . '/core' );
+    // The public signet test addresses behind the settings page's "Try it on signet first" button.
+    bd_build_copy( $repo . '/demo/addresses.txt', $target . '/data/signet-demo-addresses.txt', null );
 
     $main = $target . '/' . $slug . '.php';
-    $code = (string) file_get_contents( $main );
+    $code = bd_build_strip_template_note( (string) file_get_contents( $main ), '// ' );
     $code = preg_replace( '/^( \* Version:\s+)\S+/m', '${1}' . $version, $code, 1, $count1 );
     $code = preg_replace( "/define\\( 'BITCOIN_DONATIONS_VERSION', '[^']*' \\);/", "define( 'BITCOIN_DONATIONS_VERSION', '" . $version . "' );", $code, 1, $count2 );
     if ( $count1 !== 1 || $count2 !== 1 ) {
@@ -59,9 +62,36 @@ function bd_build_wordpress_plugin( string $repo, string $outDir, string $versio
     file_put_contents( $main, $code );
 
     $readme = (string) file_get_contents( $target . '/readme.txt' );
+    $readme = bd_build_strip_template_note( $readme, '<!-- ' );
     $readme = strtr( $readme, [ '{{VERSION}}' => $version, '{{CORE_VERSION}}' => $coreVersion, '{{CHANGELOG}}' => $changelog ] );
     file_put_contents( $target . '/readme.txt', $readme );
+    bd_build_assert_no_leftovers( $target );
     return $target;
+}
+
+/** Removes the one-line note that marks a source file as a template (it starts with TEMPLATE: after $opening); the built file must not carry it. */
+function bd_build_strip_template_note( string $text, string $opening ): string
+{
+    $result = preg_replace( '/^' . preg_quote( $opening, '/' ) . 'TEMPLATE:[^\n]*\R/m', '', $text, -1, $count );
+    if ( $count !== 1 ) {
+        throw new RuntimeException( 'a template file must carry exactly one TEMPLATE: note line' );
+    }
+    return (string) $result;
+}
+
+/** A release must not carry an unreplaced template marker or the development version string. */
+function bd_build_assert_no_leftovers( string $target ): void
+{
+    foreach ( bd_build_files( $target ) as $relative ) {
+        if ( preg_match( '/\.(php|txt|json|md|css|js)$/', $relative ) !== 1 || str_starts_with( $relative, 'core/public/vendor/' ) ) {
+            continue;
+        }
+        $text = (string) file_get_contents( $target . '/' . $relative );
+        if ( preg_match( '/\{\{[A-Z_]+\}\}/', $text ) === 1 || str_contains( $text, '0.0.0-dev' ) || str_contains( $text, 'TEMPLATE:' ) ) {
+            bd_build_remove( $target );
+            throw new RuntimeException( 'unreplaced template marker or development version in ' . $relative );
+        }
+    }
 }
 
 /** The slug is the name of the one main file next to uninstall.php; the text domain must equal it. */

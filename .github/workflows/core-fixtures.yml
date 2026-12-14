@@ -15,10 +15,10 @@ jobs:
   regenerate:
     runs-on: ubuntu-latest
     env:
-      CORE_VERSION: '29.0'
-      CORE_SHA256: 'a681e4f6ce524c338a105f214613605bac6c33d58c31dc5135bbc02bc458bb6c'
+      CORE_VERSION: '31.1'
+      CORE_SHA256: 'b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Download and verify Bitcoin Core
         run: |
           curl -fsSL -o core.tar.gz "https://bitcoincore.org/bin/bitcoin-core-${CORE_VERSION}/bitcoin-${CORE_VERSION}-x86_64-linux-gnu.tar.gz"

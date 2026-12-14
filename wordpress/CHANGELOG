@@ -1,2 +1,6 @@
-= 0.1.0 =
-* First release: settings page with wallet or address-list input, confirmation of the first addresses, block and shortcode, Site Health test and privacy policy text.
+= 1.0.0 =
+* First release: a settings page with a status box and a choice of on-chain source (wallet, address list, one fixed address; Lightning only by leaving it empty), confirmation of the first addresses, a block and the shortcode `[bitcoin_donate]`, a Site Health test and a privacy policy text.
+* Optional Lightning address and BOLT12 offer, shown as soon as they are valid. A "Check Lightning address" button asks the domain of the address once whether it answers. The dialog has Lightning and On-chain tabs (when both are configured) and shows the payment description under its title.
+* The settings page is translated into 19 languages (machine translations, corrections welcome on translate.wordpress.org). The Status box warns when the background payment check does not seem to run (WP-Cron cannot start on quiet sites or hosts that block a site from calling itself) and explains the fix, a real server cron job.
+* The text of the donation button can be changed: site-wide on the settings page, and per placement with the shortcode attribute `button` or the block's sidebar field.
+* A bare xpub is read as Native SegWit; the settings page says which address type was used.

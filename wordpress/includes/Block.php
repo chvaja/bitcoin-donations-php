@@ -25,19 +25,20 @@ final class Block
         wp_register_script(
             self::EDITOR_HANDLE,
             $this->plugin->url( 'block/editor.js' ),
-            [ 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-server-side-render', 'wp-i18n' ],
+            [ 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n' ],
             defined( 'BITCOIN_DONATIONS_VERSION' ) ? BITCOIN_DONATIONS_VERSION : null,
             [ 'in_footer' => true ]
         );
-        wp_set_script_translations( self::EDITOR_HANDLE, 'self-hosted-bitcoin-donations' );
+        wp_set_script_translations( self::EDITOR_HANDLE, 'self-hosted-bitcoin-donations', $this->plugin->path( 'languages' ) );
         wp_add_inline_script( self::EDITOR_HANDLE, 'window.bitcoinDonationsBlock = ' . wp_json_encode( [
             'canManage' => current_user_can( 'manage_options' ),
         ] ) . ';', 'before' );
         register_block_type( $dir, [ 'render_callback' => [ $this, 'render' ] ] );
     }
 
-    public function render(): string
+    /** @param array<string, mixed> $attributes */
+    public function render( array $attributes = [] ): string
     {
-        return $this->plugin->renderWidget();
+        return $this->plugin->renderWidget( is_string( $attributes['button'] ?? null ) ? $attributes['button'] : '' );
     }
 }

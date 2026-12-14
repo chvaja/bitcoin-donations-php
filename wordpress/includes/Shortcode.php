@@ -5,7 +5,7 @@ namespace BitcoinDonationsWp;
 
 defined( 'ABSPATH' ) || exit;
 
-/** The [bitcoin_donate] shortcode. It takes no attributes: a site has one wallet. */
+/** The [bitcoin_donate] shortcode. The only attribute is button="...", the text of the donation button for this one placement: a site has one wallet. */
 final class Shortcode
 {
     public const TAG = 'bitcoin_donate';
@@ -24,9 +24,11 @@ final class Shortcode
         }, 20 );
     }
 
-    public function render(): string
+    /** @param array<string, string>|string $atts */
+    public function render( array|string $atts = [] ): string
     {
-        return $this->plugin->renderWidget();
+        $atts = shortcode_atts( [ 'button' => '' ], $atts, self::TAG );
+        return $this->plugin->renderWidget( (string) $atts['button'] );
     }
 
     /** True when the tag belongs to some other plugin (checked on the settings page). */

@@ -33,7 +33,12 @@ final class FileStateStore implements StateStore
     {
         $path = $this->statePath( $id );
         $tmp = $path . '.' . bin2hex( random_bytes( 4 ) ) . '.tmp';
-        if ( @file_put_contents( $tmp, $data ) === false ) {
+        $previousMask = umask( 0077 );
+        $written = @file_put_contents( $tmp, $data );
+        umask( $previousMask );
+        // Owner-only whatever the umask or the permissions of a directory the owner created.
+        if ( $written === false || ! @chmod( $tmp, 0600 ) ) {
+            @unlink( $tmp );
             return false;
         }
         if ( ! @rename( $tmp, $path ) ) {
@@ -45,10 +50,13 @@ final class FileStateStore implements StateStore
 
     public function tryLock( string $id ): LockResult
     {
+        $previousMask = umask( 0077 );
         $handle = @fopen( $this->dir . '/refresh-' . $id . '.lock', 'c' );
+        umask( $previousMask );
         if ( $handle === false ) {
             return LockResult::unsupported();
         }
+        @chmod( $this->dir . '/refresh-' . $id . '.lock', 0600 );
         $wouldBlock = 0;
         if ( flock( $handle, LOCK_EX | LOCK_NB, $wouldBlock ) ) {
             return LockResult::acquired( $handle );

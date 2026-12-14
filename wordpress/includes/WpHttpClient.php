@@ -13,14 +13,23 @@ defined( 'ABSPATH' ) || exit;
  *
  * The user agent is generic on purpose: the WordPress default contains the site address, which would tell the
  * payment-check service whose donation addresses it is asked about. Redirects are not followed and the response
- * size is capped. wp_remote_get() (not the "safe" variant) is used because a self-hosted Esplora instance in a
+ * size is capped. wp_remote_get() (not the "safe" variant) is used for the payment-check service because a self-hosted Esplora instance in a
  * private network is a legitimate setup; on a network of sites only the network administrator may choose that URL.
  */
 final class WpHttpClient implements HttpClient
 {
+    /**
+     * @param bool $safe use wp_safe_remote_get(), which refuses URLs that point at private or local addresses; for
+     *                   requests to a host the owner does not run (the Lightning address check)
+     */
+    public function __construct( private readonly bool $safe = false )
+    {
+    }
+
     public function get( string $url, float $timeout ): HttpResponse
     {
-        $response = wp_remote_get( $url, [
+        $request = $this->safe ? 'wp_safe_remote_get' : 'wp_remote_get';
+        $response = $request( $url, [
             'timeout' => $timeout,
             'redirection' => 0,
             'sslverify' => true,

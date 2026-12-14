@@ -1,0 +1,781 @@
+# Copyright (C) 2026 chvaja
+# This file is distributed under the MIT.
+msgid ""
+msgstr ""
+"Project-Id-Version: Self-Hosted Bitcoin Donations\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/self-hosted-bitcoin-donations\n"
+"POT-Creation-Date: 2026-12-14T20:40:32+00:00\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: Machine translation\n"
+"Language-Team: Machine translation, corrections welcome on translate.wordpress.org\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: self-hosted-bitcoin-donations\n"
+"X-Generator: WP-CLI 3.0.1\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Plugin Name of the plugin
+#: self-hosted-bitcoin-donations.php:3 includes/Privacy.php:25
+msgid "Self-Hosted Bitcoin Donations"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: self-hosted-bitcoin-donations.php:4
+msgid "https://github.com/chvaja/bitcoin-donations-php"
+msgstr ""
+
+#. Description of the plugin
+#: self-hosted-bitcoin-donations.php:5
+msgid "Accept bitcoin donations from your own wallet. Shows an address and a QR code and moves to the next address after a payment. Your wallet key is never sent to any service by this plugin."
+msgstr "使用您自己的钱包接收比特币捐赠。显示地址和二维码，收到付款后切换到下一个地址。此插件不会把您的钱包密钥发送给任何服务。"
+
+#. Author of the plugin
+#: self-hosted-bitcoin-donations.php:9
+msgid "chvaja"
+msgstr ""
+
+#. Author URI of the plugin
+#: self-hosted-bitcoin-donations.php:10
+msgid "https://github.com/chvaja"
+msgstr ""
+
+#: includes/AdminPage.php:41 includes/AdminPage.php:42
+#: includes/AdminPage.php:105
+msgid "Bitcoin Donations"
+msgstr "Bitcoin Donations"
+
+#: includes/AdminPage.php:52 includes/AdminPage.php:92
+msgid "You are not allowed to do this."
+msgstr "您无权执行此操作。"
+
+#: includes/AdminPage.php:130
+msgid "Confirmed. The widget appears after the first payment check, within about a minute."
+msgstr "已确认。小部件将在首次付款检查后（约一分钟内）出现。"
+
+#: includes/AdminPage.php:131
+msgid "Type the last characters of the address in the field below to confirm the addresses."
+msgstr "请在下方字段中输入地址的最后几个字符以确认地址。"
+
+#: includes/AdminPage.php:132
+msgid "What you typed does not match the addresses derived from your settings. Compare them with your wallet and check what you entered. Nothing was confirmed."
+msgstr "您输入的内容与根据设置生成的地址不符。请与您的钱包核对，并检查所输入的内容。未确认任何内容。"
+
+#: includes/AdminPage.php:133
+msgid "The list of addresses changed since this form was shown. Please compare it again and confirm again."
+msgstr "自显示此表单以来，地址列表已发生变化。请重新核对并再次确认。"
+
+#: includes/AdminPage.php:134
+msgid "The settings cannot be used yet, so there is nothing to confirm."
+msgstr "设置尚无法使用，因此没有需要确认的内容。"
+
+#: includes/AdminPage.php:144
+msgid "The signet test addresses were filled in and saved. They are test addresses, not real money. Confirm them in the Status box to continue."
+msgstr "已填入并保存 signet 测试地址。它们是测试地址，不是真实资金。请在“状态”框中确认它们以继续。"
+
+#: includes/AdminPage.php:146
+msgid "Nothing was changed: an on-chain source is already entered and confirmed. Empty it first if you want to try the signet test addresses."
+msgstr "未做任何更改：链上来源已填写并确认。如果想试用 signet 测试地址，请先清空它。"
+
+#: includes/AdminPage.php:148
+msgid "The test addresses are not available in this copy of the plugin."
+msgstr "此插件副本中没有测试地址。"
+
+#: includes/AdminPage.php:153
+msgid "If you use a plugin that caches pages, clear its cache now. Otherwise visitors may keep seeing the addresses of the previous wallet, or an empty space."
+msgstr "如果您使用了缓存页面的插件，请现在清除其缓存。否则访客可能仍会看到之前钱包的地址，或一片空白。"
+
+#: includes/AdminPage.php:165
+msgid "Test connection: the payment-check service answered."
+msgstr "连接测试：付款检查服务已响应。"
+
+#: includes/AdminPage.php:167
+msgid "Test connection: nothing to test, this setup never asks a payment-check service."
+msgstr "连接测试：无需测试，此设置从不查询付款检查服务。"
+
+#: includes/AdminPage.php:169
+msgid "Test connection: enter and save an on-chain source first."
+msgstr "连接测试：请先输入并保存 On-chain 来源。"
+
+#: includes/AdminPage.php:171
+msgid "Test connection: the saved settings cannot be used yet, see the Status box."
+msgstr "连接测试：已保存的设置尚无法使用，请查看“状态”框。"
+
+#. translators: %s: short error code
+#: includes/AdminPage.php:174
+#, php-format
+msgid "Test connection failed: the payment-check service is unreachable (%s)."
+msgstr "连接测试失败：无法连接付款检查服务（%s）。"
+
+#: includes/AdminPage.php:188
+msgid "Nothing to check yet: enter a Lightning address or a BOLT12 offer and try again."
+msgstr "还没有可检查的内容：请输入 Lightning 地址或 BOLT12 offer，然后重试。"
+
+#: includes/AdminPage.php:190
+msgid "The check could not run because the saved settings are not usable yet. The Status box says what to fix."
+msgstr "由于已保存的设置尚无法使用，检查无法运行。“状态”框会说明需要修复什么。"
+
+#: includes/AdminPage.php:198
+msgid "The BOLT12 offer looks valid. Nothing more can be tested, because an offer has no server to ask."
+msgstr "BOLT12 offer 看起来有效。无法再做更多测试，因为 offer 没有可查询的服务器。"
+
+#: includes/AdminPage.php:200
+msgid "The BOLT12 offer is not valid. Copy it again from your Lightning wallet; it starts with lno1. The Status box has details."
+msgstr "BOLT12 offer 无效。请从您的 Lightning 钱包重新复制；它以 lno1 开头。详情见“状态”框。"
+
+#: includes/AdminPage.php:207
+msgid "The Lightning address works: its provider answered and is ready to receive payments."
+msgstr "Lightning 地址可用：其服务商已响应，可以接收付款。"
+
+#: includes/AdminPage.php:208
+msgid "The Lightning address is not valid. It should look like an email address, for example you@example.com."
+msgstr "Lightning 地址无效。它应当类似电子邮件地址，例如 you@example.com。"
+
+#: includes/AdminPage.php:209
+msgid "The Lightning address does not work: your website could not reach its provider. Check the part after the @, or try again later."
+msgstr "Lightning 地址不可用：您的网站无法连接其服务商。请检查 @ 后面的部分，或稍后重试。"
+
+#: includes/AdminPage.php:210
+msgid "The Lightning address does not work: its provider does not know this name. Check the part before the @."
+msgstr "Lightning 地址不可用：其服务商不认识此名称。请检查 @ 前面的部分。"
+
+#. translators: %d: HTTP status code the provider answered with
+#: includes/AdminPage.php:212
+#, php-format
+msgid "The Lightning address does not work right now: its provider answered with an error (HTTP %d). Try again later or ask your provider."
+msgstr "Lightning 地址目前无法使用：其服务商返回了错误（HTTP %d）。请稍后再试，或咨询您的服务商。"
+
+#: includes/AdminPage.php:213
+msgid "The Lightning address does not work right now: its provider redirects the request, which is not allowed for Lightning addresses. Ask your provider."
+msgstr "Lightning 地址目前无法使用：其服务商对请求进行了重定向，而 Lightning 地址不允许这样做。请咨询您的服务商。"
+
+#: includes/AdminPage.php:214 includes/AdminPage.php:216
+msgid "The Lightning address does not work: its provider answered, but not with a payment request. Check that it is a Lightning address from your wallet or service."
+msgstr "Lightning 地址不可用：服务商有响应，但返回的不是付款请求。请确认它是来自您的钱包或服务的 Lightning 地址。"
+
+#: includes/AdminPage.php:215
+msgid "The Lightning address does not work: its provider answered with an error. Check the address or ask your provider."
+msgstr "Lightning 地址不可用：服务商返回了错误。请检查地址或询问您的服务商。"
+
+#: includes/AdminPage.php:217
+msgid "The Lightning address does not work: the answer of its provider is incomplete (it does not say where to send payments). Ask your provider."
+msgstr "Lightning 地址不可用：服务商的响应不完整（未说明付款发送到何处）。请询问您的服务商。"
+
+#: includes/AdminPage.php:218
+msgid "The Lightning address does not work: the answer of its provider is incomplete (it does not say which amounts it accepts). Ask your provider."
+msgstr "Lightning 地址不可用：服务商的响应不完整（未说明接受的金额范围）。请询问您的服务商。"
+
+#: includes/AdminPage.php:230
+msgid "Another plugin already uses the shortcode [bitcoin_donate], so it will not show this widget. Use the \"Bitcoin Donation\" block instead."
+msgstr "另一个插件已在使用短代码 [bitcoin_donate]，因此不会显示此小部件。请改用“Bitcoin Donation”区块。"
+
+#: includes/AdminPage.php:236
+msgid "Get started"
+msgstr "快速开始"
+
+#: includes/AdminPage.php:237
+msgid "Choose the network and where your on-chain addresses come from."
+msgstr "选择网络以及 On-chain 地址的来源。"
+
+#: includes/AdminPage.php:238
+msgid "Paste your wallet, address list or single address, and save."
+msgstr "粘贴您的钱包、地址列表或单个地址，然后保存。"
+
+#: includes/AdminPage.php:239
+msgid "Compare the first addresses shown in the Status box with your wallet, and confirm them."
+msgstr "将“状态”框中显示的前几个地址与您的钱包核对，并确认。"
+
+#: includes/AdminPage.php:240
+msgid "Only want Lightning? Leave the on-chain source empty and fill in a Lightning field."
+msgstr "只想使用 Lightning？请将 On-chain 来源留空，并填写 Lightning 字段。"
+
+#: includes/AdminPage.php:242
+msgid "Try it on signet first."
+msgstr "先在 signet 上试一试。"
+
+#: includes/AdminPage.php:243
+msgid "Signet is a test network. One click fills in a list of public signet test addresses (test addresses, not real money) and switches the network to signet. You can replace them with your own later."
+msgstr "Signet 是测试网络。一键即可填入一份公开的 signet 测试地址列表（测试地址，不是真实资金），并将网络切换为 signet。之后您可以换成自己的地址。"
+
+#: includes/AdminPage.php:247
+msgid "Fill in the signet test addresses"
+msgstr "填入 signet 测试地址"
+
+#: includes/AdminPage.php:262
+msgid "On-chain"
+msgstr "On-chain"
+
+#: includes/AdminPage.php:264
+msgid "Network"
+msgstr "网络"
+
+#: includes/AdminPage.php:265
+msgid "Bitcoin (mainnet)"
+msgstr "Bitcoin (mainnet)"
+
+#: includes/AdminPage.php:269
+msgid "Source of on-chain addresses"
+msgstr "On-chain 地址来源"
+
+#: includes/AdminPage.php:271
+msgid "Wallet (descriptor, xpub or wallet backup)"
+msgstr "钱包（descriptor、xpub 或钱包备份）"
+
+#: includes/AdminPage.php:272 includes/AdminPage.php:303
+#: includes/AdminPage.php:304
+msgid "Address list"
+msgstr "地址列表"
+
+#: includes/AdminPage.php:273 includes/AdminPage.php:307
+msgid "Single fixed address"
+msgstr "单个固定地址"
+
+#: includes/AdminPage.php:281
+msgid "Needs the PHP extension GMP, missing on this server; use an address list instead."
+msgstr "需要 PHP 扩展 GMP，但此服务器上没有；请改用地址列表。"
+
+#: includes/AdminPage.php:285
+msgid "The text of a source you do not choose stays saved but is not used. Leave the chosen source empty to offer Lightning only."
+msgstr "未选择的来源中的文本会保留，但不会被使用。将所选来源留空即可只提供 Lightning。"
+
+#: includes/AdminPage.php:288 includes/AdminPage.php:289
+msgid "Wallet"
+msgstr "钱包"
+
+#: includes/AdminPage.php:289
+msgid "Paste an output descriptor, the contents of a multisig wallet backup (BSMS, Coldcard, Sparrow) or a bare xpub/tpub/ypub/zpub. Public keys only: private keys are refused."
+msgstr "粘贴 output descriptor、多签钱包备份的内容（BSMS、Coldcard、Sparrow）或单独的 xpub/tpub/ypub/zpub。仅限公钥：私钥会被拒绝。"
+
+#: includes/AdminPage.php:290
+msgid "Address type"
+msgstr "地址类型"
+
+#: includes/AdminPage.php:292
+msgid "Native SegWit (bc1q...)"
+msgstr "Native SegWit (bc1q...)"
+
+#: includes/AdminPage.php:293
+msgid "Wrapped SegWit (3...)"
+msgstr "Wrapped SegWit (3...)"
+
+#: includes/AdminPage.php:294
+msgid "Legacy (1...)"
+msgstr "Legacy (1...)"
+
+#: includes/AdminPage.php:295
+msgid "Taproot (bc1p...)"
+msgstr "Taproot (bc1p...)"
+
+#: includes/AdminPage.php:300
+msgid "A bare xpub or tpub does not say which kind of addresses your wallet uses. If the addresses shown in the Status box do not match your wallet, change this. ypub, zpub, descriptors and backups decide it themselves."
+msgstr "单独的 xpub 或 tpub 无法说明您的钱包使用哪种地址。如果“状态”框中显示的地址与您的钱包不符，请更改此项。ypub、zpub、descriptor 和备份会自行决定。"
+
+#: includes/AdminPage.php:304
+msgid "One address per line. The widget moves to the next one after a payment."
+msgstr "每行一个地址。收到付款后，小部件会切换到下一个。"
+
+#: includes/AdminPage.php:308
+msgid "Fixed address"
+msgstr "固定地址"
+
+#: includes/AdminPage.php:308
+msgid "One address that is always shown, even after it received payments. Simple, but every donation can be linked to it publicly. Nothing is checked, so no payment-check service is contacted."
+msgstr "始终显示的单个地址，即使已收到付款。简单，但每笔捐赠都可被公开关联到该地址。不做任何检查，因此不会联系付款检查服务。"
+
+#: includes/AdminPage.php:311
+msgid "Lightning"
+msgstr "Lightning"
+
+#: includes/AdminPage.php:311
+msgid "Optional. Fill in a field to offer Lightning. It is shown to visitors as soon as it is saved and valid; only its format is checked."
+msgstr "可选。填写任一字段即可提供 Lightning。保存且有效后即向访客显示；仅检查其格式。"
+
+#: includes/AdminPage.php:312
+msgid "Lightning address (LNURL)"
+msgstr "Lightning 地址 (LNURL)"
+
+#: includes/AdminPage.php:312
+msgid "Looks like an email address. Shown as text with a copy button and as a QR code."
+msgstr "形如电子邮件地址。以文本形式显示并带复制按钮，同时显示为二维码。"
+
+#: includes/AdminPage.php:316
+msgid "Check Lightning address"
+msgstr "检查 Lightning 地址"
+
+#: includes/AdminPage.php:317
+msgid "Checks that your Lightning address really works: your website asks the address's provider once whether it can receive payments."
+msgstr "检查您的 Lightning 地址是否真的可用：您的网站会向该地址的服务商查询一次，看它能否接收付款。"
+
+#: includes/AdminPage.php:319
+msgid "BOLT12 offer"
+msgstr "BOLT12 offer"
+
+#: includes/AdminPage.php:319
+msgid "A reusable offer from your Lightning wallet, starting with lno1. Shown as its own QR code. Only its format is checked; it is never fetched."
+msgstr "来自您的 Lightning 钱包的可重复使用的 offer，以 lno1 开头。显示为单独的二维码。仅检查其格式，从不会去获取它。"
+
+#: includes/AdminPage.php:322
+msgid "Shown to donors"
+msgstr "向捐赠者显示"
+
+#: includes/AdminPage.php:323
+msgid "Payment description"
+msgstr "付款说明"
+
+#: includes/AdminPage.php:325
+msgid "A short note that travels with the on-chain payment request (the label of the bitcoin: link and QR code). Donors' wallets usually show it next to the address when they pay. It is also shown as one quiet line under the title of the donation dialog. It is not part of a Lightning payment. Default: your site name."
+msgstr "随 On-chain 付款请求一同传递的简短备注（bitcoin: 链接和二维码的标签）。捐赠者的钱包在付款时通常会将其显示在地址旁边。它还会作为一行淡色文字显示在捐赠对话框标题下方。它不属于 Lightning 付款。默认值：您的网站名称。"
+
+#: includes/AdminPage.php:326 block/editor.js:30
+msgid "Button text"
+msgstr "按钮文字"
+
+#: includes/AdminPage.php:328
+msgid "The text on the button that opens the donation dialog, for example \"Support us\". Leave it empty to use the built-in text, which is shown in the language of the page. A single block or shortcode can have its own text: [bitcoin_donate button=\"Buy us a coffee\"]."
+msgstr "打开捐赠对话框的按钮上显示的文字,例如“支持我们”。留空则使用内置文字,该文字会以页面所用的语言显示。单个区块或短代码也可以使用自己的文字:[bitcoin_donate button=\"请我们喝杯咖啡\"]。"
+
+#: includes/AdminPage.php:347
+msgid "Payment check (advanced)"
+msgstr "付款检查（高级）"
+
+#: includes/AdminPage.php:348
+msgid "To move to the next address after a payment, your server asks a payment-check service (an Esplora API) whether the address on display has received a payment. Only that address is sent, never your wallet key or descriptor. The service sees your server's IP address, not your site address, and visitors' browsers never contact it. Nothing is contacted until you save these settings."
+msgstr "为了在收到付款后切换到下一个地址，您的服务器会向付款检查服务（Esplora API）询问当前显示的地址是否已收到付款。只发送该地址，绝不会发送您的钱包密钥或 descriptor。该服务看到的是您服务器的 IP 地址，而不是您的网站地址，访客的浏览器也不会联系它。在您保存这些设置之前，不会联系任何服务。"
+
+#: includes/AdminPage.php:350
+msgid "With the current source no payment-check service is contacted."
+msgstr "当前来源不会联系付款检查服务。"
+
+#. translators: 1: link to the terms of service, 2: link to the privacy policy
+#: includes/AdminPage.php:356
+#, php-format
+msgid "mempool.space: %1$s, %2$s."
+msgstr "mempool.space：%1$s、%2$s。"
+
+#: includes/AdminPage.php:357
+msgid "terms of service"
+msgstr "服务条款"
+
+#: includes/AdminPage.php:358
+msgid "privacy policy"
+msgstr "隐私政策"
+
+#: includes/AdminPage.php:361
+msgid "Service"
+msgstr "服务"
+
+#: includes/AdminPage.php:361
+msgid "Payment-check service"
+msgstr "付款检查服务"
+
+#: includes/AdminPage.php:362
+msgid "mempool.space (default)"
+msgstr "mempool.space（默认）"
+
+#: includes/AdminPage.php:363
+msgid "Your own Esplora instance:"
+msgstr "您自己的 Esplora 实例："
+
+#: includes/AdminPage.php:365
+msgid "Address of your own Esplora instance"
+msgstr "您自己的 Esplora 实例的地址"
+
+#: includes/AdminPage.php:367
+msgid "On a network of sites only the network administrator can enter the address of an own instance."
+msgstr "在站点网络中，只有网络管理员可以输入自有实例的地址。"
+
+#: includes/AdminPage.php:369 includes/AdminPage.php:370
+msgid "Test connection"
+msgstr "测试连接"
+
+#: includes/AdminPage.php:371
+msgid "Asks the service once about the first address, using the settings as last saved."
+msgstr "使用上次保存的设置，向服务询问一次第一个地址。"
+
+#: includes/AdminPage.php:409
+msgid "Status"
+msgstr "状态"
+
+#: includes/AdminPage.php:412
+msgid "Visitors currently see"
+msgstr "访客当前看到的内容"
+
+#: includes/AdminPage.php:413
+msgid "Waiting"
+msgstr "等待中"
+
+#: includes/AdminPage.php:414
+msgid "Payment check"
+msgstr "付款检查"
+
+#: includes/AdminPage.php:415
+msgid "How checks run"
+msgstr "检查的运行方式"
+
+#: includes/AdminPage.php:415
+msgid "In the background through WP-Cron, about once a minute. WP-Cron is triggered by visits to your site, so on a quiet site a real server cron job is more reliable."
+msgstr "通过 WP-Cron 在后台运行，约每分钟一次。WP-Cron 由访问您网站触发，因此访问量少的网站使用真正的服务器 cron 任务更可靠。"
+
+#: includes/AdminPage.php:417
+msgid "Possible payment-check states: not started, never ran yet, working, payment service unreachable (the last known address stays on display), not needed."
+msgstr "可能的付款检查状态：未启动、尚未运行、正常运行、付款服务无法连接（继续显示最后已知的地址）、无需检查。"
+
+#: includes/AdminPage.php:418
+msgid "Changing the source of addresses or the network starts the check again: the plugin checks the new address first and shows it to visitors only when that check has run."
+msgstr "更改地址来源或网络会重新开始检查：插件会先检查新地址，只有在该检查运行之后才会向访客显示。"
+
+#: includes/AdminPage.php:438
+msgid "The PHP extension GMP is missing on this server, so the chosen wallet cannot be used. Choose \"Address list\" instead: export a list of addresses from your wallet and paste it. That source works without GMP."
+msgstr "此服务器上缺少 PHP 扩展 GMP，因此无法使用所选的钱包。请改选“地址列表”：从钱包中导出地址列表并粘贴。该来源无需 GMP 即可使用。"
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/AdminPage.php:442
+#, php-format
+msgid "The settings cannot be used (%s)."
+msgstr "设置无法使用（%s）。"
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/AdminPage.php:451
+#, php-format
+msgid "The Lightning entry cannot be used and is ignored (the on-chain donation widget is not affected): %s"
+msgstr "Lightning 条目无法使用，已被忽略（On-chain 捐赠小部件不受影响）：%s"
+
+#. translators: 1: short error code, 2: date and time since when it fails
+#: includes/AdminPage.php:456
+#, php-format
+msgid "Payment service unreachable (%1$s) since %2$s. The last known address stays on display."
+msgstr "自 %2$s 起无法连接付款服务（%1$s）。继续显示最后已知的地址。"
+
+#: includes/AdminPage.php:458
+msgid "The state storage cannot be written, so nothing is checked."
+msgstr "无法写入状态存储，因此不会进行任何检查。"
+
+#: includes/AdminPage.php:461
+msgid "The address list is used up: add more addresses."
+msgstr "地址列表已用完：请添加更多地址。"
+
+#: includes/AdminPage.php:464
+msgid "Waiting for you: visitors see nothing until you confirm the first addresses. Compare the addresses below with your wallet, type the last characters of the last one as asked, and press Confirm."
+msgstr "等待您操作：在您确认前几个地址之前，访客什么也看不到。请将下方的地址与您的钱包核对，按提示输入最后一个地址的最后几个字符，然后点击“确认”。"
+
+#. translators: %s: example crontab line with the address of this site; keep it unchanged
+#: includes/AdminPage.php:468
+#, php-format
+msgid "Background payment checks do not seem to run. WordPress runs them when someone visits your site (WP-Cron), which does not work on very quiet sites or on hosts that block a site from calling itself. Fix: set up a real server cron job that calls wp-cron.php every minute, for example: %s - or ask your hosting provider to do it."
+msgstr "后台付款检查似乎没有运行。WordPress 会在有人访问您的网站时运行它们（WP-Cron），这在访问量极少的网站或禁止网站调用自身的主机上无法工作。解决办法：设置真正的服务器 cron 任务，每分钟调用一次 wp-cron.php，例如：%s - 或请您的主机服务商代为设置。"
+
+#: includes/AdminPage.php:487
+msgid "Nothing: no on-chain source or Lightning entry has been entered yet."
+msgstr "无：尚未输入 On-chain 来源或 Lightning 条目。"
+
+#: includes/AdminPage.php:490
+msgid "Nothing: the settings cannot be used, see the message above."
+msgstr "无：设置无法使用，请查看上方的消息。"
+
+#: includes/AdminPage.php:492
+msgid "The Lightning tab is shown as well."
+msgstr "同时显示 Lightning 标签页。"
+
+#. translators: %d: position of the address in the wallet or list
+#: includes/AdminPage.php:495
+#, php-format
+msgid "On-chain address number %d."
+msgstr "On-chain 地址第 %d 个。"
+
+#: includes/AdminPage.php:496
+msgid "Your single fixed on-chain address."
+msgstr "您的单个固定 On-chain 地址。"
+
+#: includes/AdminPage.php:497
+msgid "Lightning only: your Lightning entries, no on-chain address."
+msgstr "仅 Lightning：您的 Lightning 条目，没有 On-chain 地址。"
+
+#: includes/AdminPage.php:510
+msgid "Nothing yet: the widget stays hidden until you confirm the first addresses, see below."
+msgstr "暂无内容：在您确认前几个地址之前，小部件保持隐藏，见下方。"
+
+#: includes/AdminPage.php:513
+msgid "Nothing yet: the first payment check has not run. It runs automatically on the next visit to your site, usually within a minute."
+msgstr "暂无内容：首次付款检查尚未运行。它会在您网站下一次被访问时自动运行，通常在一分钟内。"
+
+#: includes/AdminPage.php:515
+msgid "Nothing: the widget is hidden until the payment check works, see the message above."
+msgstr "无：在付款检查正常工作之前，小部件处于隐藏状态，见上方的消息。"
+
+#: includes/AdminPage.php:526
+msgid "Your confirmation of the first on-chain addresses, see below."
+msgstr "您对前几个 On-chain 地址的确认，见下方。"
+
+#: includes/AdminPage.php:527
+msgid "Nothing from you."
+msgstr "无需您操作。"
+
+#. translators: %s: date and time of the last check
+#: includes/AdminPage.php:537
+#, php-format
+msgid "Working. Last check: %s."
+msgstr "正常运行。上次检查：%s。"
+
+#: includes/AdminPage.php:540
+msgid "Not started. It begins once you have confirmed the addresses."
+msgstr "未启动。在您确认地址后开始。"
+
+#: includes/AdminPage.php:541
+msgid "Not needed. This setup has no changing address, so no payment-check service is asked."
+msgstr "无需检查。此设置没有变化的地址，因此不会询问付款检查服务。"
+
+#: includes/AdminPage.php:542
+msgid "Never ran yet. The first check starts in the background shortly."
+msgstr "尚未运行。首次检查很快会在后台开始。"
+
+#: includes/AdminPage.php:543
+msgid "Working."
+msgstr "正常运行。"
+
+#: includes/AdminPage.php:544 includes/AdminPage.php:545
+msgid "Not working, see the message above."
+msgstr "未正常运行，请查看上方的消息。"
+
+#: includes/AdminPage.php:546
+msgid "Not started."
+msgstr "未启动。"
+
+#. translators: 1: description of address type and derivation path, 2: network name
+#: includes/AdminPage.php:554
+#, php-format
+msgid "Used: %1$s on %2$s."
+msgstr "使用：%2$s 上的 %1$s。"
+
+#: includes/AdminPage.php:559
+msgid "Compare these with your wallet (the first receive addresses):"
+msgstr "请将这些与您的钱包核对（前几个收款地址）："
+
+#: includes/AdminPage.php:567
+msgid "Test connection to the payment-check service: works."
+msgstr "付款检查服务连接测试：正常。"
+
+#: includes/AdminPage.php:569
+msgid "Test connection to the payment-check service: another request is running it, reload in a moment."
+msgstr "付款检查服务连接测试：另一个请求正在运行它，请稍后重新加载。"
+
+#: includes/AdminPage.php:571
+msgid "Test connection to the payment-check service: not tested, the state storage cannot be written."
+msgstr "付款检查服务连接测试：未测试，无法写入状态存储。"
+
+#. translators: %s: short error code
+#: includes/AdminPage.php:574
+#, php-format
+msgid "Test connection to the payment-check service: failed (%s)."
+msgstr "付款检查服务连接测试：失败（%s）。"
+
+#: includes/AdminPage.php:583
+msgid "Confirm"
+msgstr "确认"
+
+#. translators: 1: number of characters to type, 2: position of the address in the list above
+#: includes/AdminPage.php:591
+#, php-format
+msgid "Type the last %1$d characters of address number %2$d, as your wallet shows it:"
+msgstr "请按钱包显示的样子输入第 %2$d 个地址的最后 %1$d 个字符："
+
+#: includes/Plugin.php:52
+msgid "Every minute"
+msgstr "每分钟"
+
+#: includes/Plugin.php:145
+msgid "Open the settings"
+msgstr "打开设置"
+
+#: includes/Plugin.php:166
+msgid "Bitcoin donations: the widget is hidden because no wallet or address list has been entered."
+msgstr "Bitcoin donations：由于尚未输入钱包或地址列表，小部件已隐藏。"
+
+#: includes/Plugin.php:167
+msgid "Bitcoin donations: the widget is hidden because the settings contain a problem."
+msgstr "Bitcoin donations：由于设置中存在问题，小部件已隐藏。"
+
+#: includes/Plugin.php:168
+msgid "Bitcoin donations: the widget is hidden until you confirm the first addresses."
+msgstr "Bitcoin donations：在您确认前几个地址之前，小部件处于隐藏状态。"
+
+#: includes/Plugin.php:169
+msgid "Bitcoin donations: the widget is hidden until the payment-check service has answered once."
+msgstr "Bitcoin donations：在付款检查服务响应一次之前，小部件处于隐藏状态。"
+
+#: includes/Plugin.php:170
+msgid "Bitcoin donations: the widget is hidden because of a problem with the setup or the payment-check service."
+msgstr "Bitcoin donations：由于设置或付款检查服务存在问题，小部件已隐藏。"
+
+#: includes/Privacy.php:22
+msgid "This site shows a bitcoin donation address. Visitors are not tracked: the donation widget sets no cookies, loads nothing from other websites and stores nothing about visitors. The QR code is drawn in the visitor's browser."
+msgstr "本网站显示比特币捐赠地址。不会追踪访客：捐赠小部件不设置 Cookie，不从其他网站加载任何内容，也不存储任何访客信息。二维码在访客的浏览器中绘制。"
+
+#: includes/Privacy.php:24
+msgid "To find out whether the address on display has received a payment, the web server of this site asks a payment-check service (mempool.space unless the site owner chose another one). Only the donation address is sent, at most about once a minute from a background task (WP-cron), not while a visitor loads a page. The service sees the IP address of the web server, not the visitors' addresses. Because the service answers for each address of one wallet in turn, its operator may be able to link those addresses together."
+msgstr "为了查明当前显示的地址是否已收到付款，本网站的 Web 服务器会询问付款检查服务（除非站点所有者选择了其他服务，否则为 mempool.space）。只发送捐赠地址，由后台任务（WP-cron）发送，最多约每分钟一次，不会在访客加载页面时发送。该服务看到的是 Web 服务器的 IP 地址，而不是访客的地址。由于该服务会依次为同一钱包的每个地址作出应答，其运营者可能能够将这些地址关联起来。"
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/Settings.php:71
+#, php-format
+msgid "The wallet or address input was saved, but cannot be used: %s"
+msgstr "钱包或地址输入已保存，但无法使用：%s"
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/Settings.php:79
+#, php-format
+msgid "The Lightning entry was saved, but it is ignored until it is fixed (the on-chain donation widget is not affected): %s"
+msgstr "Lightning 条目已保存，但在修复之前会被忽略（On-chain 捐赠小部件不受影响）：%s"
+
+#: includes/Settings.php:89
+msgid "The wallet text is too long and was not saved."
+msgstr "钱包文本过长，未保存。"
+
+#: includes/Settings.php:90
+msgid "The Lightning address is too long and was not saved."
+msgstr "Lightning 地址过长，未保存。"
+
+#: includes/Settings.php:91
+msgid "The BOLT12 offer is too long and was not saved."
+msgstr "BOLT12 offer 过长，未保存。"
+
+#: includes/Settings.php:92
+msgid "The address list is too long and was not saved."
+msgstr "地址列表过长，未保存。"
+
+#: includes/Settings.php:93
+msgid "Enter the address of your own Esplora instance, or choose the default service."
+msgstr "请输入您自己的 Esplora 实例的地址，或选择默认服务。"
+
+#: includes/Settings.php:94
+msgid "The service address must be a plain http or https URL. The previous choice was kept."
+msgstr "服务地址必须是普通的 http 或 https URL。已保留之前的选择。"
+
+#: includes/Settings.php:95
+msgid "The service address uses http without encryption. Use https unless the service is on a trusted private network."
+msgstr "服务地址使用未加密的 http。除非该服务位于可信的专用网络中，否则请使用 https。"
+
+#: includes/Settings.php:97
+msgid "A setting could not be saved."
+msgstr "某项设置无法保存。"
+
+#: includes/SiteHealth.php:29
+msgid "Bitcoin donations payment check"
+msgstr "Bitcoin donations 付款检查"
+
+#: includes/SiteHealth.php:40
+msgid "Bitcoin donations are set up"
+msgstr "Bitcoin donations 已设置完成"
+
+#: includes/SiteHealth.php:40
+msgid "A fixed address or Lightning only is used, so no payment check is needed."
+msgstr "使用的是固定地址或仅 Lightning，因此无需付款检查。"
+
+#: includes/SiteHealth.php:41
+msgid "Bitcoin donations are being checked"
+msgstr "Bitcoin donations 正在检查中"
+
+#: includes/SiteHealth.php:41
+msgid "The payment-check service answers and the donation address advances after payments."
+msgstr "付款检查服务有响应，捐赠地址会在收到付款后切换。"
+
+#: includes/SiteHealth.php:42
+msgid "The bitcoin address list is used up"
+msgstr "比特币地址列表已用完"
+
+#: includes/SiteHealth.php:42
+msgid "Every address of the list has received a payment. Add more addresses in the Bitcoin Donations settings."
+msgstr "列表中的每个地址都已收到付款。请在 Bitcoin Donations 设置中添加更多地址。"
+
+#: includes/SiteHealth.php:43
+msgid "Bitcoin donations cannot store their state"
+msgstr "Bitcoin donations 无法存储其状态"
+
+#: includes/SiteHealth.php:43
+msgid "The plugin could not save its state, so no payment check can run. Check the database and the Bitcoin Donations settings."
+msgstr "插件无法保存其状态，因此无法运行付款检查。请检查数据库和 Bitcoin Donations 设置。"
+
+#: includes/SiteHealth.php:44
+msgid "Bitcoin donations cannot check payments"
+msgstr "Bitcoin donations 无法检查付款"
+
+#: includes/SiteHealth.php:44
+msgid "The payment-check service has not answered correctly. The last verified address stays on display. Check the Bitcoin Donations settings."
+msgstr "付款检查服务未能正确响应。继续显示最后验证的地址。请检查 Bitcoin Donations 设置。"
+
+#: includes/SiteHealth.php:45
+msgid "The bitcoin donation settings cannot be used"
+msgstr "比特币捐赠设置无法使用"
+
+#: includes/SiteHealth.php:45
+msgid "Visitors see nothing. Open the Bitcoin Donations settings to see the problem."
+msgstr "访客什么也看不到。请打开 Bitcoin Donations 设置查看问题。"
+
+#: includes/SiteHealth.php:46
+msgid "Bitcoin donation addresses are not confirmed yet"
+msgstr "比特币捐赠地址尚未确认"
+
+#: includes/SiteHealth.php:46
+msgid "Visitors see nothing until you confirm the first addresses in the Bitcoin Donations settings."
+msgstr "在您于 Bitcoin Donations 设置中确认前几个地址之前，访客什么也看不到。"
+
+#: includes/SiteHealth.php:47
+msgid "Bitcoin donations are waiting for the first payment check"
+msgstr "Bitcoin donations 正在等待首次付款检查"
+
+#: includes/SiteHealth.php:47
+msgid "The addresses are confirmed. The widget appears after the first scheduled check; WP-cron runs when the site is visited, or from a real cron job."
+msgstr "地址已确认。小部件将在首次计划检查后出现；WP-cron 在网站被访问时运行，或由真正的 cron 任务运行。"
+
+#: includes/SiteHealth.php:48
+msgid "Bitcoin donations are not set up yet"
+msgstr "Bitcoin donations 尚未设置"
+
+#: includes/SiteHealth.php:48
+msgid "Nothing is shown to visitors until you finish the Bitcoin Donations settings."
+msgstr "在您完成 Bitcoin Donations 设置之前，不会向访客显示任何内容。"
+
+#: includes/SiteHealth.php:53
+msgid "Bitcoin donations"
+msgstr "Bitcoin donations"
+
+#: block/editor.js:13
+msgid "Finish the setup in Settings → Bitcoin Donations."
+msgstr "请在“设置 → Bitcoin Donations”中完成设置。"
+
+#: block/editor.js:14
+msgid "The site owner has not finished the setup yet."
+msgstr "站点所有者尚未完成设置。"
+
+#: block/editor.js:28
+msgid "Donation button"
+msgstr "捐赠按钮"
+
+#: block/editor.js:31
+msgid "Leave empty to use the text from Settings → Bitcoin Donations."
+msgstr "留空则使用“设置 → Bitcoin Donations”中的文字。"
+
+#: block/block.json
+msgctxt "block title"
+msgid "Bitcoin Donation"
+msgstr "Bitcoin Donation"
+
+#: block/block.json
+msgctxt "block description"
+msgid "Shows the current bitcoin donation address with a QR code."
+msgstr "显示当前的比特币捐赠地址及二维码。"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "bitcoin"
+msgstr "比特币"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "donation"
+msgstr "捐赠"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "donate"
+msgstr "捐款"

@@ -25,7 +25,13 @@ final class ConfigTest extends TestCase
     {
         $this->requireGmp();
         $this->assertSame( 'bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu', $this->config( [ 'xpub' => self::ZPUB ] )->source()->addressAt( 0 ) );
-        $this->assertRejected( fn () => $this->config( [ 'xpub' => self::XPUB ] )->source(), self::XPUB );
+        $bare = $this->config( [ 'xpub' => self::XPUB ] );
+        $explicit = $this->config( [ 'xpub' => self::XPUB, 'script_type' => 'wpkh' ] );
+        $this->assertSame( $explicit->source()->addressAt( 0 ), $bare->source()->addressAt( 0 ), 'a bare xpub defaults to Native SegWit' );
+        $this->assertTrue( $bare->scriptTypeAssumed() && ! $explicit->scriptTypeAssumed() && ! $this->config( [ 'xpub' => self::ZPUB ] )->scriptTypeAssumed() );
+        $this->assertTrue( str_starts_with( (string) $bare->source()->addressAt( 0 ), 'bc1q' ) );
+        $this->assertRejected( fn () => $this->config( [ 'xpub' => self::XPUB, 'script_type' => 'segwit' ] )->source() );
+        $this->assertTrue( $this->config( [ 'xpub' => self::XPUB, 'script_type' => 'pkh' ] )->source()->addressAt( 0 )[0] === '1' );
         $this->assertTrue( $this->config( [ 'xpub' => self::XPUB, 'script_type' => 'wpkh' ] )->source()->addressAt( 0 ) !== null );
         $this->assertRejected( fn () => $this->config( [ 'xpub' => self::ZPUB, 'script_type' => 'pkh' ] )->source() );
         $this->assertRejected( fn () => $this->config( [ 'xpub' => 'Zpub74dsPPyiGqXBcyYFUwXpW6JSBbZ3EKWFPC6GTEiRMafkPBYuVgZqq6ZYYJJBSwRYWFeSYzaEGqNVJApMfRSSxHShZoUqEpTLNZgKsHQJZkx' ] )->source() );

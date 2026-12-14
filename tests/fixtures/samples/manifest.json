@@ -1,0 +1,523 @@
+[
+ {
+  "id": "bip84-zpub",
+  "format": "BIP84 account zpub (bare key)",
+  "source": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0084.mediawiki",
+  "license": "CC0-1.0",
+  "input": {
+   "xpub": "zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs"
+  },
+  "addresses": {
+   "0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+   "1": "bc1qnjg0jd8228aq7egyzacy8cys3knf9xvrerkf9g"
+  }
+ },
+ {
+  "id": "bip86-xpub-tr",
+  "format": "BIP86 account xpub with script_type tr (bare key)",
+  "source": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0086.mediawiki",
+  "license": "BSD-2-Clause",
+  "input": {
+   "xpub": "xpub6BgBgsespWvERF3LHQu6CnqdvfEvtMcQjYrcRzx53QJjSxarj2afYWcLteoGVky7D3UKDP9QyrLprQ3VCECoY49yfdDEHGCtMMj92pReUsQ",
+   "script_type": "tr"
+  },
+  "addresses": {
+   "0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+   "1": "bc1p4qhjn9zdvkux4e44uhx8tc55attvtyu358kutcqkudyccelu0was9fqzwh"
+  }
+ },
+ {
+  "id": "bip49-upub",
+  "format": "BIP49 account upub, testnet (bare key)",
+  "source": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0049.mediawiki",
+  "license": "PD",
+  "network": "testnet4",
+  "input": {
+   "xpub": "upub5EFU65HtV5TeiSHmZZm7FUffBGy8UKeqp7vw43jYbvZPpoVsgU93oac7Wk3u6moKegAEWtGNF8DehrnHtv21XXEMYRUocHqguyjknFHYfgY"
+  },
+  "addresses": {
+   "0": "2Mww8dCYPUpKHofjgcXcBCEGmniw9CoaiD2"
+  }
+ },
+ {
+  "id": "bip129-record-2",
+  "format": "BSMS 1.0, BIP129 vector, no encryption",
+  "source": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0129.mediawiki",
+  "license": "BSD-2-Clause",
+  "input": {
+   "file": "bip129/record-2-no-encryption.bsms"
+  },
+  "addresses": {
+   "0": "bc1qrgc6p3kylfztu06ysl752gwwuekhvtfh9vr7zg43jvu60mutamcsv948ej"
+  }
+ },
+ {
+  "id": "bip129-record-3",
+  "format": "BSMS 1.0, BIP129 vector, standard encryption (decrypted record)",
+  "source": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0129.mediawiki",
+  "license": "BSD-2-Clause",
+  "input": {
+   "file": "bip129/record-3-standard-encryption.bsms"
+  },
+  "addresses": {
+   "0": "bc1qhs4u273g4azq7kqqpe6vh5wfhasfmrq7nheyzsnq77humd7rwtkqagvakf"
+  }
+ },
+ {
+  "id": "bip129-record-4",
+  "format": "BSMS 1.0, BIP129 vector, sh(wsh(multi)) unsorted",
+  "source": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0129.mediawiki",
+  "license": "BSD-2-Clause",
+  "input": {
+   "file": "bip129/record-4-extended-sh-wsh-multi.bsms"
+  },
+  "addresses": {
+   "0": "3GzMtFXahiu4TpGNGFc4bHMvAcvz5vVQrT"
+  }
+ },
+ {
+  "id": "bip129-record-1",
+  "format": "BSMS 1.0, BIP129 vector, raw public keys without wildcard (single address)",
+  "source": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0129.mediawiki",
+  "license": "BSD-2-Clause",
+  "input": {
+   "file": "bip129/record-1-raw-keys-no-wildcard.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-1",
+  "format": "BSMS 1.0, Sparrow sample",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-1.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-1.bsms"
+  },
+  "addresses": {
+   "0": "bc1qfagqa83vrv9phj0886rlx6d68zzd7gejtr0ns8xxfeckve27397q6vq47w"
+  }
+ },
+ {
+  "id": "sparrow-bsms-4",
+  "format": "BSMS 1.0, first address in upper case",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-4.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-4.bsms"
+  },
+  "addresses": {
+   "0": "bc1qrgc6p3kylfztu06ysl752gwwuekhvtfh9vr7zg43jvu60mutamcsv948ej"
+  }
+ },
+ {
+  "id": "sparrow-bsms-6",
+  "format": "BSMS 1.0, no path restrictions with /** keys",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-6.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-6.bsms"
+  },
+  "addresses": {
+   "0": "bc1qrgc6p3kylfztu06ysl752gwwuekhvtfh9vr7zg43jvu60mutamcsv948ej"
+  }
+ },
+ {
+  "id": "sparrow-bsms-5",
+  "format": "BSMS 1.0, path restrictions without the receive branch",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-5.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-5.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-7",
+  "format": "BSMS 1.0, path restrictions /2/*,/3/* and no first address",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-7.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-7.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-8",
+  "format": "BSMS 1.0, keys fixed at /0/0 (single address)",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-8.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-8.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-9",
+  "format": "BSMS 1.0, fixed address, wrong first address",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-9.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-9.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-11",
+  "format": "BSMS 1.0, fixed address on a non-standard chain",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-11.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-11.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-13",
+  "format": "BSMS 1.0, keys fixed at a chain without an index",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-13.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-13.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-14",
+  "format": "BSMS 1.0, first address line missing",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-14.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-14.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-15",
+  "format": "BSMS 1.0, wrong first address",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-15.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-15.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-16",
+  "format": "BSMS 1.0, blank path restrictions line",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-16.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-16.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-17",
+  "format": "BSMS 1.0, first address is not an address",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-17.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-17.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-address-mismatch",
+  "format": "BSMS 1.0, wrong first address",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-address-mismatch.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-address-mismatch.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "sparrow-bsms-threshold-zero",
+  "format": "BSMS 1.0, threshold 0",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/bsms/multisig-threshold-zero.bsms ; expectation: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/java/com/sparrowwallet/sparrow/io/Bip129Test.java",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/bsms-multisig-threshold-zero.bsms"
+  },
+  "rejected": true
+ },
+ {
+  "id": "coldcard-single-bip44",
+  "format": "Coldcard singlesig keystore: bip44 key, first address from the export",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/cc-singlesig-keystore-1.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "network": "testnet4",
+  "input": {
+   "xpub": "tpubDCiHGUNYdRRGoSH22j8YnruUKgguCK1CC2NFQUf9PApeZh8ewAJJWGMUrhggDNK73iCTanWXv1RN5FYemUH8UrVUBjqDb8WF2VoKmDh9UTo",
+   "script_type": "pkh"
+  },
+  "addresses": {
+   "0": "n44vs1Rv7T8SANrg2PFGQhzVkhr5Q6jMMD"
+  }
+ },
+ {
+  "id": "coldcard-single-bip49",
+  "format": "Coldcard singlesig keystore: bip49 tpub + script_type sh-wpkh, first address from the export",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/cc-singlesig-keystore-1.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "network": "testnet4",
+  "input": {
+   "xpub": "tpubDCDqt7XXvhAdy1MpSze5nMJA9x8DrdRaKALRRPasfxyHpiqWWEAr9cbDBQ9BcX7cB3up98Pk97U2QQ3xrvQsi5dNPmRYYhdcsKY9wwEY87T",
+   "script_type": "sh-wpkh"
+  },
+  "addresses": {
+   "0": "2N87V39riUUCd4vmXfDjMWAu9gUCiBji5jB"
+  }
+ },
+ {
+  "id": "coldcard-single-bip49-upub",
+  "format": "Coldcard singlesig keystore: bip49 upub, first address from the export",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/cc-singlesig-keystore-1.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "network": "testnet4",
+  "input": {
+   "xpub": "upub5DMRSsh6mNak9KbcVjJ7xAgHJvbE3Nx22CBTier5C35kv8j7g2q58ywxskBe6JCcAE2VH86CE2aL4MifJyKbRw8Gj9ay7SWvUBkp2DJ7y52"
+  },
+  "addresses": {
+   "0": "2N87V39riUUCd4vmXfDjMWAu9gUCiBji5jB"
+  }
+ },
+ {
+  "id": "coldcard-single-bip84",
+  "format": "Coldcard singlesig keystore: bip84 tpub + script_type wpkh, first address from the export",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/cc-singlesig-keystore-1.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "network": "testnet4",
+  "input": {
+   "xpub": "tpubDC7jGaaSE66VDB6VhEDFYQSCAyugXmfnMnrMVyHNzW9wryyTxvha7TmfAHd7GRXrr2TaAn2HXn9T8ep4gyNX1bzGiieqcTUNcu2poyntrET",
+   "script_type": "wpkh"
+  },
+  "addresses": {
+   "0": "tb1qc58ys2dphtphg6yuugdf3d0kufmk0tye044g3l"
+  }
+ },
+ {
+  "id": "coldcard-single-bip84-vpub",
+  "format": "Coldcard singlesig keystore: bip84 vpub, first address from the export",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/cc-singlesig-keystore-1.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "network": "testnet4",
+  "input": {
+   "xpub": "vpub5Y5a91QvDT45EnXQaKeuvJupVvX8f9BiywDcadSTtaeJ1VgJPPXMitnYsqd9k7GnEqh44FKJ5McJfu6KrihFXhAmvSWgm7BAVVK8Gupu4fL"
+  },
+  "addresses": {
+   "0": "tb1qc58ys2dphtphg6yuugdf3d0kufmk0tye044g3l"
+  }
+ },
+ {
+  "id": "coldcard-single-json",
+  "format": "Coldcard singlesig keystore JSON file as such",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/cc-singlesig-keystore-1.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/cc-singlesig-keystore-1.json"
+  },
+  "rejected": true
+ },
+ {
+  "id": "coldcard-multisig-json",
+  "format": "Coldcard multisig keystore JSON file",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/cc-multisig-keystore-1.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/cc-multisig-keystore-1.json"
+  },
+  "rejected": true
+ },
+ {
+  "id": "coldcard-multisig-nopolicy",
+  "format": "Coldcard/Electrum multisig text without a Policy line",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/cc-multisig-export-nopolicy.txt",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/cc-multisig-export-nopolicy.txt"
+  },
+  "rejected": true
+ },
+ {
+  "id": "coldcard-multisig-missingkey",
+  "format": "Coldcard/Electrum multisig text with fewer keys than its Policy line states",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/cc-multisig-export-missingkey.txt",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/cc-multisig-export-missingkey.txt"
+  },
+  "rejected": true
+ },
+ {
+  "id": "jade-descriptor",
+  "format": "Jade / generic descriptor with key origin (BIP84 key)",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/jade-keystore.txt ; address: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0084.mediawiki",
+  "license": "Apache-2.0 (Sparrow Wallet); BIP84 CC0-1.0",
+  "input": {
+   "file": "sparrow/jade-keystore.txt"
+  },
+  "addresses": {
+   "0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+   "1": "bc1qnjg0jd8228aq7egyzacy8cys3knf9xvrerkf9g"
+  }
+ },
+ {
+  "id": "sparrow-descriptor-taproot",
+  "format": "tr() descriptor with key origin (BIP86 key)",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/descriptor-taproot.txt ; address: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0086.mediawiki",
+  "license": "Apache-2.0 (Sparrow Wallet); BIP86 BSD-2-Clause",
+  "input": {
+   "file": "sparrow/descriptor-taproot.txt"
+  },
+  "addresses": {
+   "0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+   "1": "bc1p4qhjn9zdvkux4e44uhx8tc55attvtyu358kutcqkudyccelu0was9fqzwh"
+  }
+ },
+ {
+  "id": "sparrow-descriptor-legacy-multipath",
+  "format": "pkh() descriptor with <0;1> multipath, testnet (Coldcard bip44 key)",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/descriptor-legacy.txt ; address: https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/cc-singlesig-keystore-1.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "network": "testnet4",
+  "input": {
+   "file": "sparrow/descriptor-legacy.txt"
+  },
+  "addresses": {
+   "0": "n44vs1Rv7T8SANrg2PFGQhzVkhr5Q6jMMD"
+  }
+ },
+ {
+  "id": "sparrow-descriptor-labelled",
+  "format": "Descriptor line with a \"Receive:\" label in front",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/descriptor-labelled.txt",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/descriptor-labelled.txt"
+  },
+  "rejected": true
+ },
+ {
+  "id": "keystone-descriptor-zpub",
+  "format": "Keystone descriptor with zpub inside and change branch",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/keystone-singlesig-keystore-1.txt",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/keystone-singlesig-keystore-1.txt"
+  },
+  "rejected": true
+ },
+ {
+  "id": "specter-desktop-json",
+  "format": "Specter Desktop wallet JSON (descriptor without wildcard)",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/specter-wallet.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/specter-wallet.json"
+  },
+  "rejected": true
+ },
+ {
+  "id": "specter-diy-multisig",
+  "format": "Specter DIY \"addwallet\" multisig line",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/specter-diy-export.txt",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/specter-diy-export.txt"
+  },
+  "rejected": true
+ },
+ {
+  "id": "caravan-json",
+  "format": "Caravan multisig configuration JSON",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/caravan-multisig-export-1.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/caravan-multisig-export-1.json"
+  },
+  "rejected": true
+ },
+ {
+  "id": "electrum-singlesig-json",
+  "format": "Electrum wallet file, single signature",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/electrum-singlesig-wallet.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/electrum-singlesig-wallet.json"
+  },
+  "rejected": true
+ },
+ {
+  "id": "electrum-multisig-json",
+  "format": "Electrum wallet file, multisig",
+  "source": "https://github.com/sparrowwallet/sparrow/blob/97b304488e5200ab5d8b42b4a37eee457adeb63a/src/test/resources/com/sparrowwallet/sparrow/io/electrum-multisig-wallet.json",
+  "license": "Apache-2.0 (Sparrow Wallet)",
+  "input": {
+   "file": "sparrow/electrum-multisig-wallet.json"
+  },
+  "rejected": true
+ },
+ {
+  "id": "electrum-xpub-p2pkh",
+  "format": "Electrum standard seed: xpub + script_type pkh",
+  "source": "https://github.com/spesmilo/electrum/blob/d3e83df8f4eaf89db621b7bcfdf227f338855340/tests/test_wallet_vertical.py",
+  "license": "MIT (Electrum)",
+  "input": {
+   "xpub": "xpub661MyMwAqRbcFWohJWt7PHsFEJfZAvw9ZxwQoDa4SoMgsDDM1T7WK3u9E4edkC4ugRnZ8E4xDZRpk8Rnts3Nbt97dPwT52CwBdDWroaZf8U",
+   "script_type": "pkh"
+  },
+  "addresses": {
+   "0": "1NNkttn1YvVGdqBW4PR6zvc3Zx3H5owKRf"
+  }
+ },
+ {
+  "id": "electrum-zpub-segwit",
+  "format": "Electrum segwit seed: zpub",
+  "source": "https://github.com/spesmilo/electrum/blob/d3e83df8f4eaf89db621b7bcfdf227f338855340/tests/test_wallet_vertical.py",
+  "license": "MIT (Electrum)",
+  "input": {
+   "xpub": "zpub6nsHdRuY92FsMKdbn9BfjBCG6X8pyhCibNP6uDvpnw2cyrVhecvHRMa3Ne8kdJZxjxgwnpbHLkcR4bfnhHy6auHPJyDTQ3kianeuVLdkCYQ"
+  },
+  "addresses": {
+   "0": "bc1q3g5tmkmlvxryhh843v4dz026avatc0zzr6h3af"
+  }
+ },
+ {
+  "id": "electrum-ypub-bip49",
+  "format": "Electrum BIP39 seed, m/49'/0'/0': ypub",
+  "source": "https://github.com/spesmilo/electrum/blob/d3e83df8f4eaf89db621b7bcfdf227f338855340/tests/test_wallet_vertical.py",
+  "license": "MIT (Electrum)",
+  "input": {
+   "xpub": "ypub6XDth9u8DzXV1tcpDtoDKMf6kVMaVMn1juVWEesTshcX4zUVvfNgjPJLXrD9N7AdTLnbHFL64KmBn3SNaTe69iZYbYCqLCCNPZKbLz9niQ4"
+  },
+  "addresses": {
+   "0": "35ohQTdNykjkF1Mn9nAVEFjupyAtsPAK1W"
+  }
+ },
+ {
+  "id": "electrum-zpub-bip84",
+  "format": "Electrum BIP39 seed, m/84'/0'/0': zpub",
+  "source": "https://github.com/spesmilo/electrum/blob/d3e83df8f4eaf89db621b7bcfdf227f338855340/tests/test_wallet_vertical.py",
+  "license": "MIT (Electrum)",
+  "input": {
+   "xpub": "zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs"
+  },
+  "addresses": {
+   "0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu"
+  }
+ },
+ {
+  "id": "electrum-multisig-zpub-as-coldcard-text",
+  "format": "Electrum segwit 2-of-2 keys (Zpub) rewritten as a Coldcard multisig text file (equivalent sample, made-up key fingerprints)",
+  "source": "https://github.com/spesmilo/electrum/blob/d3e83df8f4eaf89db621b7bcfdf227f338855340/tests/test_wallet_vertical.py",
+  "license": "MIT (Electrum)",
+  "equivalent": true,
+  "input": {
+   "text": "Policy: 2 of 2\nFormat: P2WSH\nDerivation: m/1'\n00000001: Zpub6xwgqLvc42wXB1wEELTdALD9iXwStMUkGqBgxkJFYumaL2dWgNvUkjEDWyDFZD3fZuDWDzd1KQJ4NwVHS7hs6H6QkpNYSShfNiUZsgMdtNg\n00000002: Zpub6y4oYeETXAbzLNg45wcFDGwEG3vpgsyMJybiAfi2pJtNF3i3fJVxK2BeZJaw7VeKZm192QHvXP3uHDNpNmNDbQft9FiMzkKUhNXQafUMYUY\n"
+  },
+  "addresses": {
+   "0": "bc1qvzezdcv6vs5h45ugkavp896e0nde5c5lg5h0fwe2xyfhnpkxq6gq7pnwlc"
+  }
+ }
+]

@@ -37,11 +37,14 @@ final class SiteHealth
     {
         $health = $this->runtime->health();
         [ $status, $label, $description ] = match ( true ) {
+            $health['status'] === 'static' => [ 'good', __( 'Bitcoin donations are set up', 'self-hosted-bitcoin-donations' ), __( 'A fixed address or Lightning only is used, so no payment check is needed.', 'self-hosted-bitcoin-donations' ) ],
             $health['status'] === 'working' && ! $health['exhausted'] => [ 'good', __( 'Bitcoin donations are being checked', 'self-hosted-bitcoin-donations' ), __( 'The payment-check service answers and the donation address advances after payments.', 'self-hosted-bitcoin-donations' ) ],
             $health['status'] === 'working' => [ 'recommended', __( 'The bitcoin address list is used up', 'self-hosted-bitcoin-donations' ), __( 'Every address of the list has received a payment. Add more addresses in the Bitcoin Donations settings.', 'self-hosted-bitcoin-donations' ) ],
+            $health['status'] === 'failing' && $health['kind'] === 'storage' => [ 'recommended', __( 'Bitcoin donations cannot store their state', 'self-hosted-bitcoin-donations' ), __( 'The plugin could not save its state, so no payment check can run. Check the database and the Bitcoin Donations settings.', 'self-hosted-bitcoin-donations' ) ],
             $health['status'] === 'failing' => [ 'recommended', __( 'Bitcoin donations cannot check payments', 'self-hosted-bitcoin-donations' ), __( 'The payment-check service has not answered correctly. The last verified address stays on display. Check the Bitcoin Donations settings.', 'self-hosted-bitcoin-donations' ) ],
             $health['status'] === 'error' => [ 'critical', __( 'The bitcoin donation settings cannot be used', 'self-hosted-bitcoin-donations' ), __( 'Visitors see nothing. Open the Bitcoin Donations settings to see the problem.', 'self-hosted-bitcoin-donations' ) ],
             $health['status'] === 'unconfirmed' => [ 'recommended', __( 'Bitcoin donation addresses are not confirmed yet', 'self-hosted-bitcoin-donations' ), __( 'Visitors see nothing until you confirm the first addresses in the Bitcoin Donations settings.', 'self-hosted-bitcoin-donations' ) ],
+            $health['status'] === 'waiting' => [ 'recommended', __( 'Bitcoin donations are waiting for the first payment check', 'self-hosted-bitcoin-donations' ), __( 'The addresses are confirmed. The widget appears after the first scheduled check; WP-cron runs when the site is visited, or from a real cron job.', 'self-hosted-bitcoin-donations' ) ],
             default => [ 'recommended', __( 'Bitcoin donations are not set up yet', 'self-hosted-bitcoin-donations' ), __( 'Nothing is shown to visitors until you finish the Bitcoin Donations settings.', 'self-hosted-bitcoin-donations' ) ],
         };
         return [

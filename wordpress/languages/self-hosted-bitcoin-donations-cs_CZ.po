@@ -1,0 +1,781 @@
+# Copyright (C) 2026 chvaja
+# This file is distributed under the MIT.
+msgid ""
+msgstr ""
+"Project-Id-Version: Self-Hosted Bitcoin Donations\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/self-hosted-bitcoin-donations\n"
+"POT-Creation-Date: 2026-12-14T20:40:32+00:00\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: Machine translation\n"
+"Language-Team: Machine translation, corrections welcome on translate.wordpress.org\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: self-hosted-bitcoin-donations\n"
+"X-Generator: WP-CLI 3.0.1\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. Plugin Name of the plugin
+#: self-hosted-bitcoin-donations.php:3 includes/Privacy.php:25
+msgid "Self-Hosted Bitcoin Donations"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: self-hosted-bitcoin-donations.php:4
+msgid "https://github.com/chvaja/bitcoin-donations-php"
+msgstr ""
+
+#. Description of the plugin
+#: self-hosted-bitcoin-donations.php:5
+msgid "Accept bitcoin donations from your own wallet. Shows an address and a QR code and moves to the next address after a payment. Your wallet key is never sent to any service by this plugin."
+msgstr "Přijímejte bitcoinové dary do vlastní peněženky. Zobrazí adresu a QR kód a po platbě přejde na další adresu. Klíč vaší peněženky tento plugin nikdy nikam neodesílá."
+
+#. Author of the plugin
+#: self-hosted-bitcoin-donations.php:9
+msgid "chvaja"
+msgstr ""
+
+#. Author URI of the plugin
+#: self-hosted-bitcoin-donations.php:10
+msgid "https://github.com/chvaja"
+msgstr ""
+
+#: includes/AdminPage.php:41 includes/AdminPage.php:42
+#: includes/AdminPage.php:105
+msgid "Bitcoin Donations"
+msgstr "Bitcoinové dary"
+
+#: includes/AdminPage.php:52 includes/AdminPage.php:92
+msgid "You are not allowed to do this."
+msgstr "K této akci nemáte oprávnění."
+
+#: includes/AdminPage.php:130
+msgid "Confirmed. The widget appears after the first payment check, within about a minute."
+msgstr "Potvrzeno. Widget se objeví po první kontrole plateb, zhruba do minuty."
+
+#: includes/AdminPage.php:131
+msgid "Type the last characters of the address in the field below to confirm the addresses."
+msgstr "Pro potvrzení adres napište do pole níže posledních několik znaků adresy."
+
+#: includes/AdminPage.php:132
+msgid "What you typed does not match the addresses derived from your settings. Compare them with your wallet and check what you entered. Nothing was confirmed."
+msgstr "To, co jste napsali, neodpovídá adresám odvozeným z vašeho nastavení. Porovnejte je s peněženkou a zkontrolujte svůj zápis. Nic nebylo potvrzeno."
+
+#: includes/AdminPage.php:133
+msgid "The list of addresses changed since this form was shown. Please compare it again and confirm again."
+msgstr "Seznam adres se od zobrazení tohoto formuláře změnil. Porovnejte jej prosím znovu a potvrďte znovu."
+
+#: includes/AdminPage.php:134
+msgid "The settings cannot be used yet, so there is nothing to confirm."
+msgstr "Nastavení zatím nelze použít, takže není co potvrzovat."
+
+#: includes/AdminPage.php:144
+msgid "The signet test addresses were filled in and saved. They are test addresses, not real money. Confirm them in the Status box to continue."
+msgstr "Testovací adresy signet byly vyplněny a uloženy. Jsou to testovací adresy, ne skutečné peníze. Pro pokračování je potvrďte v rámečku Stav."
+
+#: includes/AdminPage.php:146
+msgid "Nothing was changed: an on-chain source is already entered and confirmed. Empty it first if you want to try the signet test addresses."
+msgstr "Nic se nezměnilo: zdroj on-chain adres je už zadaný a potvrzený. Chcete-li vyzkoušet testovací adresy signet, nejdřív ho vyprázdněte."
+
+#: includes/AdminPage.php:148
+msgid "The test addresses are not available in this copy of the plugin."
+msgstr "Testovací adresy nejsou v této kopii pluginu k dispozici."
+
+#: includes/AdminPage.php:153
+msgid "If you use a plugin that caches pages, clear its cache now. Otherwise visitors may keep seeing the addresses of the previous wallet, or an empty space."
+msgstr "Pokud používáte plugin pro ukládání stránek do mezipaměti, vymažte nyní jeho mezipaměť. Jinak mohou návštěvníci dál vidět adresy předchozí peněženky nebo prázdné místo."
+
+#: includes/AdminPage.php:165
+msgid "Test connection: the payment-check service answered."
+msgstr "Test připojení: služba pro kontrolu plateb odpověděla."
+
+#: includes/AdminPage.php:167
+msgid "Test connection: nothing to test, this setup never asks a payment-check service."
+msgstr "Test připojení: není co testovat, toto nastavení se na službu pro kontrolu plateb nikdy neptá."
+
+#: includes/AdminPage.php:169
+msgid "Test connection: enter and save an on-chain source first."
+msgstr "Test připojení: nejprve zadejte a uložte zdroj On-chain."
+
+#: includes/AdminPage.php:171
+msgid "Test connection: the saved settings cannot be used yet, see the Status box."
+msgstr "Test připojení: uložené nastavení zatím nelze použít, viz rámeček Stav."
+
+#. translators: %s: short error code
+#: includes/AdminPage.php:174
+#, php-format
+msgid "Test connection failed: the payment-check service is unreachable (%s)."
+msgstr "Test připojení se nezdařil: služba pro kontrolu plateb je nedostupná (%s)."
+
+#: includes/AdminPage.php:188
+msgid "Nothing to check yet: enter a Lightning address or a BOLT12 offer and try again."
+msgstr "Zatím není co kontrolovat: zadejte adresu Lightning nebo nabídku BOLT12 a zkuste to znovu."
+
+#: includes/AdminPage.php:190
+msgid "The check could not run because the saved settings are not usable yet. The Status box says what to fix."
+msgstr "Kontrolu nebylo možné provést, protože uložené nastavení zatím nelze použít. Rámeček Stav říká, co opravit."
+
+#: includes/AdminPage.php:198
+msgid "The BOLT12 offer looks valid. Nothing more can be tested, because an offer has no server to ask."
+msgstr "Nabídka BOLT12 vypadá platně. Víc otestovat nelze, protože nabídka nemá server, na který by se dalo zeptat."
+
+#: includes/AdminPage.php:200
+msgid "The BOLT12 offer is not valid. Copy it again from your Lightning wallet; it starts with lno1. The Status box has details."
+msgstr "Nabídka BOLT12 není platná. Zkopírujte ji znovu ze své peněženky Lightning; začíná na lno1. Podrobnosti jsou v rámečku Stav."
+
+#: includes/AdminPage.php:207
+msgid "The Lightning address works: its provider answered and is ready to receive payments."
+msgstr "Adresa Lightning funguje: její poskytovatel odpověděl a je připraven přijímat platby."
+
+#: includes/AdminPage.php:208
+msgid "The Lightning address is not valid. It should look like an email address, for example you@example.com."
+msgstr "Adresa Lightning není platná. Měla by vypadat jako e-mailová adresa, například vy@example.com."
+
+#: includes/AdminPage.php:209
+msgid "The Lightning address does not work: your website could not reach its provider. Check the part after the @, or try again later."
+msgstr "Adresa Lightning nefunguje: váš web se nemohl spojit s jejím poskytovatelem. Zkontrolujte část za @ nebo to zkuste později."
+
+#: includes/AdminPage.php:210
+msgid "The Lightning address does not work: its provider does not know this name. Check the part before the @."
+msgstr "Adresa Lightning nefunguje: její poskytovatel toto jméno nezná. Zkontrolujte část před @."
+
+#. translators: %d: HTTP status code the provider answered with
+#: includes/AdminPage.php:212
+#, php-format
+msgid "The Lightning address does not work right now: its provider answered with an error (HTTP %d). Try again later or ask your provider."
+msgstr "Adresa Lightning teď nefunguje: její poskytovatel odpověděl chybou (HTTP %d). Zkuste to později nebo se zeptejte poskytovatele."
+
+#: includes/AdminPage.php:213
+msgid "The Lightning address does not work right now: its provider redirects the request, which is not allowed for Lightning addresses. Ask your provider."
+msgstr "Adresa Lightning teď nefunguje: její poskytovatel požadavek přesměrovává, což u adres Lightning není povoleno. Zeptejte se poskytovatele."
+
+#: includes/AdminPage.php:214 includes/AdminPage.php:216
+msgid "The Lightning address does not work: its provider answered, but not with a payment request. Check that it is a Lightning address from your wallet or service."
+msgstr "Adresa Lightning nefunguje: její poskytovatel odpověděl, ale ne žádostí o platbu. Zkontrolujte, zda jde o adresu Lightning z vaší peněženky nebo služby."
+
+#: includes/AdminPage.php:215
+msgid "The Lightning address does not work: its provider answered with an error. Check the address or ask your provider."
+msgstr "Adresa Lightning nefunguje: její poskytovatel odpověděl chybou. Zkontrolujte adresu nebo se zeptejte poskytovatele."
+
+#: includes/AdminPage.php:217
+msgid "The Lightning address does not work: the answer of its provider is incomplete (it does not say where to send payments). Ask your provider."
+msgstr "Adresa Lightning nefunguje: odpověď jejího poskytovatele je neúplná (neuvádí, kam posílat platby). Zeptejte se poskytovatele."
+
+#: includes/AdminPage.php:218
+msgid "The Lightning address does not work: the answer of its provider is incomplete (it does not say which amounts it accepts). Ask your provider."
+msgstr "Adresa Lightning nefunguje: odpověď jejího poskytovatele je neúplná (neuvádí, jaké částky přijímá). Zeptejte se poskytovatele."
+
+#: includes/AdminPage.php:230
+msgid "Another plugin already uses the shortcode [bitcoin_donate], so it will not show this widget. Use the \"Bitcoin Donation\" block instead."
+msgstr "Shortcode [bitcoin_donate] už používá jiný plugin, takže tento widget nezobrazí. Použijte místo něj blok „Bitcoin Donation“."
+
+#: includes/AdminPage.php:236
+msgid "Get started"
+msgstr "Začínáme"
+
+#: includes/AdminPage.php:237
+msgid "Choose the network and where your on-chain addresses come from."
+msgstr "Vyberte síť a odkud pocházejí vaše adresy On-chain."
+
+#: includes/AdminPage.php:238
+msgid "Paste your wallet, address list or single address, and save."
+msgstr "Vložte svou peněženku, seznam adres nebo jednu adresu a uložte."
+
+#: includes/AdminPage.php:239
+msgid "Compare the first addresses shown in the Status box with your wallet, and confirm them."
+msgstr "Porovnejte první adresy zobrazené v rámečku Stav se svou peněženkou a potvrďte je."
+
+#: includes/AdminPage.php:240
+msgid "Only want Lightning? Leave the on-chain source empty and fill in a Lightning field."
+msgstr "Chcete jen Lightning? Nechte zdroj On-chain prázdný a vyplňte pole Lightning."
+
+#: includes/AdminPage.php:242
+msgid "Try it on signet first."
+msgstr "Nejdřív to zkuste na signetu."
+
+#: includes/AdminPage.php:243
+msgid "Signet is a test network. One click fills in a list of public signet test addresses (test addresses, not real money) and switches the network to signet. You can replace them with your own later."
+msgstr "Signet je testovací síť. Jedním kliknutím se vyplní seznam veřejných testovacích adres signet (testovací adresy, ne skutečné peníze) a síť se přepne na signet. Později je můžete nahradit vlastními."
+
+#: includes/AdminPage.php:247
+msgid "Fill in the signet test addresses"
+msgstr "Vyplnit testovací adresy signet"
+
+#: includes/AdminPage.php:262
+msgid "On-chain"
+msgstr "On-chain"
+
+#: includes/AdminPage.php:264
+msgid "Network"
+msgstr "Síť"
+
+#: includes/AdminPage.php:265
+msgid "Bitcoin (mainnet)"
+msgstr "Bitcoin (mainnet)"
+
+#: includes/AdminPage.php:269
+msgid "Source of on-chain addresses"
+msgstr "Zdroj adres On-chain"
+
+#: includes/AdminPage.php:271
+msgid "Wallet (descriptor, xpub or wallet backup)"
+msgstr "Peněženka (descriptor, xpub nebo záloha peněženky)"
+
+#: includes/AdminPage.php:272 includes/AdminPage.php:303
+#: includes/AdminPage.php:304
+msgid "Address list"
+msgstr "Seznam adres"
+
+#: includes/AdminPage.php:273 includes/AdminPage.php:307
+msgid "Single fixed address"
+msgstr "Jedna pevná adresa"
+
+#: includes/AdminPage.php:281
+msgid "Needs the PHP extension GMP, missing on this server; use an address list instead."
+msgstr "Vyžaduje rozšíření PHP GMP, které na tomto serveru chybí; použijte místo toho seznam adres."
+
+#: includes/AdminPage.php:285
+msgid "The text of a source you do not choose stays saved but is not used. Leave the chosen source empty to offer Lightning only."
+msgstr "Text zdroje, který nevyberete, zůstane uložen, ale nepoužije se. Nechte vybraný zdroj prázdný, chcete-li nabízet pouze Lightning."
+
+#: includes/AdminPage.php:288 includes/AdminPage.php:289
+msgid "Wallet"
+msgstr "Peněženka"
+
+#: includes/AdminPage.php:289
+msgid "Paste an output descriptor, the contents of a multisig wallet backup (BSMS, Coldcard, Sparrow) or a bare xpub/tpub/ypub/zpub. Public keys only: private keys are refused."
+msgstr "Vložte output descriptor, obsah zálohy multisig peněženky (BSMS, Coldcard, Sparrow) nebo samotný xpub/tpub/ypub/zpub. Pouze veřejné klíče: soukromé klíče budou odmítnuty."
+
+#: includes/AdminPage.php:290
+msgid "Address type"
+msgstr "Typ adresy"
+
+#: includes/AdminPage.php:292
+msgid "Native SegWit (bc1q...)"
+msgstr "Native SegWit (bc1q...)"
+
+#: includes/AdminPage.php:293
+msgid "Wrapped SegWit (3...)"
+msgstr "Wrapped SegWit (3...)"
+
+#: includes/AdminPage.php:294
+msgid "Legacy (1...)"
+msgstr "Legacy (1...)"
+
+#: includes/AdminPage.php:295
+msgid "Taproot (bc1p...)"
+msgstr "Taproot (bc1p...)"
+
+#: includes/AdminPage.php:300
+msgid "A bare xpub or tpub does not say which kind of addresses your wallet uses. If the addresses shown in the Status box do not match your wallet, change this. ypub, zpub, descriptors and backups decide it themselves."
+msgstr "Samotný xpub nebo tpub neříká, jaký typ adres vaše peněženka používá. Pokud adresy zobrazené v rámečku Stav neodpovídají vaší peněžence, změňte toto nastavení. ypub, zpub, descriptory a zálohy typ určují samy."
+
+#: includes/AdminPage.php:304
+msgid "One address per line. The widget moves to the next one after a payment."
+msgstr "Jedna adresa na řádek. Widget po platbě přejde na další."
+
+#: includes/AdminPage.php:308
+msgid "Fixed address"
+msgstr "Pevná adresa"
+
+#: includes/AdminPage.php:308
+msgid "One address that is always shown, even after it received payments. Simple, but every donation can be linked to it publicly. Nothing is checked, so no payment-check service is contacted."
+msgstr "Jedna adresa, která se zobrazuje vždy, i po přijetí plateb. Jednoduché, ale každý dar lze veřejně propojit s touto adresou. Nic se nekontroluje, takže se nekontaktuje žádná služba pro kontrolu plateb."
+
+#: includes/AdminPage.php:311
+msgid "Lightning"
+msgstr "Lightning"
+
+#: includes/AdminPage.php:311
+msgid "Optional. Fill in a field to offer Lightning. It is shown to visitors as soon as it is saved and valid; only its format is checked."
+msgstr "Volitelné. Vyplňte pole a nabídnete Lightning. Návštěvníkům se zobrazí, jakmile je uložené a platné; kontroluje se pouze jeho formát."
+
+#: includes/AdminPage.php:312
+msgid "Lightning address (LNURL)"
+msgstr "Adresa Lightning (LNURL)"
+
+#: includes/AdminPage.php:312
+msgid "Looks like an email address. Shown as text with a copy button and as a QR code."
+msgstr "Vypadá jako e-mailová adresa. Zobrazí se jako text s tlačítkem pro kopírování a jako QR kód."
+
+#: includes/AdminPage.php:316
+msgid "Check Lightning address"
+msgstr "Zkontrolovat adresu Lightning"
+
+#: includes/AdminPage.php:317
+msgid "Checks that your Lightning address really works: your website asks the address's provider once whether it can receive payments."
+msgstr "Zkontroluje, zda vaše adresa Lightning skutečně funguje: váš web se jednou zeptá poskytovatele adresy, zda umí přijímat platby."
+
+#: includes/AdminPage.php:319
+msgid "BOLT12 offer"
+msgstr "Nabídka BOLT12"
+
+#: includes/AdminPage.php:319
+msgid "A reusable offer from your Lightning wallet, starting with lno1. Shown as its own QR code. Only its format is checked; it is never fetched."
+msgstr "Opakovaně použitelná nabídka z vaší peněženky Lightning, začínající na lno1. Zobrazí se jako vlastní QR kód. Kontroluje se pouze její formát; nikdy se nestahuje."
+
+#: includes/AdminPage.php:322
+msgid "Shown to donors"
+msgstr "Zobrazuje se dárcům"
+
+#: includes/AdminPage.php:323
+msgid "Payment description"
+msgstr "Popis platby"
+
+#: includes/AdminPage.php:325
+msgid "A short note that travels with the on-chain payment request (the label of the bitcoin: link and QR code). Donors' wallets usually show it next to the address when they pay. It is also shown as one quiet line under the title of the donation dialog. It is not part of a Lightning payment. Default: your site name."
+msgstr "Krátká poznámka, která putuje s platebním požadavkem On-chain (popisek odkazu bitcoin: a QR kódu). Peněženky dárců ji obvykle při platbě zobrazí vedle adresy. Zobrazí se také jako jeden nenápadný řádek pod nadpisem okna pro darování. Není součástí platby Lightning. Výchozí: název vašeho webu."
+
+#: includes/AdminPage.php:326 block/editor.js:30
+msgid "Button text"
+msgstr "Text tlačítka"
+
+#: includes/AdminPage.php:328
+msgid "The text on the button that opens the donation dialog, for example \"Support us\". Leave it empty to use the built-in text, which is shown in the language of the page. A single block or shortcode can have its own text: [bitcoin_donate button=\"Buy us a coffee\"]."
+msgstr "Text na tlačítku, které otevře okno pro darování, například „Podpořte nás“. Nechte prázdné, chcete-li použít vestavěný text, který se zobrazí v jazyce stránky. Jednotlivý blok nebo shortcode může mít vlastní text: [bitcoin_donate button=\"Pozvěte nás na kávu\"]."
+
+#: includes/AdminPage.php:347
+msgid "Payment check (advanced)"
+msgstr "Kontrola plateb (pokročilé)"
+
+#: includes/AdminPage.php:348
+msgid "To move to the next address after a payment, your server asks a payment-check service (an Esplora API) whether the address on display has received a payment. Only that address is sent, never your wallet key or descriptor. The service sees your server's IP address, not your site address, and visitors' browsers never contact it. Nothing is contacted until you save these settings."
+msgstr "Aby mohl přejít na další adresu po platbě, váš server se ptá služby pro kontrolu plateb (rozhraní Esplora API), zda zobrazená adresa přijala platbu. Odesílá se pouze tato adresa, nikdy klíč vaší peněženky ani descriptor. Služba vidí IP adresu vašeho serveru, ne adresu vašeho webu, a prohlížeče návštěvníků ji nikdy nekontaktují. Dokud nastavení neuložíte, nic se nekontaktuje."
+
+#: includes/AdminPage.php:350
+msgid "With the current source no payment-check service is contacted."
+msgstr "S aktuálním zdrojem se žádná služba pro kontrolu plateb nekontaktuje."
+
+#. translators: 1: link to the terms of service, 2: link to the privacy policy
+#: includes/AdminPage.php:356
+#, php-format
+msgid "mempool.space: %1$s, %2$s."
+msgstr "mempool.space: %1$s, %2$s."
+
+#: includes/AdminPage.php:357
+msgid "terms of service"
+msgstr "podmínky služby"
+
+#: includes/AdminPage.php:358
+msgid "privacy policy"
+msgstr "zásady ochrany soukromí"
+
+#: includes/AdminPage.php:361
+msgid "Service"
+msgstr "Služba"
+
+#: includes/AdminPage.php:361
+msgid "Payment-check service"
+msgstr "Služba pro kontrolu plateb"
+
+#: includes/AdminPage.php:362
+msgid "mempool.space (default)"
+msgstr "mempool.space (výchozí)"
+
+#: includes/AdminPage.php:363
+msgid "Your own Esplora instance:"
+msgstr "Vlastní instance Esplora:"
+
+#: includes/AdminPage.php:365
+msgid "Address of your own Esplora instance"
+msgstr "Adresa vlastní instance Esplora"
+
+#: includes/AdminPage.php:367
+msgid "On a network of sites only the network administrator can enter the address of an own instance."
+msgstr "V síti webů může adresu vlastní instance zadat pouze správce sítě."
+
+#: includes/AdminPage.php:369 includes/AdminPage.php:370
+msgid "Test connection"
+msgstr "Test připojení"
+
+#: includes/AdminPage.php:371
+msgid "Asks the service once about the first address, using the settings as last saved."
+msgstr "Jednou se zeptá služby na první adresu podle naposledy uloženého nastavení."
+
+#: includes/AdminPage.php:409
+msgid "Status"
+msgstr "Stav"
+
+#: includes/AdminPage.php:412
+msgid "Visitors currently see"
+msgstr "Návštěvníci nyní vidí"
+
+#: includes/AdminPage.php:413
+msgid "Waiting"
+msgstr "Čeká se na"
+
+#: includes/AdminPage.php:414
+msgid "Payment check"
+msgstr "Kontrola plateb"
+
+#: includes/AdminPage.php:415
+msgid "How checks run"
+msgstr "Jak kontroly probíhají"
+
+#: includes/AdminPage.php:415
+msgid "In the background through WP-Cron, about once a minute. WP-Cron is triggered by visits to your site, so on a quiet site a real server cron job is more reliable."
+msgstr "Na pozadí přes WP-Cron, zhruba jednou za minutu. WP-Cron se spouští návštěvami vašeho webu, takže na málo navštěvovaném webu je spolehlivější skutečná úloha cron na serveru."
+
+#: includes/AdminPage.php:417
+msgid "Possible payment-check states: not started, never ran yet, working, payment service unreachable (the last known address stays on display), not needed."
+msgstr "Možné stavy kontroly plateb: nespuštěno, zatím neproběhla, funguje, služba pro kontrolu plateb nedostupná (zůstává zobrazena poslední známá adresa), není potřeba."
+
+#: includes/AdminPage.php:418
+msgid "Changing the source of addresses or the network starts the check again: the plugin checks the new address first and shows it to visitors only when that check has run."
+msgstr "Změna zdroje adres nebo sítě spustí kontrolu znovu: plugin nejprve zkontroluje novou adresu a návštěvníkům ji ukáže, až když kontrola proběhne."
+
+#: includes/AdminPage.php:438
+msgid "The PHP extension GMP is missing on this server, so the chosen wallet cannot be used. Choose \"Address list\" instead: export a list of addresses from your wallet and paste it. That source works without GMP."
+msgstr "Na tomto serveru chybí rozšíření PHP GMP, takže vybranou peněženku nelze použít. Vyberte místo ní „Seznam adres“: exportujte seznam adres ze své peněženky a vložte jej. Tento zdroj funguje i bez GMP."
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/AdminPage.php:442
+#, php-format
+msgid "The settings cannot be used (%s)."
+msgstr "Nastavení nelze použít (%s)."
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/AdminPage.php:451
+#, php-format
+msgid "The Lightning entry cannot be used and is ignored (the on-chain donation widget is not affected): %s"
+msgstr "Záznam Lightning nelze použít a je ignorován (widget pro dary On-chain tím není dotčen): %s"
+
+#. translators: 1: short error code, 2: date and time since when it fails
+#: includes/AdminPage.php:456
+#, php-format
+msgid "Payment service unreachable (%1$s) since %2$s. The last known address stays on display."
+msgstr "Služba pro kontrolu plateb je nedostupná (%1$s) od %2$s. Zůstává zobrazena poslední známá adresa."
+
+#: includes/AdminPage.php:458
+msgid "The state storage cannot be written, so nothing is checked."
+msgstr "Do úložiště stavu nelze zapisovat, takže se nic nekontroluje."
+
+#: includes/AdminPage.php:461
+msgid "The address list is used up: add more addresses."
+msgstr "Seznam adres je vyčerpán: přidejte další adresy."
+
+#: includes/AdminPage.php:464
+msgid "Waiting for you: visitors see nothing until you confirm the first addresses. Compare the addresses below with your wallet, type the last characters of the last one as asked, and press Confirm."
+msgstr "Čeká se na vás: návštěvníci nic neuvidí, dokud nepotvrdíte první adresy. Porovnejte adresy níže se svou peněženkou, do pole napište posledních několik znaků poslední z nich a klikněte na Potvrdit."
+
+#. translators: %s: example crontab line with the address of this site; keep it unchanged
+#: includes/AdminPage.php:468
+#, php-format
+msgid "Background payment checks do not seem to run. WordPress runs them when someone visits your site (WP-Cron), which does not work on very quiet sites or on hosts that block a site from calling itself. Fix: set up a real server cron job that calls wp-cron.php every minute, for example: %s - or ask your hosting provider to do it."
+msgstr "Kontroly plateb na pozadí zřejmě neběží. WordPress je spouští, když někdo navštíví váš web (WP-Cron), což nefunguje na velmi málo navštěvovaných webech ani u hostingů, které webu blokují volání sebe sama. Řešení: nastavte skutečnou úlohu cron na serveru, která volá wp-cron.php každou minutu, například: %s - nebo o to požádejte svého poskytovatele hostingu."
+
+#: includes/AdminPage.php:487
+msgid "Nothing: no on-chain source or Lightning entry has been entered yet."
+msgstr "Nic: zatím nebyl zadán žádný zdroj On-chain ani záznam Lightning."
+
+#: includes/AdminPage.php:490
+msgid "Nothing: the settings cannot be used, see the message above."
+msgstr "Nic: nastavení nelze použít, viz zpráva výše."
+
+#: includes/AdminPage.php:492
+msgid "The Lightning tab is shown as well."
+msgstr "Zobrazuje se také záložka Lightning."
+
+#. translators: %d: position of the address in the wallet or list
+#: includes/AdminPage.php:495
+#, php-format
+msgid "On-chain address number %d."
+msgstr "Adresa On-chain číslo %d."
+
+#: includes/AdminPage.php:496
+msgid "Your single fixed on-chain address."
+msgstr "Vaše jediná pevná adresa On-chain."
+
+#: includes/AdminPage.php:497
+msgid "Lightning only: your Lightning entries, no on-chain address."
+msgstr "Pouze Lightning: vaše záznamy Lightning, žádná adresa On-chain."
+
+#: includes/AdminPage.php:510
+msgid "Nothing yet: the widget stays hidden until you confirm the first addresses, see below."
+msgstr "Zatím nic: widget zůstává skrytý, dokud nepotvrdíte první adresy, viz níže."
+
+#: includes/AdminPage.php:513
+msgid "Nothing yet: the first payment check has not run. It runs automatically on the next visit to your site, usually within a minute."
+msgstr "Zatím nic: první kontrola plateb ještě neproběhla. Spustí se sama při příští návštěvě vašeho webu, obvykle do minuty."
+
+#: includes/AdminPage.php:515
+msgid "Nothing: the widget is hidden until the payment check works, see the message above."
+msgstr "Nic: widget je skrytý, dokud kontrola plateb nefunguje, viz zpráva výše."
+
+#: includes/AdminPage.php:526
+msgid "Your confirmation of the first on-chain addresses, see below."
+msgstr "Vaše potvrzení prvních adres On-chain, viz níže."
+
+#: includes/AdminPage.php:527
+msgid "Nothing from you."
+msgstr "Od vás nic."
+
+#. translators: %s: date and time of the last check
+#: includes/AdminPage.php:537
+#, php-format
+msgid "Working. Last check: %s."
+msgstr "Funguje. Poslední kontrola: %s."
+
+#: includes/AdminPage.php:540
+msgid "Not started. It begins once you have confirmed the addresses."
+msgstr "Nespuštěno. Začne, jakmile potvrdíte adresy."
+
+#: includes/AdminPage.php:541
+msgid "Not needed. This setup has no changing address, so no payment-check service is asked."
+msgstr "Není potřeba. Toto nastavení nemá měnící se adresu, proto se na žádnou službu pro kontrolu plateb neptá."
+
+#: includes/AdminPage.php:542
+msgid "Never ran yet. The first check starts in the background shortly."
+msgstr "Zatím neproběhla. První kontrola se brzy spustí na pozadí."
+
+#: includes/AdminPage.php:543
+msgid "Working."
+msgstr "Funguje."
+
+#: includes/AdminPage.php:544 includes/AdminPage.php:545
+msgid "Not working, see the message above."
+msgstr "Nefunguje, viz zpráva výše."
+
+#: includes/AdminPage.php:546
+msgid "Not started."
+msgstr "Nespuštěno."
+
+#. translators: 1: description of address type and derivation path, 2: network name
+#: includes/AdminPage.php:554
+#, php-format
+msgid "Used: %1$s on %2$s."
+msgstr "Použito: %1$s v síti %2$s."
+
+#: includes/AdminPage.php:559
+msgid "Compare these with your wallet (the first receive addresses):"
+msgstr "Porovnejte je se svou peněženkou (první přijímací adresy):"
+
+#: includes/AdminPage.php:567
+msgid "Test connection to the payment-check service: works."
+msgstr "Test připojení ke službě pro kontrolu plateb: funguje."
+
+#: includes/AdminPage.php:569
+msgid "Test connection to the payment-check service: another request is running it, reload in a moment."
+msgstr "Test připojení ke službě pro kontrolu plateb: právě ho spouští jiný požadavek, za chvíli stránku znovu načtěte."
+
+#: includes/AdminPage.php:571
+msgid "Test connection to the payment-check service: not tested, the state storage cannot be written."
+msgstr "Test připojení ke službě pro kontrolu plateb: netestováno, do úložiště stavu nelze zapisovat."
+
+#. translators: %s: short error code
+#: includes/AdminPage.php:574
+#, php-format
+msgid "Test connection to the payment-check service: failed (%s)."
+msgstr "Test připojení ke službě pro kontrolu plateb: selhal (%s)."
+
+#: includes/AdminPage.php:583
+msgid "Confirm"
+msgstr "Potvrdit"
+
+#. translators: 1: number of characters to type, 2: position of the address in the list above
+#: includes/AdminPage.php:591
+#, php-format
+msgid "Type the last %1$d characters of address number %2$d, as your wallet shows it:"
+msgstr "Napište posledních %1$d znaků adresy číslo %2$d tak, jak je zobrazuje vaše peněženka:"
+
+#: includes/Plugin.php:52
+msgid "Every minute"
+msgstr "Každou minutu"
+
+#: includes/Plugin.php:145
+msgid "Open the settings"
+msgstr "Otevřít nastavení"
+
+#: includes/Plugin.php:166
+msgid "Bitcoin donations: the widget is hidden because no wallet or address list has been entered."
+msgstr "Bitcoinové dary: widget je skrytý, protože nebyla zadána žádná peněženka ani seznam adres."
+
+#: includes/Plugin.php:167
+msgid "Bitcoin donations: the widget is hidden because the settings contain a problem."
+msgstr "Bitcoinové dary: widget je skrytý, protože nastavení obsahuje chybu."
+
+#: includes/Plugin.php:168
+msgid "Bitcoin donations: the widget is hidden until you confirm the first addresses."
+msgstr "Bitcoinové dary: widget je skrytý, dokud nepotvrdíte první adresy."
+
+#: includes/Plugin.php:169
+msgid "Bitcoin donations: the widget is hidden until the payment-check service has answered once."
+msgstr "Bitcoinové dary: widget je skrytý, dokud služba pro kontrolu plateb jednou neodpoví."
+
+#: includes/Plugin.php:170
+msgid "Bitcoin donations: the widget is hidden because of a problem with the setup or the payment-check service."
+msgstr "Bitcoinové dary: widget je skrytý kvůli problému s nastavením nebo službou pro kontrolu plateb."
+
+#: includes/Privacy.php:22
+msgid "This site shows a bitcoin donation address. Visitors are not tracked: the donation widget sets no cookies, loads nothing from other websites and stores nothing about visitors. The QR code is drawn in the visitor's browser."
+msgstr "Tento web zobrazuje adresu pro bitcoinové dary. Návštěvníci nejsou sledováni: widget pro dary nenastavuje žádné cookies, nenačítá nic z jiných webů a o návštěvnících nic neukládá. QR kód se kreslí v prohlížeči návštěvníka."
+
+#: includes/Privacy.php:24
+msgid "To find out whether the address on display has received a payment, the web server of this site asks a payment-check service (mempool.space unless the site owner chose another one). Only the donation address is sent, at most about once a minute from a background task (WP-cron), not while a visitor loads a page. The service sees the IP address of the web server, not the visitors' addresses. Because the service answers for each address of one wallet in turn, its operator may be able to link those addresses together."
+msgstr "Aby zjistil, zda zobrazená adresa přijala platbu, webový server tohoto webu se ptá služby pro kontrolu plateb (mempool.space, pokud majitel webu nezvolil jinou). Odesílá se pouze adresa pro dary, nejvýše zhruba jednou za minutu z úlohy na pozadí (WP-cron), nikoli při načítání stránky návštěvníkem. Služba vidí IP adresu webového serveru, ne adresy návštěvníků. Protože služba odpovídá postupně pro jednotlivé adresy jedné peněženky, může je její provozovatel případně propojit."
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/Settings.php:71
+#, php-format
+msgid "The wallet or address input was saved, but cannot be used: %s"
+msgstr "Zadání peněženky nebo adres bylo uloženo, ale nelze je použít: %s"
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/Settings.php:79
+#, php-format
+msgid "The Lightning entry was saved, but it is ignored until it is fixed (the on-chain donation widget is not affected): %s"
+msgstr "Záznam Lightning byl uložen, ale je ignorován, dokud nebude opraven (widget pro dary On-chain tím není dotčen): %s"
+
+#: includes/Settings.php:89
+msgid "The wallet text is too long and was not saved."
+msgstr "Text peněženky je příliš dlouhý a nebyl uložen."
+
+#: includes/Settings.php:90
+msgid "The Lightning address is too long and was not saved."
+msgstr "Adresa Lightning je příliš dlouhá a nebyla uložena."
+
+#: includes/Settings.php:91
+msgid "The BOLT12 offer is too long and was not saved."
+msgstr "Nabídka BOLT12 je příliš dlouhá a nebyla uložena."
+
+#: includes/Settings.php:92
+msgid "The address list is too long and was not saved."
+msgstr "Seznam adres je příliš dlouhý a nebyl uložen."
+
+#: includes/Settings.php:93
+msgid "Enter the address of your own Esplora instance, or choose the default service."
+msgstr "Zadejte adresu vlastní instance Esplora nebo vyberte výchozí službu."
+
+#: includes/Settings.php:94
+msgid "The service address must be a plain http or https URL. The previous choice was kept."
+msgstr "Adresa služby musí být obyčejné URL http nebo https. Předchozí volba byla zachována."
+
+#: includes/Settings.php:95
+msgid "The service address uses http without encryption. Use https unless the service is on a trusted private network."
+msgstr "Adresa služby používá http bez šifrování. Používejte https, pokud služba není v důvěryhodné soukromé síti."
+
+#: includes/Settings.php:97
+msgid "A setting could not be saved."
+msgstr "Nastavení se nepodařilo uložit."
+
+#: includes/SiteHealth.php:29
+msgid "Bitcoin donations payment check"
+msgstr "Kontrola plateb bitcoinových darů"
+
+#: includes/SiteHealth.php:40
+msgid "Bitcoin donations are set up"
+msgstr "Bitcoinové dary jsou nastaveny"
+
+#: includes/SiteHealth.php:40
+msgid "A fixed address or Lightning only is used, so no payment check is needed."
+msgstr "Používá se pevná adresa nebo pouze Lightning, takže kontrola plateb není potřeba."
+
+#: includes/SiteHealth.php:41
+msgid "Bitcoin donations are being checked"
+msgstr "Bitcoinové dary se kontrolují"
+
+#: includes/SiteHealth.php:41
+msgid "The payment-check service answers and the donation address advances after payments."
+msgstr "Služba pro kontrolu plateb odpovídá a adresa pro dary se po platbách posouvá dál."
+
+#: includes/SiteHealth.php:42
+msgid "The bitcoin address list is used up"
+msgstr "Seznam bitcoinových adres je vyčerpán"
+
+#: includes/SiteHealth.php:42
+msgid "Every address of the list has received a payment. Add more addresses in the Bitcoin Donations settings."
+msgstr "Každá adresa v seznamu přijala platbu. Přidejte další adresy v nastavení Bitcoinových darů."
+
+#: includes/SiteHealth.php:43
+msgid "Bitcoin donations cannot store their state"
+msgstr "Bitcoinové dary nemohou ukládat svůj stav"
+
+#: includes/SiteHealth.php:43
+msgid "The plugin could not save its state, so no payment check can run. Check the database and the Bitcoin Donations settings."
+msgstr "Plugin nemohl uložit svůj stav, takže nemůže běžet kontrola plateb. Zkontrolujte databázi a nastavení Bitcoinových darů."
+
+#: includes/SiteHealth.php:44
+msgid "Bitcoin donations cannot check payments"
+msgstr "Bitcoinové dary nemohou kontrolovat platby"
+
+#: includes/SiteHealth.php:44
+msgid "The payment-check service has not answered correctly. The last verified address stays on display. Check the Bitcoin Donations settings."
+msgstr "Služba pro kontrolu plateb neodpověděla správně. Zůstává zobrazena poslední ověřená adresa. Zkontrolujte nastavení Bitcoinových darů."
+
+#: includes/SiteHealth.php:45
+msgid "The bitcoin donation settings cannot be used"
+msgstr "Nastavení bitcoinových darů nelze použít"
+
+#: includes/SiteHealth.php:45
+msgid "Visitors see nothing. Open the Bitcoin Donations settings to see the problem."
+msgstr "Návštěvníci nic nevidí. Otevřete nastavení Bitcoinových darů a zjistěte problém."
+
+#: includes/SiteHealth.php:46
+msgid "Bitcoin donation addresses are not confirmed yet"
+msgstr "Adresy pro bitcoinové dary zatím nejsou potvrzeny"
+
+#: includes/SiteHealth.php:46
+msgid "Visitors see nothing until you confirm the first addresses in the Bitcoin Donations settings."
+msgstr "Návštěvníci nic neuvidí, dokud nepotvrdíte první adresy v nastavení Bitcoinových darů."
+
+#: includes/SiteHealth.php:47
+msgid "Bitcoin donations are waiting for the first payment check"
+msgstr "Bitcoinové dary čekají na první kontrolu plateb"
+
+#: includes/SiteHealth.php:47
+msgid "The addresses are confirmed. The widget appears after the first scheduled check; WP-cron runs when the site is visited, or from a real cron job."
+msgstr "Adresy jsou potvrzeny. Widget se objeví po první naplánované kontrole; WP-cron se spouští při návštěvě webu nebo ze skutečné úlohy cron."
+
+#: includes/SiteHealth.php:48
+msgid "Bitcoin donations are not set up yet"
+msgstr "Bitcoinové dary zatím nejsou nastaveny"
+
+#: includes/SiteHealth.php:48
+msgid "Nothing is shown to visitors until you finish the Bitcoin Donations settings."
+msgstr "Návštěvníkům se nic nezobrazí, dokud nedokončíte nastavení Bitcoinových darů."
+
+#: includes/SiteHealth.php:53
+msgid "Bitcoin donations"
+msgstr "Bitcoinové dary"
+
+#: block/editor.js:13
+msgid "Finish the setup in Settings → Bitcoin Donations."
+msgstr "Dokončete nastavení v Nastavení → Bitcoinové dary."
+
+#: block/editor.js:14
+msgid "The site owner has not finished the setup yet."
+msgstr "Majitel webu zatím nedokončil nastavení."
+
+#: block/editor.js:28
+msgid "Donation button"
+msgstr "Tlačítko pro dar"
+
+#: block/editor.js:31
+msgid "Leave empty to use the text from Settings → Bitcoin Donations."
+msgstr "Nechte prázdné, chcete-li použít text z Nastavení → Bitcoinové dary."
+
+#: block/block.json
+msgctxt "block title"
+msgid "Bitcoin Donation"
+msgstr "Bitcoin Donation"
+
+#: block/block.json
+msgctxt "block description"
+msgid "Shows the current bitcoin donation address with a QR code."
+msgstr "Zobrazí aktuální adresu pro bitcoinové dary s QR kódem."
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "bitcoin"
+msgstr "bitcoin"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "donation"
+msgstr "dar"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "donate"
+msgstr "darovat"

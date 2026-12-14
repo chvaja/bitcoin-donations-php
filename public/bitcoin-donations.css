@@ -1,17 +1,383 @@
-/* Stable class names (prefix bd-): override them in your own stylesheet. */
-.bd-widget {
-    max-width: 18rem;
-    padding: 1rem;
-    border: 1px solid #d0d0d0;
-    border-radius: 0.5rem;
-    text-align: center;
-    font-family: system-ui, sans-serif;
+/* Bitcoin donations widget: a quiet button that opens a dialog.
+   Specificity: the variables and the root rules are in :where() (zero), so you can set them anywhere. One base reset
+   (below) has the specificity of one class and gives every element inside the widget its own font, colour,
+   background and border, so element selectors of your site (code, h2, p, a, button) cannot leak in. The widget's
+   own rules are single-class too (.bd-title) and come after the reset, so they win over it by source order. To
+   restyle a part, use --bd-* or a single-class rule of your own loaded after this file, e.g. .bd-title { font-size: 1.25rem; }
+   (no !important needed). A site selector with more than one class (.entry p) may still outrank the widget.
+   Every colour, size and font is a --bd-* custom property with a default, set on .bd-widget or any ancestor, e.g.
+       :root { --bd-accent: #0b6bcb; --bd-radius: 4px; }
+   The button takes the colour and font of the page; add data-bd-variant="solid" to the embed for a filled one.
+   The dialog follows prefers-color-scheme; force a theme with data-bd-theme="light" or "dark" on the widget or any
+   ancestor. The QR card is always white.
+   Stable class names: bd-widget (the compact element), bd-trigger, bd-trigger-label, bd-dialog, bd-dialog-body,
+   bd-header, bd-mark, bd-title, bd-title-text, bd-description, bd-close, bd-views, bd-views-sub, bd-views-single, bd-view, bd-note, bd-panel, bd-qr-card, bd-qr,
+   bd-rows, bd-row, bd-field, bd-address, bd-group, bd-copy, bd-open, bd-toast.
+   Structure outside these may change between versions. */
+
+/* Internal tokens (--_*): the public --bd-* value when set, else the default of the current theme. */
+:where(.bd-widget) {
+    --_bg: var(--bd-bg, #fff);
+    --_text: var(--bd-text, #1f2328);
+    --_muted: var(--bd-muted, #667085);
+    --_row: var(--bd-row-bg, #f4f5f7);
+    --_border: var(--bd-border, #e2e5ea);
+    --_hover: var(--bd-hover, #eceef1);
+    --_shadow: var(--bd-shadow, 0 16px 48px rgb(16 24 40 / 0.22), 0 2px 6px rgb(16 24 40 / 0.08));
+    --_backdrop: rgb(16 24 40 / 0.45);
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    font-family: var(--bd-font, inherit);
+    font-size: var(--bd-font-size, 1rem);
+    line-height: 1.4;
+    text-align: start;
 }
-.bd-title { margin: 0 0 0.5rem; font-weight: 600; }
-.bd-qr svg { display: block; width: 100%; height: auto; }
-.bd-address { margin: 0.5rem 0; word-break: break-all; font-size: 0.8rem; }
-.bd-link { color: inherit; }
-.bd-copy { margin-top: 0.25rem; padding: 0.35rem 0.9rem; cursor: pointer; }
-.bd-setup { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
-.bd-setup code, .bd-setup pre { word-break: break-all; white-space: pre-wrap; }
-.bd-problem { padding: 0.5rem 0.75rem; border-left: 4px solid #c0392b; background: #fdecea; }
+@media ( prefers-color-scheme: dark ) {
+    :where(.bd-widget:not([data-bd-theme="light"], [data-bd-theme="light"] *)) {
+        --_bg: var(--bd-bg, #1c1f24);
+        --_text: var(--bd-text, #eceef1);
+        --_muted: var(--bd-muted, #9aa3b0);
+        --_row: var(--bd-row-bg, #272b32);
+        --_border: var(--bd-border, #343a43);
+        --_hover: var(--bd-hover, #30353d);
+        --_shadow: var(--bd-shadow, 0 16px 48px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4));
+        --_backdrop: rgb(0 0 0 / 0.65);
+    }
+}
+:where([data-bd-theme="dark"] .bd-widget, .bd-widget[data-bd-theme="dark"]) {
+    --_bg: var(--bd-bg, #1c1f24);
+    --_text: var(--bd-text, #eceef1);
+    --_muted: var(--bd-muted, #9aa3b0);
+    --_row: var(--bd-row-bg, #272b32);
+    --_border: var(--bd-border, #343a43);
+    --_hover: var(--bd-hover, #30353d);
+    --_shadow: var(--bd-shadow, 0 16px 48px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4));
+    --_backdrop: rgb(0 0 0 / 0.65);
+}
+:where(.bd-widget:empty) { display: none; }
+:where(.bd-widget *, .bd-dialog) { box-sizing: border-box; }
+
+/* The one base reset: one class, so it beats element selectors of the host site; the rules below beat it. */
+.bd-widget :where(dialog, div, p, h1, h2, h3, h4, span, code, a, button, svg) {
+    margin: 0;
+    padding: 0;
+    max-inline-size: none;
+    min-inline-size: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    text-shadow: none;
+}
+
+/* The one visible element on the page: outlined, neutral, takes colour and font from the page */
+.bd-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.5rem;
+    margin: 0;
+    padding-block: 0.5rem;
+    padding-inline: 1rem;
+    color: inherit;
+    background: transparent;
+    border: 1px solid #c9ced6;
+    border-color: var(--bd-border, color-mix( in srgb, currentColor 30%, transparent ));
+    border-radius: var(--bd-radius-small, 8px);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    appearance: none;
+}
+.bd-trigger:hover { background: color-mix( in srgb, currentColor 8%, transparent ); }
+.bd-trigger:active { background: color-mix( in srgb, currentColor 14%, transparent ); }
+.bd-trigger svg { flex: none; }
+:where( .bd-widget[data-bd-variant="solid"] ) .bd-trigger {
+    color: var(--bd-accent-text, #1d1300);
+    background: var(--bd-accent, #f7931a);
+    border-color: transparent;
+}
+:where( .bd-widget[data-bd-variant="solid"] ) .bd-trigger:hover { background: var(--bd-accent, #f7931a); filter: brightness(0.94); }
+:where( .bd-widget[data-bd-variant="solid"] ) .bd-trigger:active { filter: brightness(0.88); }
+
+/* The dialog: a calm single column; a sheet from the bottom edge on narrow screens (see the media query below) */
+.bd-dialog {
+    inline-size: fit-content;
+    min-inline-size: min( 23.75rem, 100vw - 1.5rem );
+    max-inline-size: calc( 100vw - 1.5rem );
+    max-block-size: calc( 100dvh - 1.5rem );
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    color: var(--_text);
+    background: var(--_bg);
+    border: 0;
+    border-radius: var(--bd-radius, 16px);
+    box-shadow: var(--_shadow);
+    font: inherit;
+    text-align: start;
+}
+.bd-dialog::backdrop { background: var(--_backdrop); }
+.bd-dialog-body {
+    position: relative;
+    padding: var(--bd-padding, 1.25rem);
+    max-inline-size: var(--bd-max-width, none);
+    display: flex;
+    flex-direction: column;
+    padding-block-end: calc( var(--bd-padding, 1.25rem) + 1.5rem ); /* room for the toast, so it never covers the wallet link */
+}
+.bd-panel { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: center; }
+
+.bd-header {
+    position: relative;
+    margin-block-end: var(--bd-gap, 1rem);
+    padding-inline-end: 2.25rem;
+}
+.bd-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+/* The payment description under the title, aligned with the title text (past the 20px mark and the title gap); hide it with .bd-description { display: none; } */
+.bd-description {
+    margin: 0.125rem 0 0;
+    padding-inline-start: calc( 20px + 0.4rem );
+    color: var(--_muted);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.bd-mark { display: inline-flex; color: var(--bd-accent, #f7931a); }
+.bd-close {
+    position: absolute;
+    inset-block-start: -0.375rem;
+    inset-inline-end: -0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    margin: 0;
+    padding: 0;
+    color: var(--_muted);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    appearance: none;
+}
+.bd-close:hover { color: var(--_text); background: var(--_hover); }
+.bd-close svg { inline-size: 1.125rem; block-size: 1.125rem; }
+
+/* Segmented switch: equal parts above the code (Lightning / On-chain; a smaller one below it picks LNURL or BOLT12) */
+.bd-views {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 2px;
+    margin-block-end: var(--bd-gap, 1rem);
+    padding: 2px;
+    background: var(--_row);
+    border-radius: var(--bd-radius-small, 10px);
+}
+.bd-view {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.4375rem 0.25rem;
+    color: var(--_muted);
+    background: transparent;
+    border: 0;
+    border-radius: calc( var(--bd-radius-small, 10px) - 2px );
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    appearance: none;
+}
+.bd-views[hidden] { display: none; }
+.bd-views-sub { inline-size: fit-content; margin-inline: auto; margin-block-end: 0.375rem; }
+.bd-views-sub .bd-view { padding-inline: 0.875rem; font-size: 0.75rem; }
+/* With one Lightning kind the switch is a static label of that kind */
+.bd-views-single .bd-view { cursor: default; }
+.bd-note { margin: 0 0 var(--bd-gap, 1rem); color: var(--_muted); font-size: 0.75rem; text-align: center; }
+.bd-note[hidden] { display: none; }
+.bd-view:hover { color: var(--_text); }
+.bd-view[aria-checked="true"] {
+    color: var(--_text);
+    background: var(--_bg);
+    box-shadow: 0 1px 2px rgb(16 24 40 / 0.14), 0 0 0 1px var(--_border);
+}
+
+/* QR code: always black on a white card with its own quiet zone, never cropped. The script sets the width of the
+   svg so that one module is at least 3 CSS pixels; the card never exceeds the dialog (the code then shrinks). */
+.bd-qr-card { margin-block-end: var(--bd-gap, 1rem); text-align: center; }
+.bd-qr-card[hidden] { display: none; }
+.bd-qr {
+    display: block;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin: 0 auto;
+    padding: 0.5rem;
+    color: #000;
+    background: var(--bd-qr-bg, #fff);
+    border: 1px solid var(--_border);
+    border-radius: var(--bd-radius-small, 12px);
+    line-height: 0;
+    cursor: pointer;
+    appearance: none;
+    font: inherit;
+}
+.bd-qr:hover { border-color: var(--_muted); }
+.bd-qr svg { display: block; inline-size: auto; min-inline-size: min( 15rem, 100% ); max-inline-size: 100%; block-size: auto; }
+
+/* Details: one grey surface with rows split by a thin line */
+.bd-rows {
+    overflow: hidden;
+    background: var(--_row);
+    border-radius: var(--bd-radius-small, 12px);
+}
+.bd-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.625rem;
+    padding-inline: 0.875rem 0.5rem;
+}
+.bd-row + .bd-row { border-block-start: 1px solid var(--_border); }
+.bd-row[data-bd-failed] { box-shadow: inset 0 0 0 2px #c0392b; }
+.bd-field { flex: 1 1 auto; min-inline-size: 0; }
+.bd-address {
+    display: block;
+    font-family: var(--bd-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-align: start;
+}
+:where( .bd-widget[dir="rtl"] ) .bd-address { text-align: right; }
+.bd-group { display: inline-block; margin-inline-end: 0.5em; }
+.bd-group:last-child { margin-inline-end: 0; }
+
+.bd-copy {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    margin: 0;
+    padding: 0;
+    color: var(--_muted);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    appearance: none;
+    font: inherit;
+}
+.bd-copy:hover { color: var(--_text); background: var(--_hover); }
+
+
+/* Wallet link: a quiet link with a mouse, the main button on a touch screen */
+.bd-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    margin-block: 0.5rem 0;
+    padding: 0.25rem;
+    color: var(--_muted);
+    font-size: 0.8125rem;
+    text-decoration: underline;
+}
+.bd-open:hover { color: var(--_text); }
+.bd-open svg { flex: none; inline-size: 1em; block-size: 1em; }
+@media ( pointer: coarse ), ( hover: none ) {
+    .bd-open {
+        inline-size: 100%;
+        margin-block: var(--bd-gap, 1rem) 0;
+        padding-block: 0.8125rem;
+        padding-inline: 1rem;
+        color: var(--_bg);
+        background: var(--_text);
+        border-radius: var(--bd-radius-small, 12px);
+        font-size: 1rem;
+        font-weight: 650;
+        line-height: 1.2;
+        text-decoration: none;
+    }
+    .bd-open:hover { color: var(--_bg); opacity: 0.9; }
+    .bd-open svg { inline-size: 1.125rem; block-size: 1.125rem; }
+}
+
+/* Copy feedback, also announced to screen readers */
+.bd-toast {
+    position: absolute;
+    inset-block-end: 0.5rem;
+    inset-inline: 0;
+    inline-size: max-content;
+    max-inline-size: 90%;
+    margin-inline: auto;
+    padding: 0.375rem 0.875rem;
+    color: var(--bd-toast-text, #fff);
+    background: var(--bd-toast-bg, #1f2328);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+.bd-toast[data-bd-visible] { opacity: 1; }
+.bd-toast:empty { padding: 0; }
+
+.bd-trigger:focus-visible, .bd-close:focus-visible, .bd-view:focus-visible, .bd-qr:focus-visible, .bd-copy:focus-visible, .bd-open:focus-visible {
+    outline: 2px solid var(--bd-focus, #1a73e8);
+    outline-offset: 2px;
+}
+
+/* Hidden helper of the copy fallback; it lives inside the open dialog (outside a modal dialog nothing can be selected). */
+.bd-clipboard { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; opacity: 0; pointer-events: none; }
+
+@media ( prefers-reduced-motion: no-preference ) {
+    .bd-dialog[open] { animation: bd-pop 0.18s ease-out; }
+    .bd-dialog[open]::backdrop { animation: bd-fade 0.18s ease-out; }
+}
+@keyframes bd-pop { from { opacity: 0; transform: translateY( 0.5rem ) scale( 0.98 ); } }
+@keyframes bd-fade { from { opacity: 0; } }
+@keyframes bd-sheet { from { transform: translateY( 100% ); } }
+
+@media ( prefers-reduced-motion: reduce ) {
+    .bd-toast { transition: none; }
+}
+
+/* Phones: the dialog slides up from the bottom edge over the full width */
+@media ( max-width: 36rem ) {
+    .bd-dialog {
+        inline-size: 100%;
+        max-inline-size: 100%;
+        margin: auto 0 0;
+        border-radius: var(--bd-radius, 16px) var(--bd-radius, 16px) 0 0;
+    }
+}
+@media ( max-width: 36rem ) and ( prefers-reduced-motion: no-preference ) {
+    .bd-dialog[open] { animation: bd-sheet 0.22s ease-out; }
+}
+
+/* Setup page */
+:where(.bd-setup) { max-inline-size: 40rem; margin: 2rem auto; padding-inline: 1rem; font-family: system-ui, sans-serif; }
+:where(.bd-setup code, .bd-setup pre) { overflow-wrap: anywhere; white-space: pre-wrap; }
+:where(.bd-problem) { padding: 0.5rem 0.75rem; border-inline-start: 4px solid #c0392b; background: #fdecea; }

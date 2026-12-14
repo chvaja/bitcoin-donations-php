@@ -29,4 +29,22 @@ final class Bip21
         $tail = $question === false ? '' : substr( $uri, $question );
         return strtoupper( $head ) . $tail;
     }
+
+    /** On-chain address plus a reusable BOLT12 offer in one request; wallets without Lightning ignore the extra parameter. */
+    public static function unifiedUri( string $address, string $offer ): string
+    {
+        return 'bitcoin:' . $address . '?lno=' . $offer;
+    }
+
+    /**
+     * QR payload of the unified request: the scheme, the bech32 address and the offer are upper case (each bech32
+     * string in one case only), so that the long parts can be drawn in the denser alphanumeric QR mode. The parameter
+     * name stays lower case, as in the plain URI. No label: the offer is already long.
+     */
+    public static function unifiedQrPayload( string $address, string $offer ): string
+    {
+        $info = AddressCodec::decode( $address );
+        $shownAddress = $info !== null && $info['bech32'] ? strtoupper( $address ) : $address;
+        return 'BITCOIN:' . $shownAddress . '?lno=' . strtoupper( $offer );
+    }
 }

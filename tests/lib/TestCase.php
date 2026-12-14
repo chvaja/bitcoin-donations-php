@@ -34,6 +34,12 @@ abstract class TestCase
         throw new RuntimeException( 'expected the input to be rejected' );
     }
 
+    /** Stands in for "after the response was sent": runs the deferred payment check right away. */
+    protected static function inline( callable $job ): void
+    {
+        $job();
+    }
+
     protected function requireGmp(): void
     {
         if ( ! extension_loaded( 'gmp' ) ) {

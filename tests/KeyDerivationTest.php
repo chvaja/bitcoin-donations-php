@@ -27,6 +27,21 @@ final class KeyDerivationTest extends TestCase
         }
     }
 
+    /** Every entry of the committed table (not a sample): a single wrong entry would misdirect only some wallets' keys. */
+    public function testWholeGeneratorTableMatchesReferenceMultiplication(): void
+    {
+        $this->requireGmp();
+        $entries = BitcoinDonations\Crypto\GeneratorTable::entries();
+        $this->assertSame( 64 * 15, count( $entries ), 'table size' );
+        foreach ( $entries as $position => $entry ) {
+            $window = intdiv( $position, 15 );
+            $digit = $position % 15 + 1;
+            $point = Secp256k1::mulGSlow( gmp_mul( gmp_pow( 16, $window ), $digit ) );
+            $expected = bin2hex( Secp256k1::bytes32( $point[0] ) ) . bin2hex( Secp256k1::bytes32( $point[1] ) );
+            $this->assertSame( $expected, $entry, "table entry window $window digit $digit" );
+        }
+    }
+
     public function testBip32PublicDerivation(): void
     {
         $this->requireGmp();

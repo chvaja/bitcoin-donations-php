@@ -1,8 +1,13 @@
 {
     "name": "chvaja/bitcoin-donations-php",
-    "description": "Accept bitcoin donations on your own PHP site: a fresh address from your xpub or descriptor, advancing after each payment. Zero dependencies.",
+    "description": "Accept bitcoin donations on your own PHP site: shows an address from your xpub or descriptor and advances to a new one after each payment. Zero dependencies.",
     "type": "library",
     "license": "MIT",
+    "homepage": "https://github.com/chvaja/bitcoin-donations-php",
+    "support": {
+        "issues": "https://github.com/chvaja/bitcoin-donations-php/issues",
+        "source": "https://github.com/chvaja/bitcoin-donations-php"
+    },
     "keywords": [ "bitcoin", "donations", "xpub", "descriptor", "multisig", "self-hosted", "privacy", "php", "qr-code" ],
     "require": {
         "php": ">=8.1"

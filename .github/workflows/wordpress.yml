@@ -29,52 +29,63 @@ jobs:
     if: github.ref_type != 'tag'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
           extensions: gmp
           coverage: none
       - name: Build the plugin
         id: build
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
         run: |
-          version="${{ github.event.inputs.version }}"
+          version="$INPUT_VERSION"
           if [ -z "$version" ]; then version="$(sed -n '1s/^= \(.*\) =$/\1/p' wordpress/CHANGELOG)"; fi
           core="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo 'development snapshot')"
           php tools/build-wordpress-plugin.php "$version" "$core" build
-      - uses: WordPress/plugin-check-action@v1
+      - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
           build-dir: build/${{ env.SLUG }}
           categories: plugin_repo
       - name: Pack the ZIP
         if: github.event_name == 'workflow_dispatch'
         run: cd build && zip -r "${{ env.SLUG }}.zip" "${{ env.SLUG }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: github.event_name == 'workflow_dispatch'
         with:
           name: ${{ env.SLUG }}
           path: build/${{ env.SLUG }}.zip
 
   release:
-    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'wordpress-v')
+    if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, 'wordpress-v')
     runs-on: ubuntu-latest
     # The environment holds SVN_USERNAME / SVN_PASSWORD behind a protection rule (required reviewer).
     environment: wordpress-org
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
           fetch-tags: true
-      - name: Verify the tag signature against the maintainer key stored in the repository
+      - name: Require the tagged commit to be part of main
+        run: |
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: Verify the tag signature against the pinned maintainer key
+        env:
+          TAG: ${{ github.ref_name }}
+          # Fingerprint of the maintainer key as published in SECURITY.md; the key file inside the tag is not trusted by itself.
+          EXPECTED_FINGERPRINT: 7C27CF3BC02283F7F2EFB5A534A43F776558369A
         run: |
           export GNUPGHOME="$(mktemp -d)"
           gpg --import .github/release-signing-key.asc
-          # the keyring holds only the keys of this file, so a tag signed by anyone else fails
-          git -c gpg.program=gpg verify-tag "${{ github.ref_name }}"
-      - uses: shivammathur/setup-php@v2
+          git -c gpg.program=gpg verify-tag --raw "$TAG" 2> verify.txt || { cat verify.txt; exit 1; }
+          signer="$(awk '$2 == "VALIDSIG" { print $NF }' verify.txt)"
+          if [ "$signer" != "$EXPECTED_FINGERPRINT" ]; then echo "The tag is not signed by the pinned key (got: $signer)"; exit 1; fi
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
           extensions: gmp
@@ -86,66 +97,94 @@ jobs:
       - name: Build the plugin
         run: |
           version="${GITHUB_REF_NAME#wordpress-v}"
-          core="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo 'development snapshot')"
+          # The SVN tag of the release is named after this value, so it must equal the plugin version (Stable tag).
+          echo "PLUGIN_VERSION=$version" >> "$GITHUB_ENV"
+          # No core release tag, no release: the readme states which core version the plugin bundles.
+          core="$(git describe --tags --abbrev=0 --match 'v[0-9]*')"
           php tools/build-wordpress-plugin.php "$version" "$core" build
-      - uses: WordPress/plugin-check-action@v1
+      - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
           build-dir: build/${{ env.SLUG }}
           categories: plugin_repo
-      - name: Check that the SVN credentials exist
-        id: creds
+      - name: Require the SVN credentials
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
         run: |
-          if [ -z "$SVN_USERNAME" ]; then echo "present=false" >> "$GITHUB_OUTPUT"; echo "No SVN credentials: the deploy step is skipped."; else echo "present=true" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$SVN_USERNAME" ] || [ -z "$SVN_PASSWORD" ]; then echo "SVN_USERNAME / SVN_PASSWORD are missing in the wordpress-org environment; nothing was released."; exit 1; fi
       - name: Deploy to wordpress.org
-        if: steps.creds.outputs.present == 'true'
-        uses: 10up/action-wordpress-plugin-deploy@stable
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: ${{ env.SLUG }}
           BUILD_DIR: build/${{ env.SLUG }}
           ASSETS_DIR: wordpress/.wordpress-org
-          VERSION: ${{ github.ref_name }}
+          VERSION: ${{ env.PLUGIN_VERSION }}
+
+  listing-scope:
+    # Decides without the protected environment, so a push that changes other files never waits for an approval.
+    if: github.event_name == 'push' && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    outputs:
+      only: ${{ steps.scope.outputs.only }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - name: Did only the listing change?
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          # Any doubt (no usable "before" commit, a failing diff, nothing changed) means "not only the listing".
+          only=false
+          if changed="$(git diff --name-only "$BEFORE" "$AFTER")" && [ -n "$changed" ]; then
+            other="$(printf '%s\n' "$changed" | grep -v -E '^(wordpress/readme\.txt|wordpress/\.wordpress-org/)' || true)"
+            if [ -z "$other" ]; then only=true; fi
+          fi
+          echo "only=$only" >> "$GITHUB_OUTPUT"
 
   listing-update:
     # readme.txt and assets can change on wordpress.org without a new release
-    if: github.event_name == 'push' && github.ref_type == 'branch'
+    needs: listing-scope
+    if: needs.listing-scope.outputs.only == 'true'
     runs-on: ubuntu-latest
     environment: wordpress-org
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
           fetch-tags: true
-      - name: Did only the listing change?
-        id: scope
-        run: |
-          changed="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" | grep -v -E '^(wordpress/readme\.txt|wordpress/\.wordpress-org/)' || true)"
-          if [ -z "$changed" ]; then echo "only=true" >> "$GITHUB_OUTPUT"; else echo "only=false" >> "$GITHUB_OUTPUT"; fi
-      - uses: shivammathur/setup-php@v2
-        if: steps.scope.outputs.only == 'true'
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
           coverage: none
       - name: Build with the version already released
-        if: steps.scope.outputs.only == 'true'
+        id: build
         run: |
           version="$(git tag --list 'wordpress-v*' --sort=-v:refname | head -n 1)"
           version="${version#wordpress-v}"
-          core="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo 'development snapshot')"
-          if [ -n "$version" ]; then php tools/build-wordpress-plugin.php "$version" "$core" build; fi
-      - name: Check that the SVN credentials exist
-        id: creds
-        if: steps.scope.outputs.only == 'true'
+          built=false
+          if [ -n "$version" ]; then
+            core="$(git describe --tags --abbrev=0 --match 'v[0-9]*')"
+            php tools/build-wordpress-plugin.php "$version" "$core" build
+            built=true
+          else
+            echo "No release exists yet; there is no listing to update."
+          fi
+          echo "built=$built" >> "$GITHUB_OUTPUT"
+      - name: Require the SVN credentials
+        if: steps.build.outputs.built == 'true'
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
         run: |
-          if [ -z "$SVN_USERNAME" ]; then echo "present=false" >> "$GITHUB_OUTPUT"; else echo "present=true" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$SVN_USERNAME" ] || [ -z "$SVN_PASSWORD" ]; then echo "SVN_USERNAME / SVN_PASSWORD are missing in the wordpress-org environment; nothing was updated."; exit 1; fi
       - name: Update readme and assets on wordpress.org
-        if: steps.scope.outputs.only == 'true' && steps.creds.outputs.present == 'true'
-        uses: 10up/action-wordpress-plugin-asset-update@stable
+        if: steps.build.outputs.built == 'true'
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}

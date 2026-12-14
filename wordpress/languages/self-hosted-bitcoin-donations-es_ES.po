@@ -1,0 +1,781 @@
+# Copyright (C) 2026 chvaja
+# This file is distributed under the MIT.
+msgid ""
+msgstr ""
+"Project-Id-Version: Self-Hosted Bitcoin Donations\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/self-hosted-bitcoin-donations\n"
+"POT-Creation-Date: 2026-12-14T20:40:32+00:00\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: Machine translation\n"
+"Language-Team: Machine translation, corrections welcome on translate.wordpress.org\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: self-hosted-bitcoin-donations\n"
+"X-Generator: WP-CLI 3.0.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: self-hosted-bitcoin-donations.php:3 includes/Privacy.php:25
+msgid "Self-Hosted Bitcoin Donations"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: self-hosted-bitcoin-donations.php:4
+msgid "https://github.com/chvaja/bitcoin-donations-php"
+msgstr ""
+
+#. Description of the plugin
+#: self-hosted-bitcoin-donations.php:5
+msgid "Accept bitcoin donations from your own wallet. Shows an address and a QR code and moves to the next address after a payment. Your wallet key is never sent to any service by this plugin."
+msgstr "Acepte donaciones en bitcoin en su propia cartera. Muestra una dirección y un código QR y pasa a la siguiente dirección después de un pago. Este plugin nunca envía la clave de su cartera a ningún servicio."
+
+#. Author of the plugin
+#: self-hosted-bitcoin-donations.php:9
+msgid "chvaja"
+msgstr ""
+
+#. Author URI of the plugin
+#: self-hosted-bitcoin-donations.php:10
+msgid "https://github.com/chvaja"
+msgstr ""
+
+#: includes/AdminPage.php:41 includes/AdminPage.php:42
+#: includes/AdminPage.php:105
+msgid "Bitcoin Donations"
+msgstr "Donaciones Bitcoin"
+
+#: includes/AdminPage.php:52 includes/AdminPage.php:92
+msgid "You are not allowed to do this."
+msgstr "No tiene permiso para hacer esto."
+
+#: includes/AdminPage.php:130
+msgid "Confirmed. The widget appears after the first payment check, within about a minute."
+msgstr "Confirmado. El widget aparece tras la primera comprobación de pagos, en aproximadamente un minuto."
+
+#: includes/AdminPage.php:131
+msgid "Type the last characters of the address in the field below to confirm the addresses."
+msgstr "Escriba los últimos caracteres de la dirección en el campo de abajo para confirmar las direcciones."
+
+#: includes/AdminPage.php:132
+msgid "What you typed does not match the addresses derived from your settings. Compare them with your wallet and check what you entered. Nothing was confirmed."
+msgstr "Lo que ha escrito no coincide con las direcciones derivadas de sus ajustes. Compárelas con su cartera y revise lo que ha introducido. No se ha confirmado nada."
+
+#: includes/AdminPage.php:133
+msgid "The list of addresses changed since this form was shown. Please compare it again and confirm again."
+msgstr "La lista de direcciones ha cambiado desde que se mostró este formulario. Compárela de nuevo y confirme otra vez."
+
+#: includes/AdminPage.php:134
+msgid "The settings cannot be used yet, so there is nothing to confirm."
+msgstr "Los ajustes aún no se pueden usar, así que no hay nada que confirmar."
+
+#: includes/AdminPage.php:144
+msgid "The signet test addresses were filled in and saved. They are test addresses, not real money. Confirm them in the Status box to continue."
+msgstr "Las direcciones de prueba de signet se han rellenado y guardado. Son direcciones de prueba, no dinero real. Confírmelas en el cuadro Estado para continuar."
+
+#: includes/AdminPage.php:146
+msgid "Nothing was changed: an on-chain source is already entered and confirmed. Empty it first if you want to try the signet test addresses."
+msgstr "No se cambió nada: ya hay una fuente on-chain introducida y confirmada. Vacíela primero si quiere probar las direcciones de prueba de signet."
+
+#: includes/AdminPage.php:148
+msgid "The test addresses are not available in this copy of the plugin."
+msgstr "Las direcciones de prueba no están disponibles en esta copia del plugin."
+
+#: includes/AdminPage.php:153
+msgid "If you use a plugin that caches pages, clear its cache now. Otherwise visitors may keep seeing the addresses of the previous wallet, or an empty space."
+msgstr "Si usa un plugin de caché de páginas, vacíe ahora su caché. De lo contrario, los visitantes podrían seguir viendo las direcciones de la cartera anterior, o un espacio vacío."
+
+#: includes/AdminPage.php:165
+msgid "Test connection: the payment-check service answered."
+msgstr "Prueba de conexión: el servicio de comprobación de pagos ha respondido."
+
+#: includes/AdminPage.php:167
+msgid "Test connection: nothing to test, this setup never asks a payment-check service."
+msgstr "Prueba de conexión: nada que probar, esta configuración nunca consulta un servicio de comprobación de pagos."
+
+#: includes/AdminPage.php:169
+msgid "Test connection: enter and save an on-chain source first."
+msgstr "Prueba de conexión: introduzca y guarde primero una fuente On-chain."
+
+#: includes/AdminPage.php:171
+msgid "Test connection: the saved settings cannot be used yet, see the Status box."
+msgstr "Prueba de conexión: los ajustes guardados aún no se pueden usar, vea el cuadro Estado."
+
+#. translators: %s: short error code
+#: includes/AdminPage.php:174
+#, php-format
+msgid "Test connection failed: the payment-check service is unreachable (%s)."
+msgstr "La prueba de conexión ha fallado: el servicio de comprobación de pagos no es accesible (%s)."
+
+#: includes/AdminPage.php:188
+msgid "Nothing to check yet: enter a Lightning address or a BOLT12 offer and try again."
+msgstr "Todavía no hay nada que comprobar: introduzca una dirección Lightning o una oferta BOLT12 e inténtelo de nuevo."
+
+#: includes/AdminPage.php:190
+msgid "The check could not run because the saved settings are not usable yet. The Status box says what to fix."
+msgstr "No se pudo ejecutar la comprobación porque los ajustes guardados aún no se pueden usar. El cuadro Estado indica qué corregir."
+
+#: includes/AdminPage.php:198
+msgid "The BOLT12 offer looks valid. Nothing more can be tested, because an offer has no server to ask."
+msgstr "La oferta BOLT12 parece válida. No se puede probar nada más, porque una oferta no tiene un servidor al que consultar."
+
+#: includes/AdminPage.php:200
+msgid "The BOLT12 offer is not valid. Copy it again from your Lightning wallet; it starts with lno1. The Status box has details."
+msgstr "La oferta BOLT12 no es válida. Cópiela de nuevo desde su cartera Lightning; empieza por lno1. El cuadro Estado ofrece detalles."
+
+#: includes/AdminPage.php:207
+msgid "The Lightning address works: its provider answered and is ready to receive payments."
+msgstr "La dirección Lightning funciona: su proveedor ha respondido y está listo para recibir pagos."
+
+#: includes/AdminPage.php:208
+msgid "The Lightning address is not valid. It should look like an email address, for example you@example.com."
+msgstr "La dirección Lightning no es válida. Debería parecerse a una dirección de correo electrónico, por ejemplo usted@example.com."
+
+#: includes/AdminPage.php:209
+msgid "The Lightning address does not work: your website could not reach its provider. Check the part after the @, or try again later."
+msgstr "La dirección Lightning no funciona: su sitio web no pudo conectar con su proveedor. Revise la parte después de la @ o inténtelo más tarde."
+
+#: includes/AdminPage.php:210
+msgid "The Lightning address does not work: its provider does not know this name. Check the part before the @."
+msgstr "La dirección Lightning no funciona: su proveedor no reconoce este nombre. Revise la parte antes de la @."
+
+#. translators: %d: HTTP status code the provider answered with
+#: includes/AdminPage.php:212
+#, php-format
+msgid "The Lightning address does not work right now: its provider answered with an error (HTTP %d). Try again later or ask your provider."
+msgstr "La dirección Lightning no funciona ahora: su proveedor respondió con un error (HTTP %d). Inténtelo más tarde o consulte a su proveedor."
+
+#: includes/AdminPage.php:213
+msgid "The Lightning address does not work right now: its provider redirects the request, which is not allowed for Lightning addresses. Ask your provider."
+msgstr "La dirección Lightning no funciona ahora: su proveedor redirige la solicitud, algo que no está permitido para las direcciones Lightning. Consulte a su proveedor."
+
+#: includes/AdminPage.php:214 includes/AdminPage.php:216
+msgid "The Lightning address does not work: its provider answered, but not with a payment request. Check that it is a Lightning address from your wallet or service."
+msgstr "La dirección Lightning no funciona: su proveedor ha respondido, pero no con una solicitud de pago. Compruebe que es una dirección Lightning de su cartera o servicio."
+
+#: includes/AdminPage.php:215
+msgid "The Lightning address does not work: its provider answered with an error. Check the address or ask your provider."
+msgstr "La dirección Lightning no funciona: su proveedor ha respondido con un error. Revise la dirección o consulte a su proveedor."
+
+#: includes/AdminPage.php:217
+msgid "The Lightning address does not work: the answer of its provider is incomplete (it does not say where to send payments). Ask your provider."
+msgstr "La dirección Lightning no funciona: la respuesta de su proveedor está incompleta (no indica adónde enviar los pagos). Consulte a su proveedor."
+
+#: includes/AdminPage.php:218
+msgid "The Lightning address does not work: the answer of its provider is incomplete (it does not say which amounts it accepts). Ask your provider."
+msgstr "La dirección Lightning no funciona: la respuesta de su proveedor está incompleta (no indica qué importes acepta). Consulte a su proveedor."
+
+#: includes/AdminPage.php:230
+msgid "Another plugin already uses the shortcode [bitcoin_donate], so it will not show this widget. Use the \"Bitcoin Donation\" block instead."
+msgstr "Otro plugin ya usa el shortcode [bitcoin_donate], por lo que no mostrará este widget. Use en su lugar el bloque «Bitcoin Donation»."
+
+#: includes/AdminPage.php:236
+msgid "Get started"
+msgstr "Primeros pasos"
+
+#: includes/AdminPage.php:237
+msgid "Choose the network and where your on-chain addresses come from."
+msgstr "Elija la red y el origen de sus direcciones On-chain."
+
+#: includes/AdminPage.php:238
+msgid "Paste your wallet, address list or single address, and save."
+msgstr "Pegue su cartera, lista de direcciones o una sola dirección y guarde."
+
+#: includes/AdminPage.php:239
+msgid "Compare the first addresses shown in the Status box with your wallet, and confirm them."
+msgstr "Compare las primeras direcciones mostradas en el cuadro Estado con su cartera y confírmelas."
+
+#: includes/AdminPage.php:240
+msgid "Only want Lightning? Leave the on-chain source empty and fill in a Lightning field."
+msgstr "¿Solo quiere Lightning? Deje vacía la fuente On-chain y rellene un campo de Lightning."
+
+#: includes/AdminPage.php:242
+msgid "Try it on signet first."
+msgstr "Pruébelo primero en signet."
+
+#: includes/AdminPage.php:243
+msgid "Signet is a test network. One click fills in a list of public signet test addresses (test addresses, not real money) and switches the network to signet. You can replace them with your own later."
+msgstr "Signet es una red de pruebas. Con un clic se rellena una lista de direcciones públicas de prueba de signet (direcciones de prueba, no dinero real) y se cambia la red a signet. Puede sustituirlas por las suyas más adelante."
+
+#: includes/AdminPage.php:247
+msgid "Fill in the signet test addresses"
+msgstr "Rellenar las direcciones de prueba de signet"
+
+#: includes/AdminPage.php:262
+msgid "On-chain"
+msgstr "On-chain"
+
+#: includes/AdminPage.php:264
+msgid "Network"
+msgstr "Red"
+
+#: includes/AdminPage.php:265
+msgid "Bitcoin (mainnet)"
+msgstr "Bitcoin (mainnet)"
+
+#: includes/AdminPage.php:269
+msgid "Source of on-chain addresses"
+msgstr "Fuente de las direcciones On-chain"
+
+#: includes/AdminPage.php:271
+msgid "Wallet (descriptor, xpub or wallet backup)"
+msgstr "Cartera (descriptor, xpub o copia de seguridad de la cartera)"
+
+#: includes/AdminPage.php:272 includes/AdminPage.php:303
+#: includes/AdminPage.php:304
+msgid "Address list"
+msgstr "Lista de direcciones"
+
+#: includes/AdminPage.php:273 includes/AdminPage.php:307
+msgid "Single fixed address"
+msgstr "Una sola dirección fija"
+
+#: includes/AdminPage.php:281
+msgid "Needs the PHP extension GMP, missing on this server; use an address list instead."
+msgstr "Necesita la extensión PHP GMP, que falta en este servidor; use en su lugar una lista de direcciones."
+
+#: includes/AdminPage.php:285
+msgid "The text of a source you do not choose stays saved but is not used. Leave the chosen source empty to offer Lightning only."
+msgstr "El texto de una fuente que no elija se conserva guardado pero no se usa. Deje vacía la fuente elegida para ofrecer solo Lightning."
+
+#: includes/AdminPage.php:288 includes/AdminPage.php:289
+msgid "Wallet"
+msgstr "Cartera"
+
+#: includes/AdminPage.php:289
+msgid "Paste an output descriptor, the contents of a multisig wallet backup (BSMS, Coldcard, Sparrow) or a bare xpub/tpub/ypub/zpub. Public keys only: private keys are refused."
+msgstr "Pegue un output descriptor, el contenido de una copia de seguridad de cartera multisig (BSMS, Coldcard, Sparrow) o un xpub/tpub/ypub/zpub simple. Solo claves públicas: las claves privadas se rechazan."
+
+#: includes/AdminPage.php:290
+msgid "Address type"
+msgstr "Tipo de dirección"
+
+#: includes/AdminPage.php:292
+msgid "Native SegWit (bc1q...)"
+msgstr "Native SegWit (bc1q...)"
+
+#: includes/AdminPage.php:293
+msgid "Wrapped SegWit (3...)"
+msgstr "Wrapped SegWit (3...)"
+
+#: includes/AdminPage.php:294
+msgid "Legacy (1...)"
+msgstr "Legacy (1...)"
+
+#: includes/AdminPage.php:295
+msgid "Taproot (bc1p...)"
+msgstr "Taproot (bc1p...)"
+
+#: includes/AdminPage.php:300
+msgid "A bare xpub or tpub does not say which kind of addresses your wallet uses. If the addresses shown in the Status box do not match your wallet, change this. ypub, zpub, descriptors and backups decide it themselves."
+msgstr "Un xpub o tpub simple no indica qué tipo de direcciones usa su cartera. Si las direcciones mostradas en el cuadro Estado no coinciden con su cartera, cambie este ajuste. Los ypub, zpub, descriptors y copias de seguridad lo determinan por sí mismos."
+
+#: includes/AdminPage.php:304
+msgid "One address per line. The widget moves to the next one after a payment."
+msgstr "Una dirección por línea. El widget pasa a la siguiente después de un pago."
+
+#: includes/AdminPage.php:308
+msgid "Fixed address"
+msgstr "Dirección fija"
+
+#: includes/AdminPage.php:308
+msgid "One address that is always shown, even after it received payments. Simple, but every donation can be linked to it publicly. Nothing is checked, so no payment-check service is contacted."
+msgstr "Una dirección que se muestra siempre, incluso después de recibir pagos. Es sencillo, pero cada donación puede vincularse públicamente a ella. No se comprueba nada, por lo que no se contacta con ningún servicio de comprobación de pagos."
+
+#: includes/AdminPage.php:311
+msgid "Lightning"
+msgstr "Lightning"
+
+#: includes/AdminPage.php:311
+msgid "Optional. Fill in a field to offer Lightning. It is shown to visitors as soon as it is saved and valid; only its format is checked."
+msgstr "Opcional. Rellene un campo para ofrecer Lightning. Se muestra a los visitantes en cuanto se guarda y es válido; solo se comprueba su formato."
+
+#: includes/AdminPage.php:312
+msgid "Lightning address (LNURL)"
+msgstr "Dirección Lightning (LNURL)"
+
+#: includes/AdminPage.php:312
+msgid "Looks like an email address. Shown as text with a copy button and as a QR code."
+msgstr "Parece una dirección de correo electrónico. Se muestra como texto con un botón de copiar y como código QR."
+
+#: includes/AdminPage.php:316
+msgid "Check Lightning address"
+msgstr "Comprobar la dirección Lightning"
+
+#: includes/AdminPage.php:317
+msgid "Checks that your Lightning address really works: your website asks the address's provider once whether it can receive payments."
+msgstr "Comprueba que su dirección Lightning funciona realmente: su sitio web pregunta una vez al proveedor de la dirección si puede recibir pagos."
+
+#: includes/AdminPage.php:319
+msgid "BOLT12 offer"
+msgstr "Oferta BOLT12"
+
+#: includes/AdminPage.php:319
+msgid "A reusable offer from your Lightning wallet, starting with lno1. Shown as its own QR code. Only its format is checked; it is never fetched."
+msgstr "Una oferta reutilizable de su cartera Lightning, que empieza por lno1. Se muestra como un código QR propio. Solo se comprueba su formato; nunca se consulta."
+
+#: includes/AdminPage.php:322
+msgid "Shown to donors"
+msgstr "Mostrado a los donantes"
+
+#: includes/AdminPage.php:323
+msgid "Payment description"
+msgstr "Descripción del pago"
+
+#: includes/AdminPage.php:325
+msgid "A short note that travels with the on-chain payment request (the label of the bitcoin: link and QR code). Donors' wallets usually show it next to the address when they pay. It is also shown as one quiet line under the title of the donation dialog. It is not part of a Lightning payment. Default: your site name."
+msgstr "Una nota breve que acompaña a la solicitud de pago On-chain (la etiqueta del enlace bitcoin: y del código QR). Las carteras de los donantes suelen mostrarla junto a la dirección al pagar. También aparece como una línea discreta bajo el título del cuadro de donación. No forma parte de un pago Lightning. Predeterminado: el nombre de su sitio."
+
+#: includes/AdminPage.php:326 block/editor.js:30
+msgid "Button text"
+msgstr "Texto del botón"
+
+#: includes/AdminPage.php:328
+msgid "The text on the button that opens the donation dialog, for example \"Support us\". Leave it empty to use the built-in text, which is shown in the language of the page. A single block or shortcode can have its own text: [bitcoin_donate button=\"Buy us a coffee\"]."
+msgstr "El texto del botón que abre el cuadro de donación, por ejemplo «Apóyenos». Déjelo vacío para usar el texto integrado, que se muestra en el idioma de la página. Un bloque o shortcode concreto puede tener su propio texto: [bitcoin_donate button=\"Invítenos a un café\"]."
+
+#: includes/AdminPage.php:347
+msgid "Payment check (advanced)"
+msgstr "Comprobación de pagos (avanzado)"
+
+#: includes/AdminPage.php:348
+msgid "To move to the next address after a payment, your server asks a payment-check service (an Esplora API) whether the address on display has received a payment. Only that address is sent, never your wallet key or descriptor. The service sees your server's IP address, not your site address, and visitors' browsers never contact it. Nothing is contacted until you save these settings."
+msgstr "Para pasar a la siguiente dirección tras un pago, su servidor pregunta a un servicio de comprobación de pagos (una API Esplora) si la dirección mostrada ha recibido un pago. Solo se envía esa dirección, nunca la clave de su cartera ni su descriptor. El servicio ve la dirección IP de su servidor, no la dirección de su sitio, y los navegadores de los visitantes nunca lo contactan. No se contacta con nada hasta que guarde estos ajustes."
+
+#: includes/AdminPage.php:350
+msgid "With the current source no payment-check service is contacted."
+msgstr "Con la fuente actual no se contacta con ningún servicio de comprobación de pagos."
+
+#. translators: 1: link to the terms of service, 2: link to the privacy policy
+#: includes/AdminPage.php:356
+#, php-format
+msgid "mempool.space: %1$s, %2$s."
+msgstr "mempool.space: %1$s, %2$s."
+
+#: includes/AdminPage.php:357
+msgid "terms of service"
+msgstr "términos del servicio"
+
+#: includes/AdminPage.php:358
+msgid "privacy policy"
+msgstr "política de privacidad"
+
+#: includes/AdminPage.php:361
+msgid "Service"
+msgstr "Servicio"
+
+#: includes/AdminPage.php:361
+msgid "Payment-check service"
+msgstr "Servicio de comprobación de pagos"
+
+#: includes/AdminPage.php:362
+msgid "mempool.space (default)"
+msgstr "mempool.space (predeterminado)"
+
+#: includes/AdminPage.php:363
+msgid "Your own Esplora instance:"
+msgstr "Su propia instancia de Esplora:"
+
+#: includes/AdminPage.php:365
+msgid "Address of your own Esplora instance"
+msgstr "Dirección de su propia instancia de Esplora"
+
+#: includes/AdminPage.php:367
+msgid "On a network of sites only the network administrator can enter the address of an own instance."
+msgstr "En una red de sitios, solo el administrador de la red puede introducir la dirección de una instancia propia."
+
+#: includes/AdminPage.php:369 includes/AdminPage.php:370
+msgid "Test connection"
+msgstr "Probar conexión"
+
+#: includes/AdminPage.php:371
+msgid "Asks the service once about the first address, using the settings as last saved."
+msgstr "Consulta una vez al servicio sobre la primera dirección, con los ajustes tal como se guardaron por última vez."
+
+#: includes/AdminPage.php:409
+msgid "Status"
+msgstr "Estado"
+
+#: includes/AdminPage.php:412
+msgid "Visitors currently see"
+msgstr "Los visitantes ven ahora"
+
+#: includes/AdminPage.php:413
+msgid "Waiting"
+msgstr "En espera de"
+
+#: includes/AdminPage.php:414
+msgid "Payment check"
+msgstr "Comprobación de pagos"
+
+#: includes/AdminPage.php:415
+msgid "How checks run"
+msgstr "Cómo se ejecutan las comprobaciones"
+
+#: includes/AdminPage.php:415
+msgid "In the background through WP-Cron, about once a minute. WP-Cron is triggered by visits to your site, so on a quiet site a real server cron job is more reliable."
+msgstr "En segundo plano mediante WP-Cron, aproximadamente una vez por minuto. WP-Cron se activa con las visitas a su sitio, por lo que en un sitio con poco tráfico es más fiable una tarea cron real del servidor."
+
+#: includes/AdminPage.php:417
+msgid "Possible payment-check states: not started, never ran yet, working, payment service unreachable (the last known address stays on display), not needed."
+msgstr "Estados posibles de la comprobación de pagos: no iniciada, nunca ejecutada, funcionando, servicio de pagos no accesible (se sigue mostrando la última dirección conocida), no necesaria."
+
+#: includes/AdminPage.php:418
+msgid "Changing the source of addresses or the network starts the check again: the plugin checks the new address first and shows it to visitors only when that check has run."
+msgstr "Cambiar el origen de las direcciones o la red vuelve a iniciar la comprobación: el plugin comprueba primero la nueva dirección y se la muestra a los visitantes solo cuando esa comprobación se ha realizado."
+
+#: includes/AdminPage.php:438
+msgid "The PHP extension GMP is missing on this server, so the chosen wallet cannot be used. Choose \"Address list\" instead: export a list of addresses from your wallet and paste it. That source works without GMP."
+msgstr "Falta la extensión PHP GMP en este servidor, por lo que no se puede usar la cartera elegida. Elija en su lugar «Lista de direcciones»: exporte una lista de direcciones desde su cartera y péguela. Esta fuente funciona sin GMP."
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/AdminPage.php:442
+#, php-format
+msgid "The settings cannot be used (%s)."
+msgstr "Los ajustes no se pueden usar (%s)."
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/AdminPage.php:451
+#, php-format
+msgid "The Lightning entry cannot be used and is ignored (the on-chain donation widget is not affected): %s"
+msgstr "La entrada Lightning no se puede usar y se ignora (el widget de donaciones On-chain no se ve afectado): %s"
+
+#. translators: 1: short error code, 2: date and time since when it fails
+#: includes/AdminPage.php:456
+#, php-format
+msgid "Payment service unreachable (%1$s) since %2$s. The last known address stays on display."
+msgstr "Servicio de pagos no accesible (%1$s) desde %2$s. Se sigue mostrando la última dirección conocida."
+
+#: includes/AdminPage.php:458
+msgid "The state storage cannot be written, so nothing is checked."
+msgstr "No se puede escribir en el almacenamiento de estado, por lo que no se comprueba nada."
+
+#: includes/AdminPage.php:461
+msgid "The address list is used up: add more addresses."
+msgstr "La lista de direcciones se ha agotado: añada más direcciones."
+
+#: includes/AdminPage.php:464
+msgid "Waiting for you: visitors see nothing until you confirm the first addresses. Compare the addresses below with your wallet, type the last characters of the last one as asked, and press Confirm."
+msgstr "En espera de usted: los visitantes no ven nada hasta que confirme las primeras direcciones. Compare las direcciones de abajo con su cartera, escriba los últimos caracteres de la última como se le pide y pulse Confirmar."
+
+#. translators: %s: example crontab line with the address of this site; keep it unchanged
+#: includes/AdminPage.php:468
+#, php-format
+msgid "Background payment checks do not seem to run. WordPress runs them when someone visits your site (WP-Cron), which does not work on very quiet sites or on hosts that block a site from calling itself. Fix: set up a real server cron job that calls wp-cron.php every minute, for example: %s - or ask your hosting provider to do it."
+msgstr "Parece que las comprobaciones de pago en segundo plano no se ejecutan. WordPress las ejecuta cuando alguien visita su sitio (WP-Cron), algo que no funciona en sitios con muy poco tráfico ni en alojamientos que impiden que un sitio se llame a sí mismo. Solución: configure una tarea cron real del servidor que llame a wp-cron.php cada minuto, por ejemplo: %s - o pídaselo a su proveedor de alojamiento."
+
+#: includes/AdminPage.php:487
+msgid "Nothing: no on-chain source or Lightning entry has been entered yet."
+msgstr "Nada: todavía no se ha introducido ninguna fuente On-chain ni entrada Lightning."
+
+#: includes/AdminPage.php:490
+msgid "Nothing: the settings cannot be used, see the message above."
+msgstr "Nada: los ajustes no se pueden usar, vea el mensaje de arriba."
+
+#: includes/AdminPage.php:492
+msgid "The Lightning tab is shown as well."
+msgstr "También se muestra la pestaña Lightning."
+
+#. translators: %d: position of the address in the wallet or list
+#: includes/AdminPage.php:495
+#, php-format
+msgid "On-chain address number %d."
+msgstr "Dirección On-chain número %d."
+
+#: includes/AdminPage.php:496
+msgid "Your single fixed on-chain address."
+msgstr "Su única dirección On-chain fija."
+
+#: includes/AdminPage.php:497
+msgid "Lightning only: your Lightning entries, no on-chain address."
+msgstr "Solo Lightning: sus entradas Lightning, ninguna dirección On-chain."
+
+#: includes/AdminPage.php:510
+msgid "Nothing yet: the widget stays hidden until you confirm the first addresses, see below."
+msgstr "Nada todavía: el widget permanece oculto hasta que confirme las primeras direcciones, vea abajo."
+
+#: includes/AdminPage.php:513
+msgid "Nothing yet: the first payment check has not run. It runs automatically on the next visit to your site, usually within a minute."
+msgstr "Nada todavía: la primera comprobación de pagos aún no se ha realizado. Se ejecutará sola en la próxima visita a su sitio, normalmente en menos de un minuto."
+
+#: includes/AdminPage.php:515
+msgid "Nothing: the widget is hidden until the payment check works, see the message above."
+msgstr "Nada: el widget está oculto hasta que la comprobación de pagos funcione, vea el mensaje de arriba."
+
+#: includes/AdminPage.php:526
+msgid "Your confirmation of the first on-chain addresses, see below."
+msgstr "Su confirmación de las primeras direcciones On-chain, vea abajo."
+
+#: includes/AdminPage.php:527
+msgid "Nothing from you."
+msgstr "Nada por su parte."
+
+#. translators: %s: date and time of the last check
+#: includes/AdminPage.php:537
+#, php-format
+msgid "Working. Last check: %s."
+msgstr "Funcionando. Última comprobación: %s."
+
+#: includes/AdminPage.php:540
+msgid "Not started. It begins once you have confirmed the addresses."
+msgstr "No iniciada. Empieza cuando haya confirmado las direcciones."
+
+#: includes/AdminPage.php:541
+msgid "Not needed. This setup has no changing address, so no payment-check service is asked."
+msgstr "No necesaria. Esta configuración no tiene una dirección cambiante, por lo que no se consulta ningún servicio de comprobación de pagos."
+
+#: includes/AdminPage.php:542
+msgid "Never ran yet. The first check starts in the background shortly."
+msgstr "Nunca ejecutada. La primera comprobación se iniciará en segundo plano en breve."
+
+#: includes/AdminPage.php:543
+msgid "Working."
+msgstr "Funcionando."
+
+#: includes/AdminPage.php:544 includes/AdminPage.php:545
+msgid "Not working, see the message above."
+msgstr "No funciona, vea el mensaje de arriba."
+
+#: includes/AdminPage.php:546
+msgid "Not started."
+msgstr "No iniciada."
+
+#. translators: 1: description of address type and derivation path, 2: network name
+#: includes/AdminPage.php:554
+#, php-format
+msgid "Used: %1$s on %2$s."
+msgstr "Usado: %1$s en %2$s."
+
+#: includes/AdminPage.php:559
+msgid "Compare these with your wallet (the first receive addresses):"
+msgstr "Compárelas con su cartera (las primeras direcciones de recepción):"
+
+#: includes/AdminPage.php:567
+msgid "Test connection to the payment-check service: works."
+msgstr "Prueba de conexión con el servicio de comprobación de pagos: funciona."
+
+#: includes/AdminPage.php:569
+msgid "Test connection to the payment-check service: another request is running it, reload in a moment."
+msgstr "Prueba de conexión con el servicio de comprobación de pagos: otra solicitud la está ejecutando, recargue en un momento."
+
+#: includes/AdminPage.php:571
+msgid "Test connection to the payment-check service: not tested, the state storage cannot be written."
+msgstr "Prueba de conexión con el servicio de comprobación de pagos: no probada, no se puede escribir en el almacenamiento de estado."
+
+#. translators: %s: short error code
+#: includes/AdminPage.php:574
+#, php-format
+msgid "Test connection to the payment-check service: failed (%s)."
+msgstr "Prueba de conexión con el servicio de comprobación de pagos: fallida (%s)."
+
+#: includes/AdminPage.php:583
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. translators: 1: number of characters to type, 2: position of the address in the list above
+#: includes/AdminPage.php:591
+#, php-format
+msgid "Type the last %1$d characters of address number %2$d, as your wallet shows it:"
+msgstr "Escriba los últimos %1$d caracteres de la dirección número %2$d, tal como los muestra su cartera:"
+
+#: includes/Plugin.php:52
+msgid "Every minute"
+msgstr "Cada minuto"
+
+#: includes/Plugin.php:145
+msgid "Open the settings"
+msgstr "Abrir los ajustes"
+
+#: includes/Plugin.php:166
+msgid "Bitcoin donations: the widget is hidden because no wallet or address list has been entered."
+msgstr "Donaciones Bitcoin: el widget está oculto porque no se ha introducido ninguna cartera ni lista de direcciones."
+
+#: includes/Plugin.php:167
+msgid "Bitcoin donations: the widget is hidden because the settings contain a problem."
+msgstr "Donaciones Bitcoin: el widget está oculto porque los ajustes contienen un problema."
+
+#: includes/Plugin.php:168
+msgid "Bitcoin donations: the widget is hidden until you confirm the first addresses."
+msgstr "Donaciones Bitcoin: el widget está oculto hasta que confirme las primeras direcciones."
+
+#: includes/Plugin.php:169
+msgid "Bitcoin donations: the widget is hidden until the payment-check service has answered once."
+msgstr "Donaciones Bitcoin: el widget está oculto hasta que el servicio de comprobación de pagos haya respondido una vez."
+
+#: includes/Plugin.php:170
+msgid "Bitcoin donations: the widget is hidden because of a problem with the setup or the payment-check service."
+msgstr "Donaciones Bitcoin: el widget está oculto por un problema con la configuración o con el servicio de comprobación de pagos."
+
+#: includes/Privacy.php:22
+msgid "This site shows a bitcoin donation address. Visitors are not tracked: the donation widget sets no cookies, loads nothing from other websites and stores nothing about visitors. The QR code is drawn in the visitor's browser."
+msgstr "Este sitio muestra una dirección para donaciones en bitcoin. No se rastrea a los visitantes: el widget de donaciones no establece cookies, no carga nada de otros sitios web y no almacena nada sobre los visitantes. El código QR se dibuja en el navegador del visitante."
+
+#: includes/Privacy.php:24
+msgid "To find out whether the address on display has received a payment, the web server of this site asks a payment-check service (mempool.space unless the site owner chose another one). Only the donation address is sent, at most about once a minute from a background task (WP-cron), not while a visitor loads a page. The service sees the IP address of the web server, not the visitors' addresses. Because the service answers for each address of one wallet in turn, its operator may be able to link those addresses together."
+msgstr "Para saber si la dirección mostrada ha recibido un pago, el servidor web de este sitio consulta a un servicio de comprobación de pagos (mempool.space, salvo que el propietario del sitio haya elegido otro). Solo se envía la dirección de donación, como máximo aproximadamente una vez por minuto desde una tarea en segundo plano (WP-cron), no cuando un visitante carga una página. El servicio ve la dirección IP del servidor web, no las de los visitantes. Como el servicio responde por turnos para cada dirección de una misma cartera, su operador podría llegar a vincular esas direcciones entre sí."
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/Settings.php:71
+#, php-format
+msgid "The wallet or address input was saved, but cannot be used: %s"
+msgstr "Se guardó la cartera o las direcciones introducidas, pero no se pueden usar: %s"
+
+#. translators: %s: technical error message from the bitcoin donations library, in English
+#: includes/Settings.php:79
+#, php-format
+msgid "The Lightning entry was saved, but it is ignored until it is fixed (the on-chain donation widget is not affected): %s"
+msgstr "Se guardó la entrada Lightning, pero se ignora hasta que se corrija (el widget de donaciones On-chain no se ve afectado): %s"
+
+#: includes/Settings.php:89
+msgid "The wallet text is too long and was not saved."
+msgstr "El texto de la cartera es demasiado largo y no se guardó."
+
+#: includes/Settings.php:90
+msgid "The Lightning address is too long and was not saved."
+msgstr "La dirección Lightning es demasiado larga y no se guardó."
+
+#: includes/Settings.php:91
+msgid "The BOLT12 offer is too long and was not saved."
+msgstr "La oferta BOLT12 es demasiado larga y no se guardó."
+
+#: includes/Settings.php:92
+msgid "The address list is too long and was not saved."
+msgstr "La lista de direcciones es demasiado larga y no se guardó."
+
+#: includes/Settings.php:93
+msgid "Enter the address of your own Esplora instance, or choose the default service."
+msgstr "Introduzca la dirección de su propia instancia de Esplora o elija el servicio predeterminado."
+
+#: includes/Settings.php:94
+msgid "The service address must be a plain http or https URL. The previous choice was kept."
+msgstr "La dirección del servicio debe ser una URL http o https simple. Se conservó la elección anterior."
+
+#: includes/Settings.php:95
+msgid "The service address uses http without encryption. Use https unless the service is on a trusted private network."
+msgstr "La dirección del servicio usa http sin cifrado. Use https, salvo que el servicio esté en una red privada de confianza."
+
+#: includes/Settings.php:97
+msgid "A setting could not be saved."
+msgstr "No se pudo guardar un ajuste."
+
+#: includes/SiteHealth.php:29
+msgid "Bitcoin donations payment check"
+msgstr "Comprobación de pagos de las donaciones Bitcoin"
+
+#: includes/SiteHealth.php:40
+msgid "Bitcoin donations are set up"
+msgstr "Las donaciones Bitcoin están configuradas"
+
+#: includes/SiteHealth.php:40
+msgid "A fixed address or Lightning only is used, so no payment check is needed."
+msgstr "Se usa una dirección fija o solo Lightning, por lo que no hace falta comprobar los pagos."
+
+#: includes/SiteHealth.php:41
+msgid "Bitcoin donations are being checked"
+msgstr "Se están comprobando las donaciones Bitcoin"
+
+#: includes/SiteHealth.php:41
+msgid "The payment-check service answers and the donation address advances after payments."
+msgstr "El servicio de comprobación de pagos responde y la dirección de donación avanza tras los pagos."
+
+#: includes/SiteHealth.php:42
+msgid "The bitcoin address list is used up"
+msgstr "La lista de direcciones bitcoin se ha agotado"
+
+#: includes/SiteHealth.php:42
+msgid "Every address of the list has received a payment. Add more addresses in the Bitcoin Donations settings."
+msgstr "Todas las direcciones de la lista han recibido un pago. Añada más direcciones en los ajustes de Donaciones Bitcoin."
+
+#: includes/SiteHealth.php:43
+msgid "Bitcoin donations cannot store their state"
+msgstr "Las donaciones Bitcoin no pueden guardar su estado"
+
+#: includes/SiteHealth.php:43
+msgid "The plugin could not save its state, so no payment check can run. Check the database and the Bitcoin Donations settings."
+msgstr "El plugin no pudo guardar su estado, por lo que no se puede ejecutar ninguna comprobación de pagos. Revise la base de datos y los ajustes de Donaciones Bitcoin."
+
+#: includes/SiteHealth.php:44
+msgid "Bitcoin donations cannot check payments"
+msgstr "Las donaciones Bitcoin no pueden comprobar los pagos"
+
+#: includes/SiteHealth.php:44
+msgid "The payment-check service has not answered correctly. The last verified address stays on display. Check the Bitcoin Donations settings."
+msgstr "El servicio de comprobación de pagos no ha respondido correctamente. Se sigue mostrando la última dirección verificada. Revise los ajustes de Donaciones Bitcoin."
+
+#: includes/SiteHealth.php:45
+msgid "The bitcoin donation settings cannot be used"
+msgstr "Los ajustes de las donaciones bitcoin no se pueden usar"
+
+#: includes/SiteHealth.php:45
+msgid "Visitors see nothing. Open the Bitcoin Donations settings to see the problem."
+msgstr "Los visitantes no ven nada. Abra los ajustes de Donaciones Bitcoin para ver el problema."
+
+#: includes/SiteHealth.php:46
+msgid "Bitcoin donation addresses are not confirmed yet"
+msgstr "Las direcciones de donación bitcoin aún no están confirmadas"
+
+#: includes/SiteHealth.php:46
+msgid "Visitors see nothing until you confirm the first addresses in the Bitcoin Donations settings."
+msgstr "Los visitantes no ven nada hasta que confirme las primeras direcciones en los ajustes de Donaciones Bitcoin."
+
+#: includes/SiteHealth.php:47
+msgid "Bitcoin donations are waiting for the first payment check"
+msgstr "Las donaciones Bitcoin esperan la primera comprobación de pagos"
+
+#: includes/SiteHealth.php:47
+msgid "The addresses are confirmed. The widget appears after the first scheduled check; WP-cron runs when the site is visited, or from a real cron job."
+msgstr "Las direcciones están confirmadas. El widget aparece tras la primera comprobación programada; WP-cron se ejecuta cuando se visita el sitio, o desde una tarea cron real."
+
+#: includes/SiteHealth.php:48
+msgid "Bitcoin donations are not set up yet"
+msgstr "Las donaciones Bitcoin aún no están configuradas"
+
+#: includes/SiteHealth.php:48
+msgid "Nothing is shown to visitors until you finish the Bitcoin Donations settings."
+msgstr "No se muestra nada a los visitantes hasta que termine los ajustes de Donaciones Bitcoin."
+
+#: includes/SiteHealth.php:53
+msgid "Bitcoin donations"
+msgstr "Donaciones Bitcoin"
+
+#: block/editor.js:13
+msgid "Finish the setup in Settings → Bitcoin Donations."
+msgstr "Termine la configuración en Ajustes → Donaciones Bitcoin."
+
+#: block/editor.js:14
+msgid "The site owner has not finished the setup yet."
+msgstr "El propietario del sitio aún no ha terminado la configuración."
+
+#: block/editor.js:28
+msgid "Donation button"
+msgstr "Botón de donación"
+
+#: block/editor.js:31
+msgid "Leave empty to use the text from Settings → Bitcoin Donations."
+msgstr "Déjelo vacío para usar el texto de Ajustes → Donaciones Bitcoin."
+
+#: block/block.json
+msgctxt "block title"
+msgid "Bitcoin Donation"
+msgstr "Bitcoin Donation"
+
+#: block/block.json
+msgctxt "block description"
+msgid "Shows the current bitcoin donation address with a QR code."
+msgstr "Muestra la dirección actual de donación en bitcoin con un código QR."
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "bitcoin"
+msgstr "bitcoin"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "donation"
+msgstr "donación"
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "donate"
+msgstr "donar"

@@ -2,7 +2,7 @@
 <?php
 declare( strict_types = 1 );
 
-// Usage: bitcoin-donations <setup|derive N|refresh|status> [--config=/path/config.php]
+// Usage: bitcoin-donations <setup|derive N|refresh|status> [--config=/path/config.php] [--check-lightning]
 
 require __DIR__ . '/../autoload.php';
 
@@ -22,11 +22,12 @@ foreach ( $args as $i => $arg ) {
         unset( $args[ $i ] );
     }
 }
-$args = array_values( $args );
+$checkLightning = in_array( '--check-lightning', $args, true );
+$args = array_values( array_diff( $args, [ '--check-lightning' ] ) );
 $command = $args[0] ?? 'help';
 
 if ( ! in_array( $command, [ 'setup', 'derive', 'refresh', 'status' ], true ) ) {
-    fwrite( STDERR, "Usage: bitcoin-donations <setup|derive N|refresh|status> [--config=/path/config.php]\n" );
+    fwrite( STDERR, "Usage: bitcoin-donations <setup|derive N|refresh|status> [--config=/path/config.php] [--check-lightning]\n" );
     exit( 2 );
 }
 
@@ -48,12 +49,27 @@ try {
     }
 
     if ( $command === 'refresh' ) {
-        $state = ( new Donations( $config, $http, $clock ) )->state();
+        $donations = new Donations( $config, $http, $clock );
+        if ( ! $config->checksPayments() ) {
+            echo "Nothing to check: a fixed address or Lightning-only setup never queries the payment-check service.\n";
+            exit( 0 );
+        }
+        if ( ! $config->isConfirmed() ) {
+            echo "The first addresses are not confirmed yet; nothing was checked (run setup).\n";
+            exit( 0 );
+        }
+        $state = $donations->state();
+        $donations->purgeOtherInstances();
         echo $state === null ? "storage is not writable\n" : "checked\n";
         exit( $state === null ? 1 : 0 );
     }
 
-    $report = Setup::inspect( $config, $http, $clock );
+    if ( $config->isConfirmed() ) {
+        $donations = new Donations( $config, $http, $clock );
+        $donations->state();
+        $donations->purgeOtherInstances();
+    }
+    $report = Setup::inspect( $config, $http, $clock, null, null, 0 );
 } catch ( ConfigException $e ) {
     fwrite( STDERR, 'Configuration problem: ' . $e->getMessage() . "\n" );
     exit( 1 );
@@ -67,18 +83,78 @@ foreach ( $report['warnings'] as $warning ) {
     echo "WARNING: $warning\n";
 }
 echo 'Input: ', $report['description'], ' (', $report['network'], ")\n";
+if ( $report['script_type_note'] !== null ) {
+    echo $report['script_type_note'], "\n";
+}
 if ( ! $report['confirmed'] ) {
-    echo "NOT CONFIRMED: visitors see nothing yet.\nFirst addresses; compare them with your wallet:\n";
+    echo $report['mode'] === 'fixed' ? "NOT CONFIRMED: visitors see nothing yet.\nCompare this address with your wallet:\n" : "NOT CONFIRMED: visitors see nothing yet.\nFirst addresses; compare them with your wallet:\n";
     foreach ( $report['addresses'] as $address ) {
         echo "  $address\n";
     }
-    echo "\nThen put this in your configuration:\n", $report['snippet'], "\n";
+}
+$status = 0;
+if ( $report['lightning_error'] !== null ) {
+    fwrite( STDERR, 'Lightning configuration problem (it is ignored; the on-chain widget is not affected): ' . $report['lightning_error'] . "\n" );
+    $status = 1;
+}
+if ( $report['lightning_address'] !== null || $report['bolt12_offer'] !== null ) {
+    echo "Lightning entries (shown to visitors as soon as they are valid; only their format was checked):\n";
+    if ( $report['lightning_address'] !== null ) {
+        echo "  Lightning address: ", $report['lightning_address'], "\n";
+    }
+    if ( $report['bolt12_offer'] !== null ) {
+        echo "  BOLT12 offer (in the QR code): ", $report['bolt12_offer'], "\n";
+    }
+    if ( ! $checkLightning ) {
+        echo "  To ask the domain of your Lightning address whether it answers, run setup again with --check-lightning.\n";
+    }
+}
+if ( $checkLightning ) {
+    $lightning = Setup::checkLightning( $config, $http );
+    echo "Lightning check (one request to the domain of your Lightning address; nothing is stored):\n";
+    if ( $lightning['address'] === null ) {
+        echo "  Lightning address: none configured\n";
+    } elseif ( $lightning['address']['ok'] ) {
+        echo "  Lightning address: the domain answers with a valid payment request\n";
+    } else {
+        $reason = match ( $lightning['address']['kind'] ) {
+            'unreachable' => 'the domain could not be reached',
+            'http_status' => 'the provider does not know this name',
+            'http_error' => 'the provider answered with an HTTP error; try again later',
+            'http_redirect' => 'the provider redirects the request, which is not allowed for Lightning addresses',
+            default => 'the answer is not a valid payment request',
+        };
+        echo "  Lightning address: NOT working (", $lightning['address']['kind'], ": ", $reason, ")\n";
+        $status = 1;
+    }
+    echo '  BOLT12 offer: ', match ( $lightning['offer'] ) { null => 'none configured', true => 'format is valid (there is no server to ask, so nothing more can be checked)', false => 'format is NOT valid' }, "\n";
+}
+if ( ! $report['confirmed'] ) {
+    echo "\nIf everything matches, paste this into your configuration file:\n", $report['snippet'], "\n";
+}
+if ( $report['mode'] !== 'rotating' ) {
+    echo $report['mode'] === 'fixed' ? "Fixed address: it never changes and no payment check runs.\n" : "Lightning only: no on-chain address and no payment check.\n";
+    exit( $status );
+}
+if ( ! $report['confirmed'] ) {
     $test = $report['esplora_test'];
-    echo 'Payment check service: ', $test['ok'] ? 'reachable' : 'NOT reachable (' . $test['kind'] . ')', "\n";
-    exit( 0 );
+    echo 'Payment check service: ', match ( true ) {
+        $test['ok'] => 'reachable',
+        $test['kind'] === 'busy' => 'being tested by another request, run setup again in a moment',
+        $test['kind'] === 'storage' => 'not tested (the storage directory is not writable)',
+        default => 'NOT reachable (' . $test['kind'] . ')',
+    }, "\n";
+    exit( $status );
 }
 $health = $report['health'];
-echo 'Confirmed. Payment check: ', $health['working'] ? 'working' : ( $health['kind'] === null ? 'waiting for first check' : 'NOT working (' . $health['kind'] . ')' ), "\n";
+echo 'Confirmed. Payment check: ', match ( true ) {
+    (bool) $health['working'] => 'working',
+    $health['kind'] === null => 'waiting for first check',
+    $health['kind'] === 'storage' => 'NOT working (the storage directory is not writable)',
+    default => 'NOT working (' . $health['kind'] . ')',
+}, "\n";
 if ( $health['exhausted'] ) {
     echo "The address list is used up; the last address stays on display.\n";
 }
+echo "Optional: run `bin/bitcoin-donations refresh` from cron (every minute is fine) for reliability on a busy site; without it the check runs with a visit.\n";
+exit( $status );

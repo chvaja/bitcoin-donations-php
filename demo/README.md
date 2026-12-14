@@ -1,6 +1,6 @@
 # Demo input
 
-`demo/addresses.txt` holds the signet (test network) receive addresses, one per line, that the `pages` workflow renders with the real widget renderer into a static GitHub Pages site. The rendered page carries the warning "Signet demo, do not send real bitcoin".
+`demo/addresses.txt` holds the signet (test network) receive addresses, one per line, that the `pages` workflow renders with the real widget renderer into a static GitHub Pages site. The rendered page carries the warning "Signet demo, do not send real bitcoin". It also shows a placeholder Lightning address and BOLT12 offer that cannot be paid.
 
 ## Where the current list comes from
 
@@ -12,4 +12,4 @@ The list is a public test list, not a wallet of the maintainer. It is derived fr
 
 To re-derive, put that descriptor and `'network' => 'signet'` in a configuration file and run `php bin/bitcoin-donations derive 20 --config=<file>`.
 
-The owner will replace this list with addresses of their own signet wallet.
+This is a permanent public test list on signet: anyone can derive these addresses from the published test vector, so never send real bitcoin to them.

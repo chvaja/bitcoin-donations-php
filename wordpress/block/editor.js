@@ -1,30 +1,47 @@
 /* Editor side of the "Bitcoin Donation" block. Plain JavaScript, no build step: what you read is what runs.
-   The block has no settings; the preview is rendered by the server (the same code as on the site). */
-( function ( blocks, element, blockEditor, serverSideRender, i18n ) {
+   The only setting is the text of the donation button for this one block (empty = the site-wide text from the
+   settings page); the preview is rendered by the server (the same code as on the site). */
+( function ( blocks, element, blockEditor, components, serverSideRender, i18n ) {
     'use strict';
 
     var el = element.createElement;
     var __ = i18n.__;
-    var domain = 'self-hosted-bitcoin-donations';
     var info = window.bitcoinDonationsBlock || {};
 
     function Placeholder() {
         var text = info.canManage
-            ? __( 'Finish the setup in Settings → Bitcoin Donations.', domain )
-            : __( 'The site owner has not finished the setup yet.', domain );
+            ? __( 'Finish the setup in Settings → Bitcoin Donations.', 'self-hosted-bitcoin-donations' )
+            : __( 'The site owner has not finished the setup yet.', 'self-hosted-bitcoin-donations' );
         return el( 'p', null, text );
     }
 
     blocks.registerBlockType( 'bitcoin-donations/donation', {
-        edit: function () {
+        edit: function ( props ) {
             return el(
                 'div',
                 blockEditor.useBlockProps(),
-                el( serverSideRender, { block: 'bitcoin-donations/donation', EmptyResponsePlaceholder: Placeholder } )
+                el(
+                    blockEditor.InspectorControls,
+                    null,
+                    el(
+                        components.PanelBody,
+                        { title: __( 'Donation button', 'self-hosted-bitcoin-donations' ) },
+                        el( components.TextControl, {
+                            label: __( 'Button text', 'self-hosted-bitcoin-donations' ),
+                            help: __( 'Leave empty to use the text from Settings → Bitcoin Donations.', 'self-hosted-bitcoin-donations' ),
+                            value: props.attributes.button,
+                            maxLength: 40,
+                            onChange: function ( value ) {
+                                props.setAttributes( { button: value } );
+                            }
+                        } )
+                    )
+                ),
+                el( serverSideRender, { block: 'bitcoin-donations/donation', attributes: props.attributes, EmptyResponsePlaceholder: Placeholder } )
             );
         },
         save: function () {
             return null;
         }
     } );
-}( window.wp.blocks, window.wp.element, window.wp.blockEditor, window.wp.serverSideRender, window.wp.i18n ) );
+}( window.wp.blocks, window.wp.element, window.wp.blockEditor, window.wp.components, window.wp.serverSideRender, window.wp.i18n ) );

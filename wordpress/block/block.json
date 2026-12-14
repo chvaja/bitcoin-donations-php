@@ -8,6 +8,7 @@
     "description": "Shows the current bitcoin donation address with a QR code.",
     "keywords": [ "bitcoin", "donation", "donate" ],
     "textdomain": "self-hosted-bitcoin-donations",
+    "attributes": { "button": { "type": "string", "default": "" } },
     "supports": { "html": false },
     "editorScript": "bitcoin-donations-block-editor",
     "style": "bitcoin-donations-widget"

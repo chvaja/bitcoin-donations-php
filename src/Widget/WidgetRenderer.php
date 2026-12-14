@@ -6,7 +6,10 @@ namespace BitcoinDonations\Widget;
 use BitcoinDonations\Config;
 use BitcoinDonations\Result;
 
-/** Server-rendered widget markup. The JS reads only the data-bd-* attributes. */
+/**
+ * Server-rendered widget element. The script reads only its data-bd-* attributes and replaces the content with the
+ * card; the address link inside is what visitors without JavaScript see.
+ */
 final class WidgetRenderer
 {
     /**
@@ -43,12 +46,25 @@ final class WidgetRenderer
             return '';
         }
         $e = self::escape( ... );
-        $texts = $config->texts;
-        return '<div class="bd-widget" data-bd-address="' . $e( (string) $result->address ) . '" data-bd-qr="' . $e( (string) $result->qr ) . '"'
-            . ' data-bd-copy="' . $e( $texts['copy'] ) . '" data-bd-copied="' . $e( $texts['copied'] ) . '">' . "\n"
-            . '  <p class="bd-title">' . $e( $texts['title'] ) . '</p>' . "\n"
-            . '  <div class="bd-qr"></div>' . "\n"
-            . '  <p class="bd-address"><a class="bd-link" href="' . $e( (string) $result->uri ) . '"><code>' . $e( (string) $result->address ) . '</code></a></p>' . "\n"
+        $attributes = '';
+        $values = [ 'address' => $result->address, 'uri' => $result->uri, 'qr' => $result->qr, 'lightning' => $result->lightning, 'lnurl' => $result->lnurl, 'offer' => $result->offer, 'description' => $result->description ];
+        foreach ( $values as $name => $value ) {
+            if ( $value !== null ) {
+                $attributes .= ' data-bd-' . $name . '="' . $e( $value ) . '"';
+            }
+        }
+        if ( $result->fixed ) {
+            $attributes .= ' data-bd-fixed="1"';
+        }
+        foreach ( $config->texts as $key => $text ) {
+            $name = in_array( $key, [ 'bitcoin', 'lightning' ], true ) ? 'label-' . $key : $key;
+            $attributes .= ' data-bd-' . $name . '="' . $e( $text ) . '"';
+        }
+        // What visitors without JavaScript see: the on-chain request, or the Lightning link when there is no address.
+        $link = $result->uri ?? 'lightning:' . ( $result->lnurl !== null ? strtoupper( $result->lnurl ) : (string) $result->offer );
+        $shown = $result->address ?? $result->lightning ?? (string) $result->offer;
+        return '<div class="bd-widget"' . $attributes . '>' . "\n"
+            . '  <p class="bd-address"><a href="' . $e( $link ) . '"><code>' . $e( $shown ) . '</code></a></p>' . "\n"
             . '</div>' . "\n";
     }
 

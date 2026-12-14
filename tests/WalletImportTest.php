@@ -44,6 +44,39 @@ final class WalletImportTest extends TestCase
         }
     }
 
+    /** @return array<string, string> Core's addresses of the case whose descriptor starts with $prefix */
+    private function coreAddressesOf( string $prefix ): array
+    {
+        foreach ( json_decode( $this->fixture( 'core/addresses.json' ), true )['cases'] as $case ) {
+            if ( str_starts_with( $case['descriptor'], $prefix ) ) {
+                return array_intersect_key( $case['addresses'], array_flip( [ '0', '1', '2', '9', '999', '1000' ] ) );
+            }
+        }
+        throw new RuntimeException( "no Core case for $prefix" );
+    }
+
+    /**
+     * Why: Nunchuk exports BSMS with account-level keys ending in a bare /* although the wallet uses the receive
+     * branch /0/* (seen in two real exports). Expected addresses are Bitcoin Core's for the /0/* descriptor
+     * (tests/fixtures/core, selected by descriptor); keys are public test keys. The line 2 checksums of the Nunchuk
+     * fixtures were confirmed with Core getdescriptorinfo; the line 4 address of bsms-nunchuk-wrong-address.bsms is
+     * Core's address of the same key with a literal /* (what the pre-fix code derived).
+     */
+    public function testBsmsWithoutReceiveBranchDerivesTheReceiveBranch(): void
+    {
+        $this->requireGmp();
+        $wpkh = $this->coreAddressesOf( "wpkh([deadbeef/84'/0'/1']" );
+        $multisig = $this->coreAddressesOf( "wsh(sortedmulti(1,[deadbeef/48'/0'/0'/2']" );
+        $this->assertSame( $wpkh, $this->addressesOf( [ 'descriptor' => $this->fixture( 'wallet-files/bsms-nunchuk-wpkh.bsms' ) ] ), 'single-sig' );
+        $this->assertSame( $multisig, $this->addressesOf( [ 'descriptor' => $this->fixture( 'wallet-files/bsms-nunchuk-multisig.bsms' ) ] ), '1-of-2 multisig' );
+    }
+
+    public function testBsmsWithoutReceiveBranchStillMustMatchItsFirstAddress(): void
+    {
+        $this->requireGmp();
+        $this->assertRejected( fn () => $this->addressesOf( [ 'descriptor' => $this->fixture( 'wallet-files/bsms-nunchuk-wrong-address.bsms' ) ] ) );
+    }
+
     public function testColdcardAndSparrowMultisigFiles(): void
     {
         $this->requireGmp();

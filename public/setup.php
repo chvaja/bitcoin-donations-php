@@ -1,8 +1,10 @@
 <?php
 declare( strict_types = 1 );
 
-// Installation check. Before confirmation: the first addresses to compare with your wallet.
-// After confirmation: only whether payment checking works. Disable with 'setup_page' => false.
+// Installation check, served while the first on-chain addresses are waiting for confirmation (or as set by
+// 'setup_page'). Shows what to compare with your wallet. Once they are confirmed the page is off; diagnostics for
+// the owner: `bin/bitcoin-donations setup`. It never contacts the domain of a Lightning address (that check is
+// `bin/bitcoin-donations setup --check-lightning`).
 
 define( 'BITCOIN_DONATIONS_ENTRY', true );
 require __DIR__ . '/bootstrap.php';
@@ -10,7 +12,7 @@ require __DIR__ . '/bootstrap.php';
 $e = static fn ( $s ): string => htmlspecialchars( (string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
 
 $config = bd_load_config( $bdConfigPath );
-if ( $config === null || ! $config->setupPage ) {
+if ( $config === null || ! $config->setupPageEnabled() ) {
     http_response_code( 404 );
     exit;
 }
@@ -21,7 +23,7 @@ header( 'Cache-Control: no-store' );
 
 try {
     $report = BitcoinDonations\Setup::inspect( $config, BitcoinDonations\default_http_client(), new BitcoinDonations\SystemClock(), $_SERVER['DOCUMENT_ROOT'] ?? null );
-} catch ( Throwable $e ) {
+} catch ( Throwable $failure ) {
     http_response_code( 500 );
     exit;
 }
@@ -38,35 +40,43 @@ $assets = $e( $config->assetsUrl );
 <body class="bd-setup">
 <h1>Bitcoin donations: setup</h1>
 <?php if ( $report['config_error'] !== null ) : ?>
-<p class="bd-problem">Configuration problem: <?= $e( $report['config_error'] ) ?></p>
+<p class="bd-problem">Configuration problem. Run <code>php bin/bitcoin-donations setup</code> on the server to see the details.</p>
 <?php else : ?>
-    <?php foreach ( $report['warnings'] as $warning ) : ?>
-<p class="bd-problem"><?= $e( $warning ) ?></p>
-    <?php endforeach; ?>
     <?php if ( ! $report['confirmed'] ) : ?>
-<p>Nothing is shown to visitors until you confirm the first addresses.</p>
+        <?php foreach ( $report['warnings'] as $warning ) : ?>
+<p class="bd-problem"><?= $e( $warning ) ?></p>
+        <?php endforeach; ?>
+<p>Nothing is shown to visitors until you confirm <?= $report['mode'] === 'fixed' ? 'the address' : 'the first addresses' ?>.</p>
 <p>Using: <?= $e( $report['description'] ) ?> on <?= $e( $report['network'] ) ?>.</p>
-<p>Compare these with the first receive addresses in your wallet:</p>
+        <?php if ( $report['script_type_note'] !== null ) : ?>
+<p><?= $e( $report['script_type_note'] ) ?></p>
+        <?php endif; ?>
+<p><?= $report['mode'] === 'fixed' ? 'Compare this address with your wallet:' : 'Compare these with the first receive addresses in your wallet:' ?></p>
 <ol>
         <?php foreach ( $report['addresses'] as $address ) : ?>
 <li><code><?= $e( $address ) ?></code></li>
         <?php endforeach; ?>
 </ol>
-<p>If they match, paste this into your configuration file:</p>
+    <?php elseif ( $report['mode'] === 'lightning' ) : ?>
+<p>Lightning only: there is no on-chain address and no payment check.</p>
+    <?php endif; ?>
+    <?php if ( $report['lightning_error'] !== null ) : ?>
+<p class="bd-problem">Lightning configuration problem (it is ignored; the on-chain widget is not affected): <?= $e( $report['lightning_error'] ) ?></p>
+    <?php endif; ?>
+    <?php if ( ! $report['confirmed'] ) : ?>
+<p>If everything matches, paste this into your configuration file:</p>
 <pre><?= $e( $report['snippet'] ) ?></pre>
-<p>Payment check service: <?= $report['esplora_test']['ok'] ? 'reachable' : 'not reachable (' . $e( $report['esplora_test']['kind'] ) . ')' ?></p>
-    <?php else : ?>
-        <?php $health = $report['health']; ?>
-        <?php if ( $health['working'] ) : ?>
-<p>Payment check: working.</p>
-        <?php elseif ( $health['kind'] === null ) : ?>
-<p>Payment check: waiting for the first successful check.</p>
-        <?php else : ?>
-<p class="bd-problem">Payment check: not working<?= $health['since'] ? ' since ' . $e( gmdate( 'Y-m-d H:i', $health['since'] ) ) . ' UTC' : '' ?> (<?= $e( $health['kind'] ) ?>). The shown address stops advancing until this is fixed.</p>
-        <?php endif; ?>
-        <?php if ( $health['exhausted'] ) : ?>
-<p class="bd-problem">The address list is used up. The last address stays on display; add more addresses.</p>
-        <?php endif; ?>
+    <?php endif; ?>
+    <?php if ( $report['esplora_test'] !== null ) : ?>
+<p>Payment check service: <?= match ( true ) {
+    $report['esplora_test']['ok'] => 'reachable',
+    $report['esplora_test']['kind'] === 'busy' => 'being tested by another request, reload in a moment',
+    $report['esplora_test']['kind'] === 'storage' => 'not tested (the storage directory is not writable)',
+    default => 'not reachable',
+} ?></p>
+    <?php endif; ?>
+    <?php if ( $report['pending'] === [] ) : ?>
+<p>Nothing is waiting for confirmation. Without <code>'setup_page'</code> in the configuration this page now answers with 404; diagnostics: <code>bin/bitcoin-donations setup</code>.</p>
     <?php endif; ?>
 <?php endif; ?>
 </body>

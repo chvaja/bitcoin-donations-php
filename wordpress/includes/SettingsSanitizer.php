@@ -19,7 +19,11 @@ final class SettingsSanitizer
 {
     public const MAX_TEXT_BYTES = 65536;
     public const MAX_LABEL_CHARS = 100;
-    public const MODES = [ 'wallet', 'list' ];
+    public const MAX_BUTTON_CHARS = 40;
+    /** A little above the core's longest offer (Lightning::OFFER_MAX_LENGTH, 3000), so that the core, not this cap, explains an offer that is too long. */
+    public const MAX_LIGHTNING_BYTES = 3100;
+    /** On-chain source. Lightning-only is not a mode: it is an empty on-chain source with a Lightning entry (an old stored mode 'lightning' is migrated on read). */
+    public const MODES = [ 'wallet', 'list', 'address' ];
     public const NETWORKS = [ 'mainnet', 'testnet4', 'signet' ];
     public const SCRIPT_TYPES = [ '', 'pkh', 'wpkh', 'sh-wpkh', 'tr' ];
     public const SERVICES = [ 'default', 'custom' ];
@@ -28,8 +32,8 @@ final class SettingsSanitizer
     public static function defaults(): array
     {
         return [
-            'mode' => 'wallet', 'wallet' => '', 'addresses' => '', 'script_type' => '', 'network' => 'mainnet',
-            'esplora' => 'default', 'esplora_url' => '', 'label' => '',
+            'mode' => 'wallet', 'wallet' => '', 'addresses' => '', 'address' => '', 'script_type' => 'wpkh', 'network' => 'mainnet',
+            'esplora' => 'default', 'esplora_url' => '', 'label' => '', 'button_text' => '', 'lightning_address' => '', 'bolt12_offer' => '',
         ];
     }
 
@@ -45,6 +49,12 @@ final class SettingsSanitizer
                 if ( isset( $stored[ $key ] ) && is_string( $stored[ $key ] ) ) {
                     $out[ $key ] = $stored[ $key ];
                 }
+            }
+            if ( $out['mode'] === 'lightning' ) {
+                // Legacy "Lightning only" mode: an empty on-chain source now means the same. The text of the old
+                // wallet field was never used in that mode, so it must not start being used now.
+                $out['mode'] = 'wallet';
+                $out['wallet'] = '';
             }
         }
         return $out;
@@ -67,7 +77,7 @@ final class SettingsSanitizer
                 $value[ $key ] = $input[ $key ];
             }
         }
-        foreach ( [ 'wallet', 'addresses' ] as $key ) {
+        foreach ( [ 'wallet', 'addresses', 'address' ] as $key ) {
             if ( ! isset( $input[ $key ] ) || ! is_string( $input[ $key ] ) ) {
                 continue;
             }
@@ -78,8 +88,23 @@ final class SettingsSanitizer
                 $value[ $key ] = $text;
             }
         }
+        foreach ( [ 'lightning_address', 'bolt12_offer' ] as $key ) {
+            if ( ! isset( $input[ $key ] ) || ! is_string( $input[ $key ] ) ) {
+                continue;
+            }
+            // The core decides whether the entry is acceptable (a line break is refused there); here it is only capped.
+            $line = self::cleanText( $input[ $key ] );
+            if ( strlen( $line ) > self::MAX_LIGHTNING_BYTES ) {
+                $problems[] = $key . '_too_long';
+            } else {
+                $value[ $key ] = $line;
+            }
+        }
         if ( isset( $input['label'] ) && is_string( $input['label'] ) ) {
-            $value['label'] = self::cleanLabel( $input['label'] );
+            $value['label'] = self::cleanShortText( $input['label'], self::MAX_LABEL_CHARS );
+        }
+        if ( isset( $input['button_text'] ) && is_string( $input['button_text'] ) ) {
+            $value['button_text'] = self::cleanShortText( $input['button_text'], self::MAX_BUTTON_CHARS );
         }
         $problems = array_merge( $problems, self::applyService( $value, $input, $oldValue, $canChangeService ) );
 
@@ -125,10 +150,16 @@ final class SettingsSanitizer
         return trim( $text );
     }
 
-    private static function cleanLabel( string $label ): string
+    /** The text of the donation button, as typed in the settings or given to the block or the shortcode: plain text, one line, capped. */
+    public static function cleanButtonText( string $text ): string
     {
-        $label = trim( (string) preg_replace( '/[\x00-\x1F\x7F]/', '', wp_strip_all_tags( $label ) ) );
-        return preg_match( '/^.{0,' . self::MAX_LABEL_CHARS . '}/us', $label, $m ) === 1 ? $m[0] : '';
+        return self::cleanShortText( $text, self::MAX_BUTTON_CHARS );
+    }
+
+    private static function cleanShortText( string $text, int $maxChars ): string
+    {
+        $text = trim( (string) preg_replace( '/[\x00-\x1F\x7F]/', '', wp_strip_all_tags( $text ) ) );
+        return preg_match( '/^.{0,' . $maxChars . '}/us', $text, $m ) === 1 ? $m[0] : '';
     }
 
     private static function isPlainWebUrl( string $url ): bool

@@ -1,3 +1,4 @@
+<!-- TEMPLATE: the {{...}} markers below are filled in by tools/build-wordpress-plugin.php when the plugin is built. -->
 === Self-Hosted Bitcoin Donations ===
 Contributors: chvaja
 Tags: bitcoin, donation, donate, xpub, multisig
@@ -8,35 +9,37 @@ Stable tag: {{VERSION}}
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
-Accept bitcoin donations straight into your own wallet. Shows an address and a QR code, and moves to a fresh address after each payment.
+Bitcoin donations to your own wallet, on-chain and over Lightning. A fresh on-chain address after each payment (no address reuse). Non-custodial.
 
 == Description ==
 
 Paste your wallet (an output descriptor, a multisig backup file, or a plain xpub/ypub/zpub) or a list of addresses, confirm the first three addresses against your wallet, and put the widget in any page with a block or a shortcode.
 
-* **Your keys stay yours.** Only public keys are accepted; private keys are refused. Your xpub or descriptor never leaves your server and is never sent to any service.
-* **A fresh address after each payment.** Visitors see the same address until a payment arrives on it. Then the widget moves to the next address of your wallet.
+* **Public keys only.** Private keys are refused. Your xpub or descriptor is never sent to any service by this plugin; it is stored in your site's database.
+* **A new address after each payment.** Visitors see the same address until a payment arrives on it. Then the widget moves to the next address of your wallet.
 * **No tracking.** The visitor's browser contacts no other website, the QR code is drawn in the browser by a bundled script, and the plugin sets no cookies.
 * **Works with multisig.** Descriptors with `wsh(multi)`/`sortedmulti`, Taproot key-path, native SegWit, wrapped SegWit and legacy addresses are supported. Mainnet, testnet4 and signet.
-* **Safe by default.** Nothing is shown to visitors until you confirm that the first three addresses match your wallet.
+* **Optional Lightning.** Add a Lightning address (LNURL code, also shown as text) and/or a BOLT12 offer (its own QR code); the dialog gets a Lightning tab and an On-chain tab. You can also leave the on-chain source empty for Lightning only, or use one fixed on-chain address. Both entries are checked for a valid format and shown to visitors as soon as you save them; an invalid one is ignored. A button on the settings page asks the domain of your Lightning address once whether it answers (only when you press it); a BOLT12 offer is never fetched. The on-chain widget works regardless.
+* **Confirmed before use.** Nothing is shown to visitors until you confirm that the first three addresses match your wallet.
 
 The plugin is a thin wrapper around the standalone PHP component [bitcoin-donations-php](https://github.com/chvaja/bitcoin-donations-php). It contains no address or payment logic of its own. This release bundles version {{CORE_VERSION}} of that component.
 
 **Requirements:** PHP 8.1 or newer (64-bit). Wallet mode needs the PHP extension GMP; without it use the address list mode, which works anywhere.
 
-**Use it:** add the "Bitcoin Donation" block in the editor, or write `[bitcoin_donate]` in the classic editor, a text widget or a template.
+**Use it:** add the "Bitcoin Donation" block in the editor, or write `[bitcoin_donate]` in the classic editor, a text widget or a template. The text of the button that opens the donation dialog can be changed on the settings page ("Button text", for all placements) or for one placement: `[bitcoin_donate button="Buy us a coffee"]`, or the "Button text" field in the block's sidebar. A text set on the block or in the shortcode wins over the one from the settings page; without any, the widget uses its built-in text in the page language.
 
 == Installation ==
 
 1. Install the plugin from Plugins > Add New and activate it.
-2. Open Settings > Bitcoin Donations, choose wallet or address list mode, paste your wallet or addresses and save.
-3. Compare the three addresses shown with your wallet, type the last 6 characters of the third one and confirm. Then add the block or the shortcode `[bitcoin_donate]` to a page.
+2. Open Settings > Bitcoin Donations, choose the network and the source of your addresses (wallet, address list or one fixed address), paste it and save.
+3. Compare the three addresses shown with your wallet, type the last 6 characters of the last of the addresses shown (the third) and confirm. The first payment check runs shortly after in the background (WP-cron: it runs when your site is visited, or from a real cron job); until then the settings page says it is waiting for it. Then add the block or the shortcode `[bitcoin_donate]` to a page.
+4. Optional: enter a Lightning address and/or a BOLT12 offer and save. They are shown to visitors right away, with no confirmation. Press "Check Lightning address" if you want to see that the domain of your address answers.
 
 == Frequently Asked Questions ==
 
 = The settings page says GMP is missing. =
 
-Descriptor and xpub input need the PHP extension GMP. Ask your host to enable it, or switch to "Address list" and paste addresses exported from your wallet. That mode works without GMP.
+Descriptor and xpub input need the PHP extension GMP. Ask your host to enable it, or choose "Address list" and paste addresses exported from your wallet. That mode works without GMP.
 
 = Why do I have to confirm three addresses? =
 
@@ -45,6 +48,10 @@ A wrong xpub (for example from another account) would silently send donations to
 = I use a page cache plugin. =
 
 The widget is part of the page, so a cached page shows the address that was valid when it was saved. After a donation, the next address appears only when the cache is refreshed; until then another donor may send to the already used address. The donation still arrives, but privacy is reduced. Clear your cache after every change of the wallet and consider a short cache lifetime for pages with the widget. The core component also has a mode where the browser fetches the address; this plugin does not use it yet.
+
+= What does "Check Lightning address" do? =
+
+When you press it, the settings are saved first, then your server makes one request to the domain of your Lightning address (`https://domain/.well-known/lnurlp/name`) and tells you whether it answers with a valid payment request. Nothing is stored and nothing is sent anywhere else. It never runs by itself. A BOLT12 offer has no server to ask, so only its format is checked.
 
 = Can I use my own payment-check service? =
 
@@ -60,14 +67,14 @@ Not in WordPress. If you need one, use the standalone component.
 
 = Why are error messages about my input in English? =
 
-They are exact messages of the shared core component, also used outside WordPress and easy to look up in its documentation. The rest of the plugin can be translated.
+They are exact messages of the shared core component, also used outside WordPress and easy to look up in its documentation. The rest of the plugin, including the settings page, comes translated into 19 languages (Arabic, Chinese, Czech, Dutch, French, German, Indonesian, Italian, Japanese, Korean, Persian, Polish, Brazilian Portuguese, Russian, Slovak, Spanish, Turkish, Ukrainian, Vietnamese). These are machine translations; corrections are welcome on translate.wordpress.org.
 
 == External services ==
 
 To know when to show the next address, the web server of your site asks a payment-check service ("Esplora" API) whether the address on display has received a payment. By default this is mempool.space; you can replace it with your own Esplora instance.
 
 * **What is sent:** the donation address currently on display, in the request URL. The service also sees the IP address of your web server. It does not receive your site address, your xpub or your descriptor. Because the addresses of one wallet are asked about in turn, the operator of the service may be able to link them into one wallet. For sensitive use, run your own instance.
-* **When:** once on the settings page when you view it with saved but not yet confirmed settings (a test request), and then at most once per minute while a page with the widget is being viewed. Nothing is contacted before you have saved settings, and the visitor's browser never contacts the service.
+* **When:** once on the settings page when you view it with saved but not yet confirmed settings (a test request) or when you press "Test connection", and then about once per minute in the background (a WP-cron event; it runs when your site receives visits unless you use a real cron job). Showing a page never waits for it. Nothing is contacted before you have saved settings, and the visitor's browser never contacts the service.
 * **Where:** `https://mempool.space/` (mainnet; the testnet4 and signet networks use the matching paths on the same host), or the address you enter.
 * **Terms and privacy:** mempool.space [terms of service](https://mempool.space/terms-of-service) and [privacy policy](https://mempool.space/privacy-policy).
 
@@ -81,8 +88,10 @@ All code, including JavaScript, is shipped unminified in this plugin. The source
 
 == Screenshots ==
 
-1. The settings page with the three addresses to confirm.
-2. The donation widget on a page.
+1. The donation dialog, Lightning tab.
+2. The On-chain tab.
+3. Dark mode follows the visitor's settings.
+4. The settings page.
 
 == Changelog ==
 

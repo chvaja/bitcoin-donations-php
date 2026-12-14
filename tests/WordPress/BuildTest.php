@@ -42,7 +42,7 @@ for ( $i = 0; $i < 5; $i++ ) {
     $addresses[] = Core\Address\AddressCodec::encodeP2pkh( hash( 'ripemd160', "address-$i", true ), Core\Network::fromName( 'mainnet' ) );
 }
 $config = new Core\Config( [ 'addresses' => $addresses, 'confirmed_addresses' => array_slice( $addresses, 0, 3 ) ], '', true );
-$donations = new Core\Donations( $config, $http, $clock, new BitcoinDonationsWp\OptionStateStore( $options, $clock ) );
+$donations = new Core\Donations( $config, $http, $clock, new BitcoinDonationsWp\OptionStateStore( $options, $clock ), static function ( callable $job ): void { $job(); } );
 $result = $donations->current();
 echo json_encode( [
     'status' => $result->status,
@@ -54,7 +54,7 @@ PHP;
     private function buildInto( string $out ): string
     {
         require_once __DIR__ . '/../../tools/build-wordpress-plugin.php';
-        return bd_build_wordpress_plugin( dirname( __DIR__, 2 ), $out, '0.1.0', 'test' );
+        return bd_build_wordpress_plugin( dirname( __DIR__, 2 ), $out, '1.0.0', 'test' );
     }
 
     public function testBuiltPluginHasNoDirectEndpointsAndItsRenamedCoreWorksNextToTheOriginal(): void
@@ -74,6 +74,7 @@ PHP;
         $this->assertSame( [ 'status' => 'ok', 'address' => true, 'both_copies' => true ], json_decode( $stdout, true ) );
     }
 
+    /** Why: a release built from a misspelt or unlisted version would carry a version that wordpress.org and the changelog disagree on. */
     public function testInvalidVersionOrMissingChangelogSectionStopsTheBuild(): void
     {
         require_once __DIR__ . '/../../tools/build-wordpress-plugin.php';
@@ -85,6 +86,26 @@ PHP;
                 continue;
             }
             throw new RuntimeException( "version $version should have been refused" );
+        }
+    }
+
+    /** Why: a release once could have shipped a readme with {{VERSION}} or the development version string, and template markers (TEMPLATE:) once reached a release candidate; the build must refuse them. */
+    public function testReleaseWithAnUnreplacedMarkerOrDevelopmentVersionIsRefused(): void
+    {
+        require_once __DIR__ . '/../../tools/build-wordpress-plugin.php';
+        $good = $this->buildInto( $this->tempDir() );
+        bd_build_assert_no_leftovers( $good );
+
+        foreach ( [ 'readme.txt' => "Stable tag: {{VERSION}}\n", 'other.txt' => "Version: 0.0.0-dev\n", 'main-plugin.php' => "<?php\n// Version: 0.0.0-dev\n", 'template.txt' => "TEMPLATE: fill in\n" ] as $name => $leftover ) {
+            $dir = $this->tempDir();
+            mkdir( $dir . '/p' );
+            file_put_contents( $dir . '/p/' . $name, $leftover );
+            try {
+                bd_build_assert_no_leftovers( $dir . '/p' );
+            } catch ( RuntimeException $e ) {
+                continue;
+            }
+            throw new RuntimeException( 'a build with a leftover should have been refused' );
         }
     }
 }

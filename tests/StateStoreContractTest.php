@@ -36,7 +36,7 @@ final class StateStoreContractTest extends TestCase
         $clock = new FakeClock();
         $store = $makeStore( $dir, $clock );
         $http = new FixtureHttpClient( $clock );
-        return [ new Donations( $config, $http, $clock, $store ), $http, $clock, $store, $addresses ];
+        return [ new Donations( $config, $http, $clock, $store, self::inline( ... ) ), $http, $clock, $store, $addresses ];
     }
 
     public function testDamagedOrForgedStateIsRebuiltFromTheBlockchain(): void
