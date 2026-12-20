@@ -43,13 +43,13 @@ final class Plugin
     public function loadTranslations(): void
     {
         // WordPress itself only looks in its languages folder; the bundled files cover every language of the plugin.
-        load_textdomain( 'self-hosted-bitcoin-donations', $this->path( 'languages/self-hosted-bitcoin-donations-' . determine_locale() . '.mo' ) );
+        load_textdomain( 'self-custody-donations-for-bitcoin', $this->path( 'languages/self-custody-donations-for-bitcoin-' . determine_locale() . '.mo' ) );
     }
 
     /** @param array<string, array{interval: int, display: string}> $schedules */
     public function addCronSchedule( array $schedules ): array
     {
-        $schedules[ self::CRON_SCHEDULE ] = [ 'interval' => 60, 'display' => __( 'Every minute', 'self-hosted-bitcoin-donations' ) ];
+        $schedules[ self::CRON_SCHEDULE ] = [ 'interval' => 60, 'display' => __( 'Every minute', 'self-custody-donations-for-bitcoin' ) ];
         return $schedules;
     }
 
@@ -142,7 +142,7 @@ final class Plugin
         }
         if ( $decision['kind'] === 'notice' ) {
             return '<p class="bd-notice">' . esc_html( $this->noticeText( $decision['reason'] ) ) . ' '
-                . '<a href="' . esc_url( $this->settingsUrl() ) . '">' . esc_html__( 'Open the settings', 'self-hosted-bitcoin-donations' ) . '</a></p>';
+                . '<a href="' . esc_url( $this->settingsUrl() ) . '">' . esc_html__( 'Open the settings', 'self-custody-donations-for-bitcoin' ) . '</a></p>';
         }
         return '';
     }
@@ -163,11 +163,11 @@ final class Plugin
     private function noticeText( string $reason ): string
     {
         return match ( $reason ) {
-            'not_configured' => __( 'Bitcoin donations: the widget is hidden because no wallet or address list has been entered.', 'self-hosted-bitcoin-donations' ),
-            'config_error' => __( 'Bitcoin donations: the widget is hidden because the settings contain a problem.', 'self-hosted-bitcoin-donations' ),
-            'unconfirmed' => __( 'Bitcoin donations: the widget is hidden until you confirm the first addresses.', 'self-hosted-bitcoin-donations' ),
-            'pending' => __( 'Bitcoin donations: the widget is hidden until the payment-check service has answered once.', 'self-hosted-bitcoin-donations' ),
-            default => __( 'Bitcoin donations: the widget is hidden because of a problem with the setup or the payment-check service.', 'self-hosted-bitcoin-donations' ),
+            'not_configured' => __( 'Bitcoin donations: the widget is hidden because no wallet or address list has been entered.', 'self-custody-donations-for-bitcoin' ),
+            'config_error' => __( 'Bitcoin donations: the widget is hidden because the settings contain a problem.', 'self-custody-donations-for-bitcoin' ),
+            'unconfirmed' => __( 'Bitcoin donations: the widget is hidden until you confirm the first addresses.', 'self-custody-donations-for-bitcoin' ),
+            'pending' => __( 'Bitcoin donations: the widget is hidden until the payment-check service has answered once.', 'self-custody-donations-for-bitcoin' ),
+            default => __( 'Bitcoin donations: the widget is hidden because of a problem with the setup or the payment-check service.', 'self-custody-donations-for-bitcoin' ),
         };
     }
 }

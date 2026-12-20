@@ -68,7 +68,7 @@ final class Settings
             // The core's message is technical and stays in English (it is shared with the standalone component).
             add_settings_error( Runtime::SETTINGS_OPTION, 'wallet_invalid', sprintf(
                 /* translators: %s: technical error message from the bitcoin donations library, in English */
-                __( 'The wallet or address input was saved, but cannot be used: %s', 'self-hosted-bitcoin-donations' ),
+                __( 'The wallet or address input was saved, but cannot be used: %s', 'self-custody-donations-for-bitcoin' ),
                 $problem
             ), 'error' );
         }
@@ -76,7 +76,7 @@ final class Settings
         if ( $lightning !== null ) {
             add_settings_error( Runtime::SETTINGS_OPTION, 'lightning_invalid', sprintf(
                 /* translators: %s: technical error message from the bitcoin donations library, in English */
-                __( 'The Lightning entry was saved, but it is ignored until it is fixed (the on-chain donation widget is not affected): %s', 'self-hosted-bitcoin-donations' ),
+                __( 'The Lightning entry was saved, but it is ignored until it is fixed (the on-chain donation widget is not affected): %s', 'self-custody-donations-for-bitcoin' ),
                 $lightning
             ), 'error' );
         }
@@ -86,14 +86,22 @@ final class Settings
     private function message( string $code ): string
     {
         $messages = [
-            'wallet_too_long' => __( 'The wallet text is too long and was not saved.', 'self-hosted-bitcoin-donations' ),
-            'lightning_address_too_long' => __( 'The Lightning address is too long and was not saved.', 'self-hosted-bitcoin-donations' ),
-            'bolt12_offer_too_long' => __( 'The BOLT12 offer is too long and was not saved.', 'self-hosted-bitcoin-donations' ),
-            'addresses_too_long' => __( 'The address list is too long and was not saved.', 'self-hosted-bitcoin-donations' ),
-            'esplora_url_required' => __( 'Enter the address of your own Esplora instance, or choose the default service.', 'self-hosted-bitcoin-donations' ),
-            'esplora_url_invalid' => __( 'The service address must be a plain http or https URL. The previous choice was kept.', 'self-hosted-bitcoin-donations' ),
-            'esplora_url_http' => __( 'The service address uses http without encryption. Use https unless the service is on a trusted private network.', 'self-hosted-bitcoin-donations' ),
+            'wallet_private_key' => __( 'The wallet text contains a private key. Private keys are never accepted or stored; enter public keys only. The previous wallet text was kept.', 'self-custody-donations-for-bitcoin' ),
+            'addresses_private_key' => __( 'The address list contains a private key. Private keys are never accepted or stored; enter public addresses only. The previous list was kept.', 'self-custody-donations-for-bitcoin' ),
+            'address_private_key' => __( 'The fixed address contains a private key. Private keys are never accepted or stored; enter a public address only. The previous address was kept.', 'self-custody-donations-for-bitcoin' ),
+            'lightning_address_private_key' => __( 'The Lightning address contains a private key. Private keys are never accepted or stored. The previous Lightning address was kept.', 'self-custody-donations-for-bitcoin' ),
+            'bolt12_offer_private_key' => __( 'The BOLT12 offer contains a private key. Private keys are never accepted or stored. The previous offer was kept.', 'self-custody-donations-for-bitcoin' ),
+            'label_private_key' => __( 'The label contains a private key. Private keys are never accepted or stored. The previous label was kept.', 'self-custody-donations-for-bitcoin' ),
+            'button_text_private_key' => __( 'The button text contains a private key. Private keys are never accepted or stored. The previous button text was kept.', 'self-custody-donations-for-bitcoin' ),
+            'address_too_long' => __( 'The fixed address is too long and was not saved.', 'self-custody-donations-for-bitcoin' ),
+            'wallet_too_long' => __( 'The wallet text is too long and was not saved.', 'self-custody-donations-for-bitcoin' ),
+            'lightning_address_too_long' => __( 'The Lightning address is too long and was not saved.', 'self-custody-donations-for-bitcoin' ),
+            'bolt12_offer_too_long' => __( 'The BOLT12 offer is too long and was not saved.', 'self-custody-donations-for-bitcoin' ),
+            'addresses_too_long' => __( 'The address list is too long and was not saved.', 'self-custody-donations-for-bitcoin' ),
+            'esplora_url_required' => __( 'Enter the address of your own Esplora instance, or choose the default service.', 'self-custody-donations-for-bitcoin' ),
+            'esplora_url_invalid' => __( 'The service address must be a plain http or https URL. The previous choice was kept.', 'self-custody-donations-for-bitcoin' ),
+            'esplora_url_http' => __( 'The service address uses http without encryption. Use https unless the service is on a trusted private network.', 'self-custody-donations-for-bitcoin' ),
         ];
-        return $messages[ $code ] ?? __( 'A setting could not be saved.', 'self-hosted-bitcoin-donations' );
+        return $messages[ $code ] ?? __( 'A setting could not be saved.', 'self-custody-donations-for-bitcoin' );
     }
 }

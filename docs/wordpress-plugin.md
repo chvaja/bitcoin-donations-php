@@ -8,7 +8,7 @@ The plugin lives in `wordpress/`. It is a thin wrapper: it turns the WordPress s
 php tools/build-wordpress-plugin.php <plugin-version> [core-version] [output-dir]
 ```
 
-`tools/build-wordpress-plugin.php` is the single list of what a release contains and the only writer of the version number. It copies `wordpress/` and the used parts of the core into `build/self-hosted-bitcoin-donations/`, renames the core's namespace to `BitcoinDonationsWp\Core`, adds the direct-access guard to each core file, and fills in the version, the bundled core version and the changelog section of `readme.txt`. The plugin has its own version numbers; each release needs a section in `wordpress/CHANGELOG`.
+`tools/build-wordpress-plugin.php` is the single list of what a release contains and the only writer of the version number. It copies `wordpress/` and the used parts of the core into `build/self-custody-donations-for-bitcoin/`, renames the core's namespace to `BitcoinDonationsWp\Core`, adds the direct-access guard to each core file, and fills in the version, the bundled core version and the changelog section of `readme.txt`. The plugin has its own version numbers; each release needs a section in `wordpress/CHANGELOG`.
 
 ## Settings page
 
@@ -24,7 +24,7 @@ The page has a Status box (what visitors see, what waits, the payment check; fro
 
 ## Translations
 
-`wordpress/languages/` holds the settings-page translations (machine translations, English is the source): the template `.pot`, one `.po` and compiled `.mo` per language, and JSON files for the block editor. The widget has its own translation table and is not part of these files. After changing a translatable string, regenerate the template with WP-CLI (`wp i18n make-pot wordpress wordpress/languages/self-hosted-bitcoin-donations.pot --slug=self-hosted-bitcoin-donations --exclude=languages`), remove the version from its `Project-Id-Version` line, update the `.po` files (`msgmerge`), recompile (`msgfmt`) and regenerate the JSON (`wp i18n make-json`). `Plugin::loadTranslations()` loads the files; the build copies the folder as it is.
+`wordpress/languages/` holds the settings-page translations (machine translations, English is the source): the template `.pot`, one `.po` and compiled `.mo` per language, and JSON files for the block editor. The widget has its own translation table and is not part of these files. After changing a translatable string, regenerate the template with WP-CLI (`wp i18n make-pot wordpress wordpress/languages/self-custody-donations-for-bitcoin.pot --slug=self-custody-donations-for-bitcoin --exclude=languages`), remove the version from its `Project-Id-Version` line, update the `.po` files (`msgmerge`), recompile (`msgfmt`) and regenerate the JSON (`wp i18n make-json`). `Plugin::loadTranslations()` loads the files; the build copies the folder as it is.
 
 ## Button text
 

@@ -86,6 +86,26 @@ final class DescriptorTest extends TestCase
         }
     }
 
+    /** Why: the WordPress plugin must refuse to store wallet text with a private key, in whatever layout it was pasted (descriptor, wallet file, JSON). */
+    public function testContainsPrivateKeyFindsKeysInAnyTextLayoutAndNotPublicOnes(): void
+    {
+        $xprv = 'xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi';
+        $wif = '5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ';
+        foreach ( [ $xprv, "wpkh([aabbccdd/84h/0h/0h]$xprv/<0;1>/*)", "name: x\n{\"xprv\": \"$xprv\"}", "note\n$wif\n", $wif ] as $text ) {
+            $this->assertTrue( Descriptor::containsPrivateKey( $text ), 'private key not found' );
+        }
+        foreach ( [ self::XPUB, 'wpkh(' . self::XPUB . '/0/*)#8zl0zxma', "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2\nbc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4", 'me@example.com', '',
+            // Fixed strings chosen so that a fragment between two characters outside base58 (0, l) is 51 characters long and
+            // starts with 5/9/c: a splitter on non-base58 characters flags them as WIF keys, a whole-token test must not.
+            'tr(0c18f7e6d5c4b3a2918f7e6d5c4b3a2918f7e6d5c4b3a2918f7e04b3a2918f7e)',
+            'wsh(sortedmulti(2,023a291095c4b3a2918f7e6d5c4b3a2918f7e6d5c4b3a2918f7e6d5c4b302918f7,036d5c405a2918f7e6d5c4b3a2918f7e6d5c4b3a2918f7e6d5c4b3a291807e6d5c))',
+            'bc1qr2jep0czf3cq8wka9v5mr2jepgsh7xd4uytn6zf3cq8wka9v5mr2jepgsh',
+            'lno1pgsh7xd4uytn6zf3cq8w0cytn6zf3cq8wka9v5mr2jepgsh7xd4uytn6zf3cq8wka9v5mr2jlgsh7xd4uytn6zf3cq8wka9v5mr2jepgsh7xd4uyt',
+        ] as $text ) {
+            $this->assertTrue( ! Descriptor::containsPrivateKey( $text ), 'public text flagged as private' );
+        }
+    }
+
     public function testNetworkMustMatchKeys(): void
     {
         $this->requireGmp();

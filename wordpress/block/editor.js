@@ -10,8 +10,8 @@
 
     function Placeholder() {
         var text = info.canManage
-            ? __( 'Finish the setup in Settings → Bitcoin Donations.', 'self-hosted-bitcoin-donations' )
-            : __( 'The site owner has not finished the setup yet.', 'self-hosted-bitcoin-donations' );
+            ? __( 'Finish the setup in Settings → Bitcoin Donations.', 'self-custody-donations-for-bitcoin' )
+            : __( 'The site owner has not finished the setup yet.', 'self-custody-donations-for-bitcoin' );
         return el( 'p', null, text );
     }
 
@@ -25,10 +25,10 @@
                     null,
                     el(
                         components.PanelBody,
-                        { title: __( 'Donation button', 'self-hosted-bitcoin-donations' ) },
+                        { title: __( 'Donation button', 'self-custody-donations-for-bitcoin' ) },
                         el( components.TextControl, {
-                            label: __( 'Button text', 'self-hosted-bitcoin-donations' ),
-                            help: __( 'Leave empty to use the text from Settings → Bitcoin Donations.', 'self-hosted-bitcoin-donations' ),
+                            label: __( 'Button text', 'self-custody-donations-for-bitcoin' ),
+                            help: __( 'Leave empty to use the text from Settings → Bitcoin Donations.', 'self-custody-donations-for-bitcoin' ),
                             value: props.attributes.button,
                             maxLength: 40,
                             onChange: function ( value ) {

@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 env:
-  SLUG: self-hosted-bitcoin-donations
+  SLUG: self-custody-donations-for-bitcoin
 
 jobs:
   plugin-check:

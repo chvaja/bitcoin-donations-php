@@ -1,7 +1,7 @@
 <!-- TEMPLATE: the {{...}} markers below are filled in by tools/build-wordpress-plugin.php when the plugin is built. -->
-=== Self-Hosted Bitcoin Donations ===
+=== Self-Custody Donations for Bitcoin ===
 Contributors: chvaja
-Tags: bitcoin, donation, donate, xpub, multisig
+Tags: bitcoin, donation, donate button, lightning, self-hosted
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -9,18 +9,18 @@ Stable tag: {{VERSION}}
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
-Bitcoin donations to your own wallet, on-chain and over Lightning. A fresh on-chain address after each payment (no address reuse). Non-custodial.
+Bitcoin donations straight to your own wallet. A fresh address for every donor, Lightning too. No BTCPay server, no node, no third party.
 
 == Description ==
 
 Paste your wallet (an output descriptor, a multisig backup file, or a plain xpub/ypub/zpub) or a list of addresses, confirm the first three addresses against your wallet, and put the widget in any page with a block or a shortcode.
 
-* **Public keys only.** Private keys are refused. Your xpub or descriptor is never sent to any service by this plugin; it is stored in your site's database.
+* **Public keys only.** Extended private keys (xprv and similar) and WIF private keys are refused and never stored. Seed words and raw hex keys cannot be detected reliably, so never paste them. Your xpub or descriptor is never sent to any service by this plugin; it is stored in your site's database.
 * **A new address after each payment.** Visitors see the same address until a payment arrives on it. Then the widget moves to the next address of your wallet.
 * **No tracking.** The visitor's browser contacts no other website, the QR code is drawn in the browser by a bundled script, and the plugin sets no cookies.
 * **Works with multisig.** Descriptors with `wsh(multi)`/`sortedmulti`, Taproot key-path, native SegWit, wrapped SegWit and legacy addresses are supported. Mainnet, testnet4 and signet.
-* **Optional Lightning.** Add a Lightning address (LNURL code, also shown as text) and/or a BOLT12 offer (its own QR code); the dialog gets a Lightning tab and an On-chain tab. You can also leave the on-chain source empty for Lightning only, or use one fixed on-chain address. Both entries are checked for a valid format and shown to visitors as soon as you save them; an invalid one is ignored. A button on the settings page asks the domain of your Lightning address once whether it answers (only when you press it); a BOLT12 offer is never fetched. The on-chain widget works regardless.
-* **Confirmed before use.** Nothing is shown to visitors until you confirm that the first three addresses match your wallet.
+* **Optional Lightning.** Add a Lightning address (LNURL code, also shown as text) and/or a BOLT12 offer (its own QR code); the dialog gets a Lightning tab and an On-chain tab. You can also leave the on-chain source empty for Lightning only, or use one fixed on-chain address. Both entries are checked for a valid format only; an invalid one is ignored. They need no confirmation of their own, so with Lightning only (empty on-chain source) they are shown to visitors as soon as you save them. A button on the settings page asks the domain of your Lightning address once whether it answers (only when you press it); a BOLT12 offer is never fetched. The on-chain widget works regardless.
+* **On-chain addresses are confirmed before use.** With an on-chain source, nothing is shown to visitors (the Lightning options included) until you confirm that the first three addresses match your wallet.
 
 The plugin is a thin wrapper around the standalone PHP component [bitcoin-donations-php](https://github.com/chvaja/bitcoin-donations-php). It contains no address or payment logic of its own. This release bundles version {{CORE_VERSION}} of that component.
 
@@ -33,7 +33,7 @@ The plugin is a thin wrapper around the standalone PHP component [bitcoin-donati
 1. Install the plugin from Plugins > Add New and activate it.
 2. Open Settings > Bitcoin Donations, choose the network and the source of your addresses (wallet, address list or one fixed address), paste it and save.
 3. Compare the three addresses shown with your wallet, type the last 6 characters of the last of the addresses shown (the third) and confirm. The first payment check runs shortly after in the background (WP-cron: it runs when your site is visited, or from a real cron job); until then the settings page says it is waiting for it. Then add the block or the shortcode `[bitcoin_donate]` to a page.
-4. Optional: enter a Lightning address and/or a BOLT12 offer and save. They are shown to visitors right away, with no confirmation. Press "Check Lightning address" if you want to see that the domain of your address answers.
+4. Optional: enter a Lightning address and/or a BOLT12 offer and save. They need no confirmation of their own: with Lightning only (no on-chain source) they are shown to visitors right away, otherwise together with the on-chain addresses once you have confirmed those. Press "Check Lightning address" if you want to see that the domain of your address answers.
 
 == Frequently Asked Questions ==
 
@@ -43,7 +43,7 @@ Descriptor and xpub input need the PHP extension GMP. Ask your host to enable it
 
 = Why do I have to confirm three addresses? =
 
-A wrong xpub (for example from another account) would silently send donations to a wallet you do not control. Comparing addresses with your wallet catches that. Until you confirm, visitors see nothing. If you later change the wallet, the list or the network so that other addresses result, the widget disappears again until you confirm.
+A wrong xpub (for example from another account) would silently send donations to a wallet you do not control. Comparing addresses with your wallet catches that. Until you confirm, visitors see nothing (not even Lightning options entered next to an on-chain source). If you later change the wallet, the list or the network so that other addresses result, the widget disappears again until you confirm.
 
 = I use a page cache plugin. =
 
@@ -71,6 +71,10 @@ They are exact messages of the shared core component, also used outside WordPres
 
 == External services ==
 
+The plugin contacts two kinds of external services, both only from the web server of your site, never from the visitor's browser.
+
+= 1. Payment-check service (Esplora API) =
+
 To know when to show the next address, the web server of your site asks a payment-check service ("Esplora" API) whether the address on display has received a payment. By default this is mempool.space; you can replace it with your own Esplora instance.
 
 * **What is sent:** the donation address currently on display, in the request URL. The service also sees the IP address of your web server. It does not receive your site address, your xpub or your descriptor. Because the addresses of one wallet are asked about in turn, the operator of the service may be able to link them into one wallet. For sensitive use, run your own instance.
@@ -78,9 +82,18 @@ To know when to show the next address, the web server of your site asks a paymen
 * **Where:** `https://mempool.space/` (mainnet; the testnet4 and signet networks use the matching paths on the same host), or the address you enter.
 * **Terms and privacy:** mempool.space [terms of service](https://mempool.space/terms-of-service) and [privacy policy](https://mempool.space/privacy-policy).
 
+= 2. Lightning address check (optional) =
+
+Only if you enter a Lightning address and press "Check Lightning address" on the settings page, the web server of your site makes one request to the provider of that address, to see whether it answers with a valid payment request (LNURL-pay, LUD-16).
+
+* **What is sent:** one GET request to `https://domain/.well-known/lnurlp/name`, where `name@domain` is your Lightning address. The provider also sees the IP address of your web server. The request carries a generic user agent (not your site address), no cookies and no wallet data. Redirects are not followed and addresses on a private network are refused.
+* **When:** only when you press the button (the settings are saved first). Never automatically, never on a page view, never by a visitor. A BOLT12 offer is never fetched; only its format is checked.
+* **Where:** the domain of your own Lightning address, which is the provider you chose yourself (for example your wallet or Lightning service).
+* **Terms and privacy:** those of that provider; the plugin cannot name them in advance because the host depends on your address.
+
 == Privacy ==
 
-The plugin does not track visitors, sets no cookies and stores nothing about them. It offers suggested text for your privacy policy under Settings > Privacy. Its only outgoing request is the one described under External services.
+The plugin does not track visitors, sets no cookies and stores nothing about them. It offers suggested text for your privacy policy under Settings > Privacy. Its only outgoing requests are the ones described under External services: the payment check, and the Lightning address check only when you press its button.
 
 == Source code ==
 

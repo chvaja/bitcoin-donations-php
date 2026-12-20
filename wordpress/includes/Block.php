@@ -29,7 +29,7 @@ final class Block
             defined( 'BITCOIN_DONATIONS_VERSION' ) ? BITCOIN_DONATIONS_VERSION : null,
             [ 'in_footer' => true ]
         );
-        wp_set_script_translations( self::EDITOR_HANDLE, 'self-hosted-bitcoin-donations', $this->plugin->path( 'languages' ) );
+        wp_set_script_translations( self::EDITOR_HANDLE, 'self-custody-donations-for-bitcoin', $this->plugin->path( 'languages' ) );
         wp_add_inline_script( self::EDITOR_HANDLE, 'window.bitcoinDonationsBlock = ' . wp_json_encode( [
             'canManage' => current_user_can( 'manage_options' ),
         ] ) . ';', 'before' );

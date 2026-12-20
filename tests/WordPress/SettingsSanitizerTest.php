@@ -26,6 +26,33 @@ final class SettingsSanitizerTest extends TestCase
         $this->assertSame( [ 'wallet_too_long' ], $result['problems'] );
     }
 
+    /**
+     * Why: the sanitizer once stored the submitted wallet text even when the core refused it as a private key, so key
+     * material could reach the database (wordpress.org review). A refused field keeps its previous value.
+     */
+    public function testPrivateKeyInAnyWalletOrLightningFieldIsNeverStoredAndThePreviousValueStays(): void
+    {
+        $xprv = 'xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi';
+        $old = [ 'wallet' => 'old-wallet', 'addresses' => 'old-list', 'address' => 'old-address', 'lightning_address' => 'old@example.com', 'bolt12_offer' => 'old-offer', 'label' => 'old-label', 'button_text' => 'old-button' ];
+        $input = [ 'wallet' => "wpkh($xprv/0/*)", 'addresses' => "x\n$xprv", 'address' => '5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ', 'lightning_address' => $xprv, 'bolt12_offer' => "lno1 $xprv", 'label' => $xprv, 'button_text' => "Donate $xprv" ];
+        $result = SettingsSanitizer::sanitize( $input, $old, true );
+        foreach ( $old as $key => $value ) {
+            $this->assertSame( $value, $result['value'][ $key ] );
+            $this->assertTrue( in_array( $key . '_private_key', $result['problems'], true ), $key );
+        }
+        $this->assertTrue( ! str_contains( json_encode( $result ), 'xprv9s21' ), 'key material must not appear in the result' );
+    }
+
+    /** Why: a key saved by a version before the refusal existed must not survive in the stored settings. */
+    public function testPrivateKeyAlreadyStoredIsDroppedOnReadAndOnSave(): void
+    {
+        $xprv = 'xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi';
+        $stored = [ 'wallet' => $xprv, 'label' => 'Support us' ];
+        $this->assertSame( '', SettingsSanitizer::withDefaults( $stored )['wallet'] );
+        $this->assertSame( 'Support us', SettingsSanitizer::withDefaults( $stored )['label'] );
+        $this->assertSame( '', SettingsSanitizer::sanitize( [ 'network' => 'signet' ], $stored, true )['value']['wallet'] );
+    }
+
     public function testUnknownChoicesAreIgnored(): void
     {
         $result = SettingsSanitizer::sanitize( [ 'network' => 'regtest', 'mode' => 'both' ], [ 'network' => 'signet' ], true );

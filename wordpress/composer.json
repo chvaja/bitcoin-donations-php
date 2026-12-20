@@ -1,6 +1,6 @@
 {
-    "name": "chvaja/self-hosted-bitcoin-donations",
-    "description": "WordPress plugin for self-hosted bitcoin donations. Development manifest only: the plugin has no Composer dependencies; the donations library is copied in by tools/build-wordpress-plugin.php.",
+    "name": "chvaja/self-custody-donations-for-bitcoin",
+    "description": "WordPress plugin for self-custody bitcoin donations. Development manifest only: the plugin has no Composer dependencies; the donations library is copied in by tools/build-wordpress-plugin.php.",
     "type": "wordpress-plugin",
     "license": "MIT",
     "require": {

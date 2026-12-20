@@ -3,6 +3,8 @@ declare( strict_types = 1 );
 
 namespace BitcoinDonationsWp;
 
+use BitcoinDonations\Descriptor\Descriptor;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -14,6 +16,9 @@ defined( 'ABSPATH' ) || exit;
  * sanitize_textarea_field(): they strip tags, which would destroy the "<0;1>" of a multipath descriptor. Instead
  * line endings are normalised, control characters removed and the length capped. The values are never printed
  * without escaping and never reach SQL except through the options API.
+ *
+ * Anything that looks like a private key (see Descriptor::containsPrivateKey()) in a wallet, address or Lightning field is
+ * refused: that field keeps its previous value, so key material never reaches the database.
  */
 final class SettingsSanitizer
 {
@@ -27,6 +32,8 @@ final class SettingsSanitizer
     public const NETWORKS = [ 'mainnet', 'testnet4', 'signet' ];
     public const SCRIPT_TYPES = [ '', 'pkh', 'wpkh', 'sh-wpkh', 'tr' ];
     public const SERVICES = [ 'default', 'custom' ];
+    /** Fields that hold text typed by the owner; none of them may ever hold a private key. */
+    public const FREE_TEXT_FIELDS = [ 'wallet', 'addresses', 'address', 'lightning_address', 'bolt12_offer', 'label', 'button_text' ];
 
     /** @return array<string, string> */
     public static function defaults(): array
@@ -47,7 +54,8 @@ final class SettingsSanitizer
         if ( is_array( $stored ) ) {
             foreach ( $out as $key => $default ) {
                 if ( isset( $stored[ $key ] ) && is_string( $stored[ $key ] ) ) {
-                    $out[ $key ] = $stored[ $key ];
+                    // A key saved by an earlier version is dropped here, so it is neither used nor written back on the next save.
+                    $out[ $key ] = in_array( $key, self::FREE_TEXT_FIELDS, true ) && Descriptor::containsPrivateKey( $stored[ $key ] ) ? $default : $stored[ $key ];
                 }
             }
             if ( $out['mode'] === 'lightning' ) {
@@ -82,7 +90,9 @@ final class SettingsSanitizer
                 continue;
             }
             $text = self::cleanText( $input[ $key ] );
-            if ( strlen( $text ) > self::MAX_TEXT_BYTES ) {
+            if ( Descriptor::containsPrivateKey( $text ) ) {
+                $problems[] = $key . '_private_key'; // never stored: the previous value stays
+            } elseif ( strlen( $text ) > self::MAX_TEXT_BYTES ) {
                 $problems[] = $key . '_too_long';
             } else {
                 $value[ $key ] = $text;
@@ -94,17 +104,23 @@ final class SettingsSanitizer
             }
             // The core decides whether the entry is acceptable (a line break is refused there); here it is only capped.
             $line = self::cleanText( $input[ $key ] );
-            if ( strlen( $line ) > self::MAX_LIGHTNING_BYTES ) {
+            if ( Descriptor::containsPrivateKey( $line ) ) {
+                $problems[] = $key . '_private_key'; // never stored: the previous value stays
+            } elseif ( strlen( $line ) > self::MAX_LIGHTNING_BYTES ) {
                 $problems[] = $key . '_too_long';
             } else {
                 $value[ $key ] = $line;
             }
         }
-        if ( isset( $input['label'] ) && is_string( $input['label'] ) ) {
-            $value['label'] = self::cleanShortText( $input['label'], self::MAX_LABEL_CHARS );
-        }
-        if ( isset( $input['button_text'] ) && is_string( $input['button_text'] ) ) {
-            $value['button_text'] = self::cleanShortText( $input['button_text'], self::MAX_BUTTON_CHARS );
+        foreach ( [ 'label' => self::MAX_LABEL_CHARS, 'button_text' => self::MAX_BUTTON_CHARS ] as $key => $maxChars ) {
+            if ( ! isset( $input[ $key ] ) || ! is_string( $input[ $key ] ) ) {
+                continue;
+            }
+            if ( Descriptor::containsPrivateKey( $input[ $key ] ) ) {
+                $problems[] = $key . '_private_key'; // never stored: the previous value stays
+            } else {
+                $value[ $key ] = self::cleanShortText( $input[ $key ], $maxChars );
+            }
         }
         $problems = array_merge( $problems, self::applyService( $value, $input, $oldValue, $canChangeService ) );
 

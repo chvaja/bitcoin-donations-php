@@ -16,6 +16,9 @@ final class Descriptor
 {
     private const PRIVATE_LOOKING = '/(?:^|[(,\[\]\/])(?:[xyztuvYZUV]prv|[5KLc9][1-9A-HJ-NP-Za-km-z]{50,51}(?![1-9A-HJ-NP-Za-km-z]))/';
 
+    /** A whole word that is an extended private key (xprv and variants, even a damaged one) or a WIF key; see containsPrivateKey(). */
+    private const PRIVATE_TOKEN = '/^(?:[xyztuvYZUV]prv[1-9A-HJ-NP-Za-km-z]{20,}|[5KLc9][1-9A-HJ-NP-Za-km-z]{50,51})$/';
+
     /**
      * @param KeyExpression[] $keys
      */
@@ -27,6 +30,23 @@ final class Descriptor
         public readonly string $family,
         public readonly string $normalized
     ) {
+    }
+
+    /**
+     * Whether free text (a descriptor, a wallet file, a pasted note) contains an extended private key (xprv and the
+     * SLIP-132 variants) or a WIF private key, so a caller can refuse to store it. Seed words and raw hex keys cannot be
+     * recognised reliably and are not detected. The text is cut into alphanumeric words and each whole word is tested,
+     * so a piece of a longer hex or bech32 string (a public key, an address, a BOLT12 offer) is never mistaken for a
+     * key. Never throws; the text is not changed or logged.
+     */
+    public static function containsPrivateKey( string $text ): bool
+    {
+        foreach ( preg_split( '/[^A-Za-z0-9]+/', $text, -1, PREG_SPLIT_NO_EMPTY ) ?: [] as $token ) {
+            if ( preg_match( self::PRIVATE_TOKEN, $token ) === 1 ) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Parses descriptor text with an optional checksum. Throws ConfigException with a key-free message. */
