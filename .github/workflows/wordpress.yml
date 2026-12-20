@@ -82,6 +82,8 @@ jobs:
         run: |
           export GNUPGHOME="$(mktemp -d)"
           gpg --import .github/release-signing-key.asc
+          # actions/checkout leaves a lightweight tag ref on a tag-triggered run; re-fetch the annotated tag object so it can be verified.
+          git fetch --force --no-tags origin "refs/tags/$TAG:refs/tags/$TAG"
           git -c gpg.program=gpg verify-tag --raw "$TAG" 2> verify.txt || { cat verify.txt; exit 1; }
           signer="$(awk '$2 == "VALIDSIG" { print $NF }' verify.txt)"
           if [ "$signer" != "$EXPECTED_FINGERPRINT" ]; then echo "The tag is not signed by the pinned key (got: $signer)"; exit 1; fi
