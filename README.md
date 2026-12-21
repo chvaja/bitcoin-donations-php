@@ -9,6 +9,8 @@ A self-hosted PHP component for accepting bitcoin donations on your own site, on
 
 Live demo (static, signet, do not send real bitcoin): <https://chvaja.github.io/bitcoin-donations-php/>
 
+WordPress: install [Self-Custody Donations for Bitcoin](https://wordpress.org/plugins/self-custody-donations-for-bitcoin/) from the plugin directory.
+
 ![The donation button](docs/images/widget-button.png)
 
 | Lightning | On-chain |
@@ -41,7 +43,7 @@ Lightning address (LNURL): the donor's wallet asks the server behind your Lightn
 
 ## WordPress
 
-A plugin built from this repository wraps the same core with a settings page, a block and the shortcode `[bitcoin_donate]`; see [docs/wordpress-plugin.md](docs/wordpress-plugin.md).
+The plugin [Self-Custody Donations for Bitcoin](https://wordpress.org/plugins/self-custody-donations-for-bitcoin/) is in the wordpress.org plugin directory (in WordPress: Plugins > Add New, search for its name). It wraps the same core with a settings page, a block and the shortcode `[bitcoin_donate]`; build details in [docs/wordpress-plugin.md](docs/wordpress-plugin.md).
 
 ## Documentation
 
